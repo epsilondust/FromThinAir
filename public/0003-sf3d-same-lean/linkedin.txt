@@ -1,0 +1,13 @@
+I can't even get a cube back out of these models.
+
+I render a plain cube, give the picture to an image-to-3D model, and compare the mesh that comes back with the original. TripoSR gave me a wedge from an orthographic picture. A perspective picture got me a box, and the box leans a few degrees.
+
+TripoSR guesses the camera from the picture, and I figured that was the cause. SF3D, Stability AI's follow-up model, works from a fixed camera. I gave it the same six pictures and got the same lean.
+
+The gap to my original shapes was 0.018 to 0.023 for SF3D and 0.017 to 0.025 for TripoSR, on a measure that bottoms out near 0.011.
+
+Two models, same miss, on the simplest shape there is. I think we have some issues here, and I think they sit in the algorithm both models share.
+
+This is six shapes and one camera. If you've seen the same thing, I'd like to hear it.
+
+Code and a journal of every step: https://github.com/epsilondust/FromThinAir
