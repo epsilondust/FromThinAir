@@ -7,6 +7,7 @@ Learning in public is part of From Thin Air. Posts about the project live in thi
 | # | Post | Platform | Status |
 | --- | --- | --- | --- |
 | 0001 | PLAD, PLLM, and From Thin Air | LinkedIn | Draft, not published. The text is in [`0001-plad-pllm/post.md`](0001-plad-pllm/post.md) and the renders are in [`0001-plad-pllm/images/`](0001-plad-pllm/images). A shorter plain-text version for the LinkedIn feed is in [`0001-plad-pllm/linkedin.txt`](0001-plad-pllm/linkedin.txt). It has no `sources.md` yet. |
+| 0002 | TripoSR and the input camera | LinkedIn | Draft, not published. The feed post is in [`0002-triposr-camera/linkedin.txt`](0002-triposr-camera/linkedin.txt) and its picture is in [`0002-triposr-camera/images/`](0002-triposr-camera/images). It draws on journal entries [0003-1](../journal/0003-1-triposr-round-trip.html) and [0003-3](../journal/0003-3-input-camera.html). It has no `post.md` and no `sources.md`. |
 
 ## Layout
 

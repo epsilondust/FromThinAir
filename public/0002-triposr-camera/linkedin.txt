@@ -1,0 +1,11 @@
+I gave a 3D generator a picture of a cube and it gave me back a wedge.
+
+I'm testing TripoSR as a source of target shapes for From Thin Air, my dataset of polygon models that come with the moves that built them. I rendered six of my own boxy shapes and every mesh came back squished, with the top sloping down toward the back.
+
+TripoSR takes no camera settings and guesses the camera from the picture. My renders were orthographic, and it seems to read parallel edges as a shape that narrows toward the back.
+
+Rendering the same shapes with a perspective camera, 40 degree field of view, made it better. The wedges came back as boxes, and the worst shape went from a gap of 0.073 to 0.025, on a measure that bottoms out near 0.011.
+
+It's better, but it's still off. The meshes lean a few degrees and I haven't found why. This is six shapes and a best guess at the camera. If you know which camera TripoSR expects, I'd like to hear it.
+
+Code and a journal of every step: https://github.com/epsilondust/FromThinAir
