@@ -19,3 +19,5 @@ figcaption { font-size: 14px; color: #5c6470; margin-top: 6px; }
 .frames img { width: 100%; display: block; border: 1px solid #d9dce1; border-radius: 6px; }
 h3 { font-size: 17px; margin-top: 28px; }
 .frames.grid { grid-template-columns: repeat(6, 1fr); gap: 8px; }
+pre { overflow-x: auto; background: #f4f5f7; padding: 10px 12px; border-radius: 6px; }
+pre code { padding: 0; }

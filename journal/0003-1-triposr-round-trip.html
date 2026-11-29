@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0003-1: Round zero shapes through TripoSR and back</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0002-1-triposr-spike.html">0002-1</a> · next: <a href="0003-2-changed-pictures.html">0003-2</a></nav>
+<h1>0003-1: Round zero shapes through TripoSR and back</h1>
+<p class="meta">2026-11-28</p>
+
+<p>Six clean round zero shapes were drawn at 512 by 512 from 35 degrees around and 20 degrees up,
+and the pictures were given to TripoSR unchanged. TripoSR returns every mesh in a frame fixed to
+the camera of its input picture. One turn, found from all six meshes together, brings them back
+to our frame, and it comes out near 38 degrees around the up axis.</p>
+
+<figure>
+  <img src="images/0003-1/roundtrip.png" alt="Six rows. Each row has the picture given to TripoSR, the original shape, and the mesh TripoSR returned seen from the same camera." style="width:100%">
+  <figcaption>Left: the picture given to TripoSR. Middle: the original shape. Right: the mesh TripoSR returned. The middle and right columns are rendered by Blender from the direction of the input picture. All three views are orthographic.</figcaption>
+</figure>
+
+<h2>What we found</h2>
+<table>
+  <tr><th>Trace</th><th>Moves</th><th>Triangles returned</th><th>Floor</th><th>Gap to the original</th><th>Gap to nearest other round zero shape</th></tr>
+  <tr><td>4</td><td>1</td><td>233,972</td><td>0.0111</td><td>0.0263</td><td>0.0111</td></tr>
+  <tr><td>5</td><td>2</td><td>223,824</td><td>0.0110</td><td>0.0353</td><td>0.0143</td></tr>
+  <tr><td>1</td><td>3</td><td>174,332</td><td>0.0107</td><td>0.0368</td><td>0.0108</td></tr>
+  <tr><td>11</td><td>4</td><td>213,828</td><td>0.0105</td><td>0.0310</td><td>0.0117</td></tr>
+  <tr><td>15</td><td>5</td><td>131,452</td><td>0.0099</td><td>0.0223</td><td>0.0246</td></tr>
+  <tr><td>17</td><td>5</td><td>105,886</td><td>0.0100</td><td>0.0725</td><td>0.0230</td></tr>
+</table>
+<p>The gap is measured with 4,000 points on each surface. The floor is the gap between two
+separate sets of points on the same surface.</p>
+<ul>
+  <li><strong>Pictures of our shapes come back as blocks.</strong> Every mesh is one sealed piece with flat sides, where the meshes of ordinary pictures in <a href="0002-1-triposr-spike.html">entry 0002-1</a> were open and in several pieces.</li>
+  <li><strong>The side facing the camera comes back well.</strong> The outline, the steps and the inset panels in rows 3 and 6 are all there.</li>
+  <li><strong>The depth comes back wrong.</strong> In every row the top slopes down toward the back, and the far edges are shorter than the near ones. The mesh is a wedge where the original is a box. The cause is the orthographic input picture, which <a href="0003-3-input-camera.html">entry 0003-3</a> shows.</li>
+  <li><strong>The gaps are two to three times the floor.</strong> Five of the six are between 0.022 and 0.037, and row 6 is the worst at 0.073.</li>
+  <li><strong>Drawn lines become geometry.</strong> The edge lines in the picture come back as grooves in the mesh.</li>
+  <li><strong>The last column is a weak yardstick.</strong> Scaling by the bounding box makes a shape and the same shape with a different face extruded look alike, which gives the gaps near 0.011.</li>
+</ul>
+
+<h2>Timings</h2>
+<p>On an Apple M2 Max, with TripoSR on the GPU through MPS: drawing six pictures took 0.8 s and
+TripoSR took 77.1 s for all six, which is about 2.5 s for the model and 8.7 s for mesh extraction
+per picture. Finding the shared turn took 35.1 s, Blender rendered 12 meshes in 1.8 s, and the
+whole measure command took 57.3 s.</p>
+</body>
+</html>

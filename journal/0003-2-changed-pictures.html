@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0003-2: Changing the pictures with Stable Diffusion</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0003-1-triposr-round-trip.html">0003-1</a> · next: <a href="0003-3-input-camera.html">0003-3</a></nav>
+<h1>0003-2: Changing the pictures with Stable Diffusion</h1>
+<p class="meta">2026-11-28</p>
+
+<p>Stable Diffusion 1.5 changed the six pictures of <a href="0003-1-triposr-round-trip.html">entry
+0003-1</a>, image to image, before TripoSR saw them. Each picture was changed at strengths 0.3,
+0.5 and 0.7 with the prompt "a 3D render of a simple blocky object made of boxes, matte gray
+plastic, plain gray background", 30 steps, a guidance scale of 7.5 and one fixed seed per
+picture.</p>
+
+<figure>
+  <img src="images/0003-2/changed.png" alt="Six rows and seven columns. Each row has the picture of our shape, then for each of three strengths the changed picture and the mesh TripoSR built from it." style="width:100%">
+  <figcaption>The first column is the picture of our shape. Each pair of columns after it is the changed picture at one strength and the mesh TripoSR built from it, rendered by Blender from the same camera. All views are orthographic.</figcaption>
+</figure>
+
+<h2>What we found</h2>
+<table>
+  <tr><th>Trace</th><th>Moves</th><th>Unchanged, from 0003-1</th><th>Strength 0.3</th><th>Strength 0.5</th><th>Strength 0.7</th></tr>
+  <tr><td>4</td><td>1</td><td>0.026</td><td>0.029</td><td>0.031</td><td>0.028</td></tr>
+  <tr><td>5</td><td>2</td><td>0.035</td><td>0.034</td><td>0.032</td><td>0.035</td></tr>
+  <tr><td>1</td><td>3</td><td>0.037</td><td>0.041</td><td>0.039</td><td>0.046</td></tr>
+  <tr><td>11</td><td>4</td><td>0.031</td><td>0.027</td><td>0.028</td><td>0.030</td></tr>
+  <tr><td>15</td><td>5</td><td>0.022</td><td>0.055</td><td>0.061</td><td>0.036</td></tr>
+  <tr><td>17</td><td>5</td><td>0.073</td><td>0.037</td><td>0.027</td><td>0.028</td></tr>
+</table>
+<p>Each number is the gap between the mesh and the round zero shape its picture started from. The
+floor of the measure is 0.011.</p>
+<ul>
+  <li><strong>At strength 0.3 the picture barely changes.</strong> The outline is the same, and the faces pick up a faint texture.</li>
+  <li><strong>At strength 0.5 small details appear.</strong> One picture gains a raised mark on a face, and another loses its inset panel.</li>
+  <li><strong>At strength 0.7 the shape itself changes.</strong> The pictures turn into stacks of small boxes, a box with a lid, and a block cut into a grid. They are still blocky.</li>
+  <li><strong>The meshes follow the changed pictures.</strong> Each mesh shows what its picture shows: the lid, the raised mark, the grid of small boxes.</li>
+  <li><strong>The gap does not rise with the strength.</strong> The gaps run from 0.027 to 0.061 across the three strengths, and the unchanged pictures run from 0.022 to 0.073.</li>
+  <li><strong>The targets stay closer than ordinary pictures.</strong> A chair or a teapot in <a href="0002-1-triposr-spike.html">entry 0002-1</a> is 0.050 to 0.060 from round zero, and most of these are 0.027 to 0.046 from the shape they started from.</li>
+  <li><strong>The meshes are rougher.</strong> 12 of the 18 are sealed, and 6 come in more than one piece.</li>
+  <li><strong>Texture becomes geometry.</strong> Lines and tiles that Stable Diffusion paints on a flat face come back as bumps and grooves.</li>
+  <li><strong>The wedge is here too.</strong> These pictures start from the orthographic pictures of entry 0003-1.</li>
+</ul>
+
+<h2>Timings</h2>
+<p>On an Apple M2 Max, with both models on the GPU through MPS: one picture took 4.1 s at strength
+0.3, 6.3 s at 0.5 and 8.6 s at 0.7. Loading Stable Diffusion the first time took 466.9 s with the
+2.13 GB download, and the whole command for 18 pictures took 584.2 s. TripoSR took 84.4 s, 82.6 s
+and 81.9 s for the three sets of six. Blender rendered 18 meshes in 3.7 s, and the whole measure
+command took 18.9 s.</p>
+</body>
+</html>

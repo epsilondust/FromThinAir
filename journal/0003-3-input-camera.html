@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0003-3: The camera for TripoSR's input picture</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0003-2-changed-pictures.html">0003-2</a></nav>
+<h1>0003-3: The camera for TripoSR's input picture</h1>
+<p class="meta">2026-11-28</p>
+
+<p>Every mesh in entries 0003-1 and 0003-2 came back as a wedge, and those input pictures were
+orthographic. Here the same six shapes go to TripoSR through a perspective camera. TripoSR takes
+no camera settings, and its <a href="https://arxiv.org/abs/2403.02151">technical report</a> says
+the model guesses the camera from the picture. The camera used is the one TripoSR's own code
+renders results with: a 40 degree field of view from a distance of 1.9. The shape fills 85% of a
+mid gray square, as TripoSR's own script frames a picture.</p>
+
+<figure>
+  <img src="images/0003-3/roundtrip_persp.png" alt="Six rows. Each row has the perspective picture given to TripoSR, our original shape, and the mesh it returned." style="width:100%">
+  <figcaption>Left: the perspective picture given to TripoSR. Middle: our original shape. Right: the mesh it returned. The middle and right columns are rendered by Blender from the same direction with an orthographic camera.</figcaption>
+</figure>
+
+<h2>What we found</h2>
+<table>
+  <tr><th>Trace</th><th>Moves</th><th>Gap, orthographic picture</th><th>Gap, perspective picture</th><th>Floor</th></tr>
+  <tr><td>4</td><td>1</td><td>0.0263</td><td>0.0192</td><td>0.0111</td></tr>
+  <tr><td>5</td><td>2</td><td>0.0353</td><td>0.0205</td><td>0.0110</td></tr>
+  <tr><td>1</td><td>3</td><td>0.0368</td><td>0.0190</td><td>0.0107</td></tr>
+  <tr><td>11</td><td>4</td><td>0.0310</td><td>0.0206</td><td>0.0105</td></tr>
+  <tr><td>15</td><td>5</td><td>0.0223</td><td>0.0173</td><td>0.0099</td></tr>
+  <tr><td>17</td><td>5</td><td>0.0725</td><td>0.0246</td><td>0.0100</td></tr>
+</table>
+<p>The angles between the six largest flat sides of each mesh measure the skew directly. A box
+gives 180 degrees between opposite sides and 90 degrees between neighbors.</p>
+<table>
+  <tr><th>Input picture</th><th>Opposite sides, six meshes</th><th>Neighbor sides, six meshes</th></tr>
+  <tr><td>Orthographic</td><td>149 to 180 degrees</td><td>57 to 118 degrees</td></tr>
+  <tr><td>Perspective</td><td>168 to 178 degrees</td><td>82 to 99 degrees</td></tr>
+</table>
+<ul>
+  <li><strong>The wedge is gone.</strong> The tops are flat and the far edges are as long as the near ones.</li>
+  <li><strong>Every gap is smaller.</strong> The gaps are 0.017 to 0.025, where they were 0.022 to 0.073. The worst shape, trace 17, went from 0.073 to 0.025.</li>
+  <li><strong>A shear of 5 to 10 degrees is left.</strong> In the first mesh, the three sides the camera sees meet at 93, 97 and 100 degrees. The lean is in the meshes: after the shared turn, that mesh's sides sit 2 to 12 degrees off our axes on both sides.</li>
+  <li><strong>The meshes are smoother.</strong> The input pictures have no drawn edge lines, and the grooves those lines caused are gone.</li>
+  <li><strong>Insets do not show.</strong> An inset leaves the surface flat, and with no edge lines the picture cannot show it.</li>
+  <li><strong>Fewer meshes are sealed.</strong> One of six is a single sealed piece. The other five have small loose pieces or openings.</li>
+  <li><strong>Only one camera was tried.</strong> The technical report, the README and the model card give no camera numbers for the training pictures.</li>
+</ul>
+
+<h2>Timings</h2>
+<p>On an Apple M2 Max: Blender rendered the six input pictures in 1.1 s, TripoSR took 77.5 s for
+all six, and the whole measure command took 62.2 s. Measuring the side angles of 12 meshes took
+10.8 s.</p>
+</body>
+</html>

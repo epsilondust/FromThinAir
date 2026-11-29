@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0002-1: A first look at TripoSR</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0001-1-public-folder.html">0001-1</a> · next: <a href="0003-1-triposr-round-trip.html">0003-1</a></nav>
+<h1>0002-1: A first look at TripoSR</h1>
+<p class="meta">2026-11-27</p>
+
+<p><a href="https://github.com/VAST-AI-Research/TripoSR">TripoSR</a> turns one picture into a
+mesh. It ran here on six of its own example pictures, and each mesh was compared with the 7,188
+surfaces of round zero in all 24 axis-aligned turns. The gap is the average distance between two
+surfaces in both directions, with both scaled to a bounding box diagonal of 1.</p>
+
+<figure>
+  <img src="images/0002-1/spike.png" alt="Six rows. Each row has the input picture, TripoSR's mesh from two sides, and the nearest round zero shape." style="width:100%">
+  <figcaption>The input picture, TripoSR's mesh from two sides, and the nearest shape in round zero. The meshes are drawn as shaded surface points.</figcaption>
+</figure>
+
+<h2>What we found</h2>
+<table>
+  <tr><th>Target</th><th>Triangles</th><th>Sealed</th><th>Pieces</th><th>Gap to its own bounding box</th><th>Gap to nearest round zero shape</th></tr>
+  <tr><td>chair</td><td>84,160</td><td>no</td><td>2</td><td>0.083</td><td>0.053</td></tr>
+  <tr><td>iso_house</td><td>116,060</td><td>no</td><td>17</td><td>0.128</td><td>0.060</td></tr>
+  <tr><td>robot</td><td>156,034</td><td>yes</td><td>3</td><td>0.086</td><td>0.050</td></tr>
+  <tr><td>teapot</td><td>80,640</td><td>yes</td><td>1</td><td>0.095</td><td>0.054</td></tr>
+  <tr><td>hamburger</td><td>111,172</td><td>yes</td><td>8</td><td>0.088</td><td>0.059</td></tr>
+  <tr><td>poly_fox</td><td>113,408</td><td>no</td><td>6</td><td>0.108</td><td>0.059</td></tr>
+</table>
+<p>Two medians over 50 round zero shapes give those gaps a scale.</p>
+<table>
+  <tr><th>Yardstick</th><th>Gap</th></tr>
+  <tr><td>The floor: two separate sets of 4,000 points on the same surface</td><td>0.011</td></tr>
+  <tr><td>A round zero shape to the nearest other round zero shape</td><td>0.014</td></tr>
+</table>
+<ul>
+  <li><strong>The nearest round zero shape is far away.</strong> The best gaps are 0.050 to 0.060, about four times the spacing between round zero shapes. Up to five axis-aligned moves on a cube do not come close to a chair or a teapot.</li>
+  <li><strong>The best match is a blocky lump</strong> that looks nothing like its target.</li>
+  <li><strong>The meshes are dense and rough.</strong> Each has 80,000 to 156,000 triangles. Three of six are not sealed, and five of six come in more than one piece.</li>
+  <li><strong>TripoSR runs on this machine.</strong> A shape takes about 11 seconds from picture to mesh. The <code>torchmcubes</code> package would not build, and mesh extraction runs through scikit-image on the CPU in its place.</li>
+  <li><strong>The code and the weights are both marked MIT.</strong> The weights were trained on Objaverse, and the licenses of that data were not read.</li>
+</ul>
+
+<h2>Timings</h2>
+<p>On an Apple M2 Max, with TripoSR on the GPU through MPS: 2.3 s per picture for the model and
+8.2 to 8.8 s for mesh extraction. The first run of six pictures took 144.7 s with the 1.68 GB
+weights download. Comparing six meshes with round zero took 571.4 s on one CPU core.</p>
+</body>
+</html>
