@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0003-4: The same pictures through SF3D</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0003-3-input-camera.html">0003-3</a></nav>
+<h1>0003-4: The same pictures through SF3D</h1>
+<p class="meta">2026-11-29</p>
+
+<p>Entry 0003-3 left TripoSR's meshes with a lean of a few degrees. TripoSR guesses the camera from
+the picture, and that guess was the first suspect. Here the same six perspective pictures go to
+<a href="https://github.com/Stability-AI/stable-fast-3d">SF3D</a>, Stability AI's follow-up model.
+SF3D does not guess the camera. Its code feeds the model a fixed one: a 40 degree field of view
+from a distance of 1.6. Our pictures were rendered from a distance of 1.9, and that mismatch was
+left in place.</p>
+
+<figure>
+  <img src="images/0003-4/sf3d_shaded.png" alt="Six rows. Each row has the perspective picture given to SF3D, our original shape, and the mesh it returned." style="width:100%">
+  <figcaption>Left: the perspective picture given to SF3D. Middle: our original shape. Right: the mesh SF3D returned. The command that drew this picture titles the right column TripoSR, and in this picture that column holds SF3D's meshes.</figcaption>
+</figure>
+
+<h2>What we found</h2>
+<table>
+  <tr><th>Trace</th><th>Moves</th><th>Gap, TripoSR</th><th>Gap, SF3D</th><th>Floor</th></tr>
+  <tr><td>4</td><td>1</td><td>0.0192</td><td>0.0189</td><td>0.0111</td></tr>
+  <tr><td>5</td><td>2</td><td>0.0205</td><td>0.0211</td><td>0.0110</td></tr>
+  <tr><td>1</td><td>3</td><td>0.0190</td><td>0.0228</td><td>0.0107</td></tr>
+  <tr><td>11</td><td>4</td><td>0.0206</td><td>0.0186</td><td>0.0105</td></tr>
+  <tr><td>15</td><td>5</td><td>0.0173</td><td>0.0181</td><td>0.0099</td></tr>
+  <tr><td>17</td><td>5</td><td>0.0246</td><td>0.0209</td><td>0.0100</td></tr>
+</table>
+<ul>
+  <li><strong>The two models land about level.</strong> SF3D's gaps are 0.018 to 0.023, and TripoSR's are 0.017 to 0.025. SF3D is closer on three shapes and TripoSR on the other three.</li>
+  <li><strong>SF3D's boxes lean too.</strong> By eye the lean matches TripoSR's in the pictures. The side angles of SF3D's meshes were not measured.</li>
+  <li><strong>SF3D's meshes are lighter and sharper.</strong> Each has 30,000 to 42,000 triangles. The corners are sharper than TripoSR's and the flat sides are rougher.</li>
+  <li><strong>A fixed camera did not remove the lean.</strong> That takes the camera guess off the top of the suspect list. It does not clear the camera, because our distance of 1.9 differs from SF3D's 1.6.</li>
+  <li><strong>Our own lining-up step is not ruled out.</strong> Both models' meshes pass through the shared turn before they are measured and drawn. The lean was not measured on the raw meshes.</li>
+</ul>
+
+<h2>Depth pictures</h2>
+<p>A depth picture carries the shape without any lighting. Each of the six shapes was drawn through
+the same camera as a gray picture where near surfaces are light and far surfaces are dark, and both
+models got those pictures.</p>
+
+<figure>
+  <img src="images/0003-4/sf3d_depth.png" alt="Six rows. Each row has the depth picture given to SF3D, our original shape, and the mesh it returned." style="width:100%">
+  <figcaption>SF3D on depth pictures. The right column holds SF3D's meshes under a TripoSR title, as above.</figcaption>
+</figure>
+<figure>
+  <img src="images/0003-4/triposr_depth.png" alt="Six rows. Each row has the depth picture given to TripoSR, our original shape, and the mesh it returned." style="width:100%">
+  <figcaption>TripoSR on the same depth pictures.</figcaption>
+</figure>
+
+<table>
+  <tr><th>Trace</th><th>TripoSR, shaded</th><th>TripoSR, depth</th><th>SF3D, shaded</th><th>SF3D, depth</th></tr>
+  <tr><td>4</td><td>0.0192</td><td>0.0248</td><td>0.0189</td><td>0.0215</td></tr>
+  <tr><td>5</td><td>0.0205</td><td>0.0270</td><td>0.0211</td><td>0.0242</td></tr>
+  <tr><td>1</td><td>0.0190</td><td>0.0238</td><td>0.0228</td><td>0.0209</td></tr>
+  <tr><td>11</td><td>0.0206</td><td>0.0255</td><td>0.0186</td><td>0.0226</td></tr>
+  <tr><td>15</td><td>0.0173</td><td>0.0213</td><td>0.0181</td><td>0.0197</td></tr>
+  <tr><td>17</td><td>0.0246</td><td>0.0371</td><td>0.0209</td><td>0.0221</td></tr>
+</table>
+<ul>
+  <li><strong>Depth pictures made the gaps larger.</strong> TripoSR got worse on all six shapes, and SF3D got worse on five of six.</li>
+  <li><strong>The lean is still there.</strong> It shows in all four runs: two models, each on two kinds of picture.</li>
+  <li><strong>The models seem to read the gray levels as lighting.</strong> That reading was not tested.</li>
+</ul>
+
+<h2>How it was run</h2>
+<ul>
+  <li><strong>SF3D ran on the CPU.</strong> On this machine the MPS backend crashed after the remesh step of the first picture. A shape took about 11 seconds on the CPU.</li>
+  <li><strong>The background was cut without rembg.</strong> SF3D's own script always removes the background with rembg. Our pictures have an even gray background, and the cut was made by filling in from the corners.</li>
+  <li><strong>The sealed and parts counts for SF3D are not reported.</strong> The exported meshes split their vertices along texture seams, which makes every mesh count as open and in hundreds of pieces. That cause was not verified.</li>
+  <li><strong>The scripts are in the post folder.</strong> <a href="../public/0003-sf3d-same-lean/roundtrip_sf3d.py"><code>roundtrip_sf3d.py</code></a> runs SF3D and <a href="../public/0003-sf3d-same-lean/depth_inputs.py"><code>depth_inputs.py</code></a> draws the depth pictures. Both run from a clone of stable-fast-3d at commit <code>ff21fc4</code>, and the gaps come from the <code>roundtrip</code> command of <code>triposr_spike.py</code>.</li>
+  <li><strong>SF3D's weights are gated.</strong> They carry the Stability AI Community License, and its terms for using outputs as training data were not read.</li>
+</ul>
+</body>
+</html>
