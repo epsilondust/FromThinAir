@@ -41,7 +41,8 @@ surfaces in both directions, with both scaled to a bounding box diagonal of 1.</
   <li><strong>The nearest round zero shape is far away.</strong> The best gaps are 0.050 to 0.060, about four times the spacing between round zero shapes. Up to five axis-aligned moves on a cube do not come close to a chair or a teapot.</li>
   <li><strong>The best match is a blocky lump</strong> that looks nothing like its target.</li>
   <li><strong>The meshes are dense and rough.</strong> Each has 80,000 to 156,000 triangles. Three of six are not sealed, and five of six come in more than one piece.</li>
-  <li><strong>TripoSR runs on this machine.</strong> A shape takes about 11 seconds from picture to mesh. The <code>torchmcubes</code> package would not build, and mesh extraction runs through scikit-image on the CPU in its place.</li>
+  <li><strong>TripoSR runs on this machine.</strong> A shape takes about 11 seconds from picture to mesh. The latest <code>torchmcubes</code> source did not build, and these runs used marching cubes from scikit-image in its place.</li>
+  <li><strong>The stand-in wound the faces inside out.</strong> <code>torchmcubes</code> builds when pinned to commit <code>3aef8af</code>. A rerun of six shapes with it on 2026-11-29 gave the same vertices and face counts, with every face wound the other way. The gaps and the pictures came out the same, and mesh extraction still takes 8.3 to 8.9 s per picture.</li>
   <li><strong>The code and the weights are both marked MIT.</strong> The weights were trained on Objaverse, and the licenses of that data were not read.</li>
 </ul>
 
