@@ -1,0 +1,15 @@
+I finally got a cube back.
+
+In my last two posts, TripoSR and SF3D both turned my cube into a box that leans a few degrees, and I blamed the algorithm they share. TRELLIS.2 from Microsoft works differently. It builds the shape out of sparse voxels in stages, and I gave it the same six pictures.
+
+The plain cube came back square. The edges are sharp, and the lean is gone as far as I can see.
+
+Then my shapes got a little more complex and TRELLIS.2 started making things up. One box got a doorway. One came back open with objects inside. One came back as a room full of stuff. It seems to see a gray box and think building.
+
+Every mesh is a hollow shell with 2 to 3 million triangles. On my distance measure, TRELLIS.2 scored worse than both earlier models on five of six shapes.
+
+The lean is fixed and I have a new problem. I need shapes I can rebuild with a few modeling moves, and a furnished room is the opposite of that.
+
+This is six shapes and one camera. If you know how to keep TRELLIS.2 from decorating, I'd like to hear it.
+
+Code and a journal of every step: https://github.com/epsilondust/FromThinAir
