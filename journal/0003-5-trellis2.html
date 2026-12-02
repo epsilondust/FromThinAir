@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0003-5: The same pictures through TRELLIS.2</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0003-4-sf3d.html">0003-4</a></nav>
+<h1>0003-5: The same pictures through TRELLIS.2</h1>
+<p class="meta">2026-12-02</p>
+
+<p>TripoSR and SF3D both returned boxes that lean, and both predict a triplane in one pass. Here the
+same six perspective pictures go to <a href="https://github.com/microsoft/TRELLIS.2">TRELLIS.2</a>
+from Microsoft, which works differently: it generates a sparse voxel structure in stages. Its run
+call takes a picture and no camera settings, and its README gives no camera numbers for the
+training pictures. The official code needs an NVIDIA GPU, and these runs used the community port
+<a href="https://github.com/shivampkumar/trellis-mac">trellis-mac</a> on an Apple M2 Max.</p>
+
+<figure>
+  <img src="images/0003-5/trellis2.png" alt="Six rows. Each row has the perspective picture given to TRELLIS.2, our original shape, and the mesh it returned." style="width:100%">
+  <figcaption>Left: the perspective picture given to TRELLIS.2. Middle: our original shape. Right: the mesh TRELLIS.2 returned. The middle and right columns are rendered by Blender from the same direction with an orthographic camera.</figcaption>
+</figure>
+
+<h2>What we found</h2>
+<table>
+  <tr><th>Trace</th><th>Moves</th><th>Gap, TripoSR</th><th>Gap, SF3D</th><th>Gap, TRELLIS.2</th><th>Floor</th></tr>
+  <tr><td>4</td><td>1</td><td>0.0192</td><td>0.0189</td><td>0.0231</td><td>0.0111</td></tr>
+  <tr><td>5</td><td>2</td><td>0.0205</td><td>0.0211</td><td>0.0233</td><td>0.0110</td></tr>
+  <tr><td>1</td><td>3</td><td>0.0190</td><td>0.0228</td><td>0.0176</td><td>0.0107</td></tr>
+  <tr><td>11</td><td>4</td><td>0.0206</td><td>0.0186</td><td>0.0234</td><td>0.0105</td></tr>
+  <tr><td>15</td><td>5</td><td>0.0173</td><td>0.0181</td><td>0.0638</td><td>0.0099</td></tr>
+  <tr><td>17</td><td>5</td><td>0.0246</td><td>0.0209</td><td>0.0418</td><td>0.0100</td></tr>
+</table>
+<ul>
+  <li><strong>The plain boxes come back square.</strong> In the first three rows the sides look parallel to the original's and the edges are sharp. This is by eye, and the side angles were not measured.</li>
+  <li><strong>TRELLIS.2 invents content.</strong> Trace 1 gained a doorway. Trace 11 came back as an open box with objects inside. Trace 17 came back as a room with things in it.</li>
+  <li><strong>The gaps are worse on five of six shapes.</strong> TRELLIS.2 is closer than both earlier models on trace 1 only. Its gaps are 0.018 to 0.064.</li>
+  <li><strong>The meshes are hollow and heavy.</strong> Each has 1.8 to 3.3 million triangles in 709 to 2,471 pieces, and none is sealed. Inner surfaces raise a two-way distance, which may be why traces 4 and 5 look right and still measure worse. That cause was not tested.</li>
+  <li><strong>Trace 15 may be turned the wrong way.</strong> Its gap of 0.0638 is the largest of any run, and in the picture the mesh does not sit like the original. The mesh or our lining-up step could be at fault, and neither was checked.</li>
+  <li><strong>Trace 4 has a small dent</strong> on one side.</li>
+</ul>
+
+<h2>How it was run</h2>
+<ul>
+  <li><strong>The pictures had a clear background.</strong> TRELLIS.2 skips its own background removal for such a picture. They are the cut-outs made for SF3D in entry 0003-4.</li>
+  <li><strong>The settings were the port's defaults</strong>: pipeline type 512 and seed 42.</li>
+  <li><strong>The shape decoder ran on the CPU.</strong> On the GPU the macOS watchdog killed it on most runs: two of six pictures finished in eight tries. Building the port's Metal convolution backend did not help. With the decoder on the CPU, in full precision, all six finished on the first try.</li>
+  <li><strong>The texture decoder was skipped.</strong> Only the mesh is measured here.</li>
+  <li><strong>A shape took 171 to 325 s</strong>, and the model took 120 s to load.</li>
+  <li><strong>The script is in the post folder.</strong> <a href="../public/0004-trellis2-rooms/roundtrip_trellis.py"><code>roundtrip_trellis.py</code></a> runs from a clone of trellis-mac at commit <code>d58628f</code>, and the gaps come from the <code>roundtrip</code> command of <code>triposr_spike.py</code>.</li>
+  <li><strong>Two gated models are needed.</strong> The port downloads DINOv3 and RMBG-2.0 from Hugging Face, and both ask for acceptance of their terms.</li>
+</ul>
+</body>
+</html>
