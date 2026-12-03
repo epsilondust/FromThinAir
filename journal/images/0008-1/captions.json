@@ -1,0 +1,107 @@
+{
+ "reached-0": {
+  "trace_moves": 5,
+  "moves": [
+   "inset 0.4",
+   "slide 0.5"
+  ],
+  "gap": 4.372153680765045e-18
+ },
+ "reached-1": {
+  "trace_moves": 5,
+  "moves": [
+   "extrude 0.5"
+  ],
+  "gap": 3.58046925441613e-18
+ },
+ "reached-2": {
+  "trace_moves": 5,
+  "moves": [
+   "extrude 0.25"
+  ],
+  "gap": 4.274358644806853e-18
+ },
+ "reached-3": {
+  "trace_moves": 5,
+  "moves": [
+   "extrude 1",
+   "extrude 0.5",
+   "extrude 0.25"
+  ],
+  "gap": 6.369904603786835e-18
+ },
+ "reached-4": {
+  "trace_moves": 5,
+  "moves": [],
+  "gap": 3.7747582837255325e-18
+ },
+ "reached-5": {
+  "trace_moves": 5,
+  "moves": [
+   "extrude 0.5",
+   "extrude 0.5",
+   "slide 0.25"
+  ],
+  "gap": 6.614307490387592e-18
+ },
+ "missed-0": {
+  "trace_moves": 3,
+  "moves": [
+   "extrude 0.5",
+   "extrude 0.5",
+   "slide -0.25"
+  ],
+  "gap": 0.03204012540256398
+ },
+ "missed-1": {
+  "trace_moves": 2,
+  "moves": [
+   "extrude 0.25"
+  ],
+  "gap": 0.005782553294566848
+ },
+ "missed-2": {
+  "trace_moves": 5,
+  "moves": [
+   "extrude 1",
+   "slide 0.5"
+  ],
+  "gap": 0.0032672768859470435
+ },
+ "missed-3": {
+  "trace_moves": 5,
+  "moves": [
+   "inset 0.4",
+   "slide 0.5",
+   "slide -0.25",
+   "slide 0.5",
+   "extrude 0.5"
+  ],
+  "gap": 0.008430458899087728
+ },
+ "missed-4": {
+  "trace_moves": 3,
+  "moves": [
+   "extrude 0.5",
+   "inset 0.4",
+   "slide 0.25"
+  ],
+  "gap": 0.004362139195311464
+ },
+ "missed-5": {
+  "trace_moves": 5,
+  "moves": [
+   "slide -0.5",
+   "extrude 0.5",
+   "extrude 1",
+   "slide -0.5",
+   "slide -0.5",
+   "extrude 0.5",
+   "extrude 0.25",
+   "extrude 0.5",
+   "slide -0.5",
+   "slide -0.25"
+  ],
+  "gap": 0.020210821048444606
+ }
+}

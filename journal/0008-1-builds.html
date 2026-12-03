@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0008-1: Full builds from the cube</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0007-2-modeler.html">0007-2</a></nav>
+<h1>0008-1: Full builds from the cube</h1>
+<p class="meta">2026-12-03</p>
+
+<p>A target is the final shape of a held-out trace. A build starts at the cube. The modeler from
+<a href="0007-2-modeler.html">entry 0007-2</a> looks at the current mesh and the target, picks its
+top move, and the move is applied. That repeats until the modeler says "done" or the build has made
+10 moves. A build reaches its target when the two surfaces are the same, each centered and scaled
+to a bounding box diagonal of 1. <a href="../builds.py"><code>builds.py</code></a> runs it with the
+distance input, on the 1,021 held-out traces.</p>
+<p>The moves are applied by <a href="../moves.py"><code>moves.py</code></a>, which does extrude,
+inset and slide with NumPy alone. The model and the moves then run in one program, with no
+Blender.</p>
+
+<p>These six targets were reached. They are the first six from the longest traces.</p>
+<div class="frames grid">
+  <figure><img src="images/0008-1/reached-0-target.svg" alt="Target shape"><figcaption>Target, 5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-1/reached-0-built.svg" alt="The shape the modeler built"><figcaption>Built, 2 moves</figcaption></figure>
+  <figure><img src="images/0008-1/reached-1-target.svg" alt="Target shape"><figcaption>Target, 5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-1/reached-1-built.svg" alt="The shape the modeler built"><figcaption>Built, 1 move</figcaption></figure>
+  <figure><img src="images/0008-1/reached-2-target.svg" alt="Target shape"><figcaption>Target, 5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-1/reached-2-built.svg" alt="The shape the modeler built"><figcaption>Built, 1 move</figcaption></figure>
+  <figure><img src="images/0008-1/reached-3-target.svg" alt="Target shape"><figcaption>Target, 5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-1/reached-3-built.svg" alt="The shape the modeler built"><figcaption>Built, 3 moves</figcaption></figure>
+  <figure><img src="images/0008-1/reached-4-target.svg" alt="Target shape"><figcaption>Target, 5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-1/reached-4-built.svg" alt="The shape the modeler built"><figcaption>Built, no moves</figcaption></figure>
+  <figure><img src="images/0008-1/reached-5-target.svg" alt="Target shape"><figcaption>Target, 5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-1/reached-5-built.svg" alt="The shape the modeler built"><figcaption>Built, 3 moves</figcaption></figure>
+</div>
+
+<p>These are the first six targets that were missed.</p>
+<div class="frames grid">
+  <figure><img src="images/0008-1/missed-0-target.svg" alt="Target shape"><figcaption>Target, 3 in the trace</figcaption></figure>
+  <figure><img src="images/0008-1/missed-0-built.svg" alt="The shape the modeler built"><figcaption>Built, 3 moves, gap 0.032</figcaption></figure>
+  <figure><img src="images/0008-1/missed-1-target.svg" alt="Target shape"><figcaption>Target, 2 in the trace</figcaption></figure>
+  <figure><img src="images/0008-1/missed-1-built.svg" alt="The shape the modeler built"><figcaption>Built, 1 move, gap 0.006</figcaption></figure>
+  <figure><img src="images/0008-1/missed-2-target.svg" alt="Target shape"><figcaption>Target, 5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-1/missed-2-built.svg" alt="The shape the modeler built"><figcaption>Built, 2 moves, gap 0.003</figcaption></figure>
+  <figure><img src="images/0008-1/missed-3-target.svg" alt="Target shape"><figcaption>Target, 5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-1/missed-3-built.svg" alt="The shape the modeler built"><figcaption>Built, 5 moves, gap 0.008</figcaption></figure>
+  <figure><img src="images/0008-1/missed-4-target.svg" alt="Target shape"><figcaption>Target, 3 in the trace</figcaption></figure>
+  <figure><img src="images/0008-1/missed-4-built.svg" alt="The shape the modeler built"><figcaption>Built, 3 moves, gap 0.004</figcaption></figure>
+  <figure><img src="images/0008-1/missed-5-target.svg" alt="Target shape"><figcaption>Target, 5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-1/missed-5-built.svg" alt="The shape the modeler built"><figcaption>Built, 10 moves, gap 0.020</figcaption></figure>
+</div>
+
+
+<h2>What we found</h2>
+<table>
+  <tr><th>Moves in the target's trace</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>All</th></tr>
+  <tr><td>Targets</td><td>5</td><td>186</td><td>284</td><td>260</td><td>286</td><td>1,021</td></tr>
+  <tr><td>Reached by the modeler</td><td>5 (100%)</td><td>150 (81%)</td><td>150 (53%)</td><td>68 (26%)</td><td>40 (14%)</td><td><strong>413 (40%)</strong></td></tr>
+  <tr><td>Reached by random search</td><td>1 (20%)</td><td>17 (9%)</td><td>17 (6%)</td><td>7 (3%)</td><td>4 (1%)</td><td>46 (5%)</td></tr>
+</table>
+<p>Random search gets the same 10 moves per target. It walks from the cube with random moves,
+starts again at the cube after 5, and reaches a target when any mesh on the way matches it.</p>
+<ul>
+  <li><strong>The modeler reaches 413 of 1,021 unseen shapes exactly, and random search reaches 46.</strong> That is nine times as many on the same number of moves.</li>
+  <li><strong>Reach falls as the trace gets longer.</strong> It goes from 81% at two moves to 14% at five.</li>
+  <li><strong>The misses end close.</strong> Of the 608 misses, 602 end closer to the target than the cube was. Their average gap falls from 0.041 at the cube to 0.010 at the end.</li>
+  <li><strong>The builds are short.</strong> A build makes 3.2 moves on average, and 87 of them ran into the limit of 10.</li>
+  <li><strong>The modeler often finds a shorter way than the trace.</strong> Three of the six reached targets above came from traces of 5 moves and were rebuilt in one or two. A trace made of random moves holds insets and slides that the final shape does not need.</li>
+  <li><strong>47 targets are the cube itself.</strong> Their traces hold insets only, and the right build is no moves at all. One of the six reached targets above is such a case.</li>
+  <li><strong>The moves match Blender.</strong> <code>moves.py</code> replays all 36,303 moves of round zero from the cube and gets the same faces in the same order, with every vertex within 0.00000024 of Blender's.</li>
+  <li><strong>Face order follows Blender's memory.</strong> An extrude deletes the old face and leaves its slot empty, and the next new face goes into that slot and not to the end of the list. A later move names its face by index, and <code>moves.py</code> keeps track of the empty slots for that reason.</li>
+</ul>
+
+<h2>Timings</h2>
+<p>On an Apple M2 Max: the 1,021 builds took 2.8 s, with the model on MPS and all builds run side
+by side. Random search on the same targets took 3.2 s. Replaying and checking all 36,303 moves of
+round zero took 2.45 s. Training the distance model again to save its weights took 376 s, and it
+gave the same numbers as in entry 0007-2.</p>
+</body>
+</html>
