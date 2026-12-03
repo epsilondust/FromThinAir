@@ -1,0 +1,162 @@
+{
+ "points-right-0": {
+  "guess": "slide -0.25",
+  "trace": "slide -0.25",
+  "apart": 1
+ },
+ "points-right-1": {
+  "guess": "extrude 1",
+  "trace": "extrude 1",
+  "apart": 1
+ },
+ "points-right-2": {
+  "guess": "extrude 1",
+  "trace": "extrude 1",
+  "apart": 1
+ },
+ "points-right-3": {
+  "guess": "extrude 1",
+  "trace": "extrude 1",
+  "apart": 2
+ },
+ "points-right-face-0": {
+  "guess": "slide -0.25",
+  "trace": "inset 0.2",
+  "apart": 2
+ },
+ "points-right-face-1": {
+  "guess": "extrude 0.5",
+  "trace": "slide 0.5",
+  "apart": 3
+ },
+ "points-right-face-2": {
+  "guess": "slide 0.25",
+  "trace": "extrude 0.25",
+  "apart": 1
+ },
+ "points-right-face-3": {
+  "guess": "extrude 1",
+  "trace": "inset 0.4",
+  "apart": 3
+ },
+ "points-wrong-face-0": {
+  "guess": "extrude 1",
+  "trace": "inset 0.2",
+  "apart": 3
+ },
+ "points-wrong-face-1": {
+  "guess": "extrude 1",
+  "trace": "slide -0.25",
+  "apart": 2
+ },
+ "points-wrong-face-2": {
+  "guess": "slide 0.5",
+  "trace": "slide 0.5",
+  "apart": 1
+ },
+ "points-wrong-face-3": {
+  "guess": "extrude 0.5",
+  "trace": "slide 0.5",
+  "apart": 1
+ },
+ "points-early-done-0": {
+  "guess": "done",
+  "trace": "slide 0.5",
+  "apart": 2
+ },
+ "points-early-done-1": {
+  "guess": "done",
+  "trace": "slide -0.5",
+  "apart": 2
+ },
+ "points-early-done-2": {
+  "guess": "done",
+  "trace": "slide -0.25",
+  "apart": 1
+ },
+ "points-early-done-3": {
+  "guess": "done",
+  "trace": "slide -0.25",
+  "apart": 2
+ },
+ "distance-right-0": {
+  "guess": "slide -0.25",
+  "trace": "slide -0.25",
+  "apart": 1
+ },
+ "distance-right-1": {
+  "guess": "slide -0.5",
+  "trace": "slide -0.5",
+  "apart": 1
+ },
+ "distance-right-2": {
+  "guess": "extrude 1",
+  "trace": "extrude 1",
+  "apart": 1
+ },
+ "distance-right-3": {
+  "guess": "extrude 0.5",
+  "trace": "extrude 0.5",
+  "apart": 1
+ },
+ "distance-right-face-0": {
+  "guess": "slide -0.25",
+  "trace": "inset 0.2",
+  "apart": 2
+ },
+ "distance-right-face-1": {
+  "guess": "slide -0.25",
+  "trace": "inset 0.2",
+  "apart": 3
+ },
+ "distance-right-face-2": {
+  "guess": "extrude 0.5",
+  "trace": "slide 0.5",
+  "apart": 1
+ },
+ "distance-right-face-3": {
+  "guess": "extrude 0.5",
+  "trace": "slide 0.5",
+  "apart": 3
+ },
+ "distance-wrong-face-0": {
+  "guess": "extrude 0.25",
+  "trace": "slide -0.25",
+  "apart": 2
+ },
+ "distance-wrong-face-1": {
+  "guess": "extrude 1",
+  "trace": "extrude 1",
+  "apart": 1
+ },
+ "distance-wrong-face-2": {
+  "guess": "extrude 0.5",
+  "trace": "slide 0.5",
+  "apart": 1
+ },
+ "distance-wrong-face-3": {
+  "guess": "extrude 0.5",
+  "trace": "extrude 0.5",
+  "apart": 1
+ },
+ "distance-early-done-0": {
+  "guess": "done",
+  "trace": "slide 0.5",
+  "apart": 2
+ },
+ "distance-early-done-1": {
+  "guess": "done",
+  "trace": "slide -0.5",
+  "apart": 2
+ },
+ "distance-early-done-2": {
+  "guess": "done",
+  "trace": "slide -0.5",
+  "apart": 2
+ },
+ "distance-early-done-3": {
+  "guess": "done",
+  "trace": "slide -0.25",
+  "apart": 2
+ }
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0007-2: The first modeler</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0007-1-pairs.html">0007-1</a></nav>
+<h1>0007-2: The first modeler</h1>
+<p class="meta">2026-12-02</p>
+
+<p>The modeler is a small network that looks at a current mesh and an end shape, and picks the
+next move. <a href="../modeler.py"><code>modeler.py</code></a> trains it on the pairs from
+<a href="0007-1-pairs.html">entry 0007-1</a> by copying the move each trace made. It gives one
+score for each face and move choice, plus one score for "done". A mesh has at most 26 faces and a
+face has 9 move choices, which makes 235 scores.</p>
+<p>The current mesh enters as one token per face: its center, normal, area and four corners. The
+end shape enters as 256 points on its surface, with no faces. One block of attention runs 8 times
+with the same weights. Two kinds of input were trained for 30 epochs each.</p>
+<table>
+  <tr><th>Input</th><th>How the end shape reaches the faces</th><th>Weights</th></tr>
+  <tr><td>Points</td><td>The faces attend to the 256 end points through a small encoder.</td><td>165,418</td></tr>
+  <tr><td>Distance</td><td>Each face gets two numbers about the end point nearest its center: how far it is, and how far along the normal.</td><td>115,210</td></tr>
+</table>
+
+<figure>
+  <img src="images/0007-2/curve.svg" alt="Two lines rising over 30 epochs. The distance input ends at 64 percent and the points input at 60 percent." style="width:100%">
+  <figcaption>The share of held-out pairs where the top score is the move in the trace, after each epoch.</figcaption>
+</figure>
+
+<h2>What we found</h2>
+<p>The 10,782 held-out pairs come from 718 surfaces the model never trained on. Of those pairs,
+6,062 have a move as the answer and 4,720 have "done".</p>
+<table>
+  <tr><th>Share of held-out pairs</th><th>Points</th><th>Distance</th><th>Blind guess</th></tr>
+  <tr><td>Top score is the trace's answer</td><td>59.6%</td><td>64.1%</td><td>1.3%</td></tr>
+  <tr><td>The trace's answer is in the top three</td><td>74.8%</td><td>79.1%</td><td></td></tr>
+  <tr><td>Right, when the answer is "done"</td><td>99.6%</td><td>99.9%</td><td></td></tr>
+  <tr><td>Right, when the answer is a move</td><td>28.4%</td><td>36.3%</td><td></td></tr>
+  <tr><td>Right face, when the answer is a move</td><td>41.5%</td><td>48.6%</td><td></td></tr>
+  <tr><td>Says "done" when a move is left</td><td>3.6%</td><td>2.5%</td><td></td></tr>
+</table>
+<table>
+  <tr><th>Moves apart</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+  <tr><td>Points, copied the trace</td><td>42.7%</td><td>21.3%</td><td>17.6%</td><td>13.8%</td><td>16.2%</td></tr>
+  <tr><td>Distance, copied the trace</td><td>58.0%</td><td>25.6%</td><td>19.9%</td><td>15.5%</td><td>14.6%</td></tr>
+</table>
+<table>
+  <tr><th>The trace's move</th><th>Extrude</th><th>Inset</th><th>Slide</th></tr>
+  <tr><td>Points, copied the trace</td><td>39.3%</td><td>17.8%</td><td>22.7%</td></tr>
+  <tr><td>Distance, copied the trace</td><td>48.7%</td><td>17.4%</td><td>33.5%</td></tr>
+</table>
+
+<h3>A different move often builds the same shape</h3>
+<p><a href="../reach.py"><code>reach.py</code></a> takes the 2,436 held-out pairs that are one move
+apart, applies the model's top guess in Blender, and compares the result with the end shape. Both
+are centered and scaled the way the model sees them.</p>
+<table>
+  <tr><th>Pairs one move apart</th><th>Points</th><th>Distance</th></tr>
+  <tr><td>The guess is the trace's move</td><td>1,041 (42.7%)</td><td>1,412 (58.0%)</td></tr>
+  <tr><td><strong>The guess builds the end shape</strong></td><td><strong>1,824 (74.9%)</strong></td><td><strong>2,232 (91.6%)</strong></td></tr>
+</table>
+<ul>
+  <li><strong>Copying undercounts the model.</strong> With the distance input, 820 guesses differ from the trace and still build the end shape exactly.</li>
+  <li><strong>Two things make moves equal.</strong> Extruding a whole side of a box and sliding it by the same amount give the same surface. Each shape is also centered before the model sees it, and growing a box to the left then looks the same as growing it to the right.</li>
+  <li><strong>The simple input beat the encoder.</strong> The distance input was ahead on nearly every row, with fewer weights and a third of the training time.</li>
+  <li><strong>The encoder needed sharper positions to learn at all.</strong> With plain coordinates it answered "done" on every pair for three epochs. It started to learn once sines and cosines of the coordinates were added to each point.</li>
+  <li><strong>"Done" is nearly solved.</strong> Both models tell a finished shape from an unfinished one more than 99% of the time.</li>
+  <li><strong>Insets are the hard move.</strong> An inset changes no shape, and the model has to see that a later move needs the new face. Both models copy 17% of them.</li>
+  <li><strong>Pairs more than one move apart were scored by copying only.</strong> Several orders of moves reach the same end, and that score cannot tell a wrong move from another valid one.</li>
+</ul>
+
+<h3>What the guesses look like</h3>
+<p>These are guesses of the distance model. Each row shows the current mesh with the guessed face
+in orange, the same mesh with the trace's face in orange, and the end shape. They are the first two
+of each outcome and are not hand-picked.</p>
+<p><strong>Copied the trace.</strong></p>
+<div class="frames">
+  <figure><img src="images/0007-2/distance-right-0-guess.svg" alt="The current mesh with the guessed face in orange"><figcaption>Guess: slide -0.25</figcaption></figure>
+  <figure><img src="images/0007-2/distance-right-0-trace.svg" alt="The current mesh with the face the trace used in orange"><figcaption>Trace: slide -0.25</figcaption></figure>
+  <figure><img src="images/0007-2/distance-right-0-end.svg" alt="The end shape"><figcaption>End shape, 1 move away</figcaption></figure>
+</div>
+<div class="frames">
+  <figure><img src="images/0007-2/distance-right-1-guess.svg" alt="The current mesh with the guessed face in orange"><figcaption>Guess: slide -0.5</figcaption></figure>
+  <figure><img src="images/0007-2/distance-right-1-trace.svg" alt="The current mesh with the face the trace used in orange"><figcaption>Trace: slide -0.5</figcaption></figure>
+  <figure><img src="images/0007-2/distance-right-1-end.svg" alt="The end shape"><figcaption>End shape, 1 move away</figcaption></figure>
+</div>
+<p><strong>Right face, other move.</strong></p>
+<div class="frames">
+  <figure><img src="images/0007-2/distance-right-face-0-guess.svg" alt="The current mesh with the guessed face in orange"><figcaption>Guess: slide -0.25</figcaption></figure>
+  <figure><img src="images/0007-2/distance-right-face-0-trace.svg" alt="The current mesh with the face the trace used in orange"><figcaption>Trace: inset 0.2</figcaption></figure>
+  <figure><img src="images/0007-2/distance-right-face-0-end.svg" alt="The end shape"><figcaption>End shape, 2 moves away</figcaption></figure>
+</div>
+<div class="frames">
+  <figure><img src="images/0007-2/distance-right-face-1-guess.svg" alt="The current mesh with the guessed face in orange"><figcaption>Guess: slide -0.25</figcaption></figure>
+  <figure><img src="images/0007-2/distance-right-face-1-trace.svg" alt="The current mesh with the face the trace used in orange"><figcaption>Trace: inset 0.2</figcaption></figure>
+  <figure><img src="images/0007-2/distance-right-face-1-end.svg" alt="The end shape"><figcaption>End shape, 3 moves away</figcaption></figure>
+</div>
+<p><strong>Other face.</strong></p>
+<div class="frames">
+  <figure><img src="images/0007-2/distance-wrong-face-0-guess.svg" alt="The current mesh with the guessed face in orange"><figcaption>Guess: extrude 0.25</figcaption></figure>
+  <figure><img src="images/0007-2/distance-wrong-face-0-trace.svg" alt="The current mesh with the face the trace used in orange"><figcaption>Trace: slide -0.25</figcaption></figure>
+  <figure><img src="images/0007-2/distance-wrong-face-0-end.svg" alt="The end shape"><figcaption>End shape, 2 moves away</figcaption></figure>
+</div>
+<div class="frames">
+  <figure><img src="images/0007-2/distance-wrong-face-1-guess.svg" alt="The current mesh with the guessed face in orange"><figcaption>Guess: extrude 1</figcaption></figure>
+  <figure><img src="images/0007-2/distance-wrong-face-1-trace.svg" alt="The current mesh with the face the trace used in orange"><figcaption>Trace: extrude 1</figcaption></figure>
+  <figure><img src="images/0007-2/distance-wrong-face-1-end.svg" alt="The end shape"><figcaption>End shape, 1 move away</figcaption></figure>
+</div>
+<p><strong>Said done too early.</strong></p>
+<div class="frames">
+  <figure><img src="images/0007-2/distance-early-done-0-guess.svg" alt="The current mesh with the guessed face in orange"><figcaption>Guess: done</figcaption></figure>
+  <figure><img src="images/0007-2/distance-early-done-0-trace.svg" alt="The current mesh with the face the trace used in orange"><figcaption>Trace: slide 0.5</figcaption></figure>
+  <figure><img src="images/0007-2/distance-early-done-0-end.svg" alt="The end shape"><figcaption>End shape, 2 moves away</figcaption></figure>
+</div>
+<div class="frames">
+  <figure><img src="images/0007-2/distance-early-done-1-guess.svg" alt="The current mesh with the guessed face in orange"><figcaption>Guess: done</figcaption></figure>
+  <figure><img src="images/0007-2/distance-early-done-1-trace.svg" alt="The current mesh with the face the trace used in orange"><figcaption>Trace: slide -0.5</figcaption></figure>
+  <figure><img src="images/0007-2/distance-early-done-1-end.svg" alt="The end shape"><figcaption>End shape, 2 moves away</figcaption></figure>
+</div>
+
+<h2>Timings</h2>
+<p>On an Apple M2 Max with MPS: making the features for all 46,303 steps took 4.5 s. Training took
+528 s for the distance input, at 17.6 s per epoch, and 1,773 s for the points input, at 59.1 s per
+epoch. The two runs overlapped for the first 9 minutes. Building 4,872 guesses in Blender took
+2.9 s.</p>
+</body>
+</html>

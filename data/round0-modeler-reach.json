@@ -1,0 +1,14 @@
+{
+ "points": {
+  "pairs": 2436,
+  "copied_the_trace": 1041,
+  "built_the_end_shape": 1824,
+  "seconds": 1.3889538749936037
+ },
+ "distance": {
+  "pairs": 2436,
+  "copied_the_trace": 1412,
+  "built_the_end_shape": 2232,
+  "seconds": 1.4730434159864672
+ }
+}
