@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0007-1: Training pairs from round zero</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0003-4-sf3d.html">0003-4</a></nav>
+<h1>0007-1: Training pairs from round zero</h1>
+<p class="meta">2026-12-02</p>
+
+<p>A pair is two steps of one trace. The earlier step is the current mesh, the later step is the
+end mesh, and the answer is the next move the trace made. When both steps are the same, the answer
+is "done". <a href="../pairs.py"><code>pairs.py</code></a> lists every pair in round zero and
+writes <code>data/round0-pairs.npz</code>. The end mesh will be shown to the model as surface
+points only, with no faces.</p>
+
+<p>These are the six steps of sample trace 3 from
+<a href="0000-2-executor-and-player.html">entry 0000-2</a>. The orange face is where the next move
+lands.</p>
+<div class="frames grid">
+  <figure><img src="images/0000-2/step-0.svg" alt="Step 0, the cube"><figcaption>Step 0, then inset</figcaption></figure>
+  <figure><img src="images/0000-2/step-1.svg" alt="Step 1"><figcaption>Step 1, then extrude</figcaption></figure>
+  <figure><img src="images/0000-2/step-2.svg" alt="Step 2"><figcaption>Step 2, then extrude</figcaption></figure>
+  <figure><img src="images/0000-2/step-3.svg" alt="Step 3"><figcaption>Step 3, then slide</figcaption></figure>
+  <figure><img src="images/0000-2/step-4.svg" alt="Step 4"><figcaption>Step 4, then inset</figcaption></figure>
+  <figure><img src="images/0000-2/step-5.svg" alt="Step 5, the final mesh"><figcaption>Step 5</figcaption></figure>
+</div>
+<p>The table shows which pairs of that trace are kept. A row is the current step and a column is
+the end step.</p>
+<table>
+  <tr><th>Current \ End</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+  <tr><td>0</td><td>done</td><td>dropped</td><td>inset</td><td>inset</td><td>inset</td><td>dropped</td></tr>
+  <tr><td>1</td><td></td><td>done</td><td>extrude</td><td>extrude</td><td>extrude</td><td>dropped</td></tr>
+  <tr><td>2</td><td></td><td></td><td>done</td><td>extrude</td><td>extrude</td><td>dropped</td></tr>
+  <tr><td>3</td><td></td><td></td><td></td><td>done</td><td>slide</td><td>dropped</td></tr>
+  <tr><td>4</td><td></td><td></td><td></td><td></td><td>done</td><td>dropped</td></tr>
+  <tr><td>5</td><td></td><td></td><td></td><td></td><td></td><td>done</td></tr>
+</table>
+<p>Steps 1 and 5 each follow an inset. An inset on a flat face leaves the surface where it was,
+and a pair that ends there looks the same as the pair that ends one step earlier. Those pairs are
+dropped. The first inset is still learned, from the pairs that end at steps 2, 3 and 4, where a
+later extrude uses the face it made.</p>
+
+<h2>What we found</h2>
+<table>
+  <tr><th>Pairs</th><th>Count</th></tr>
+  <tr><td>All pairs with a move as the answer</td><td>89,990</td></tr>
+  <tr><td>Dropped, because the last move changed no shape</td><td>29,679</td></tr>
+  <tr><td><strong>Kept, with a move as the answer</strong></td><td><strong>60,311</strong></td></tr>
+  <tr><td>Kept, with "done" as the answer</td><td>46,303</td></tr>
+</table>
+<table>
+  <tr><th>Moves apart</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+  <tr><td>Kept pairs</td><td>24,227</td><td>17,665</td><td>10,944</td><td>5,554</td><td>1,921</td></tr>
+</table>
+<table>
+  <tr><th>Move</th><th>Changed the shape</th><th>Changed no shape</th></tr>
+  <tr><td>Extrude</td><td>12,321</td><td>19</td></tr>
+  <tr><td>Inset</td><td>118</td><td>12,048</td></tr>
+  <tr><td>Slide</td><td>11,788</td><td>9</td></tr>
+</table>
+<ul>
+  <li><strong>A third of the pairs are dropped.</strong> They end on a move that the end shape cannot show.</li>
+  <li><strong>The move type does not settle it.</strong> 118 insets changed the shape, and 28 extrudes and slides changed nothing. The rule checks the surface itself: a move changed the shape when it left a vertex more than 0.00001 off the other surface. The 28 were not looked at.</li>
+  <li><strong>Insets survive only when a later move builds on them.</strong> Of the 60,311 kept pairs, 12,501 have an inset as the answer, 24,378 an extrude and 23,432 a slide.</li>
+  <li><strong>The split holds out whole surfaces.</strong> One surface group in ten goes to the test side, with every trace that builds it. That is 718 of the 7,188 surfaces, 1,021 traces and 10,782 pairs. The other 95,832 pairs are for training.</li>
+</ul>
+
+<h2>Timings</h2>
+<p>On an Apple M2 Max with one process, listing every pair in the 10,000 traces took 10.16 s. That
+includes the surface check on all 36,303 moves.</p>
+</body>
+</html>
