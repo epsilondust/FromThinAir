@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0008-2: Beam search over the modeler's guesses</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0008-1-builds.html">0008-1</a></nav>
+<h1>0008-2: Beam search over the modeler's guesses</h1>
+<p class="meta">2026-12-03</p>
+
+<p>The builds in <a href="0008-1-builds.html">entry 0008-1</a> took only the modeler's top guess at
+each step, and one wrong move ended the build. A beam search keeps the best few unfinished builds.
+At each step it tries the modeler's top moves on every one of them, and it checks each new mesh
+against the target. It stops at the first mesh that matches. <a href="../beam.py"><code>beam.py</code></a>
+runs it on the same 1,021 held-out targets with the same model, up to 6 moves deep. Nothing was
+trained again.</p>
+
+<p>These six targets were missed by the top guess and reached by the widest search.</p>
+<div class="frames grid">
+  <figure><img src="images/0008-2/gained-0-target.svg" alt="Target shape"><figcaption>Target, 3 in the trace</figcaption></figure>
+  <figure><img src="images/0008-2/gained-0-built.svg" alt="The shape the search built"><figcaption>Built in 3, after 41 tried</figcaption></figure>
+  <figure><img src="images/0008-2/gained-1-target.svg" alt="Target shape"><figcaption>Target, 2 in the trace</figcaption></figure>
+  <figure><img src="images/0008-2/gained-1-built.svg" alt="The shape the search built"><figcaption>Built in 2, after 26 tried</figcaption></figure>
+  <figure><img src="images/0008-2/gained-2-target.svg" alt="Target shape"><figcaption>Target, 5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-2/gained-2-built.svg" alt="The shape the search built"><figcaption>Built in 2, after 11 tried</figcaption></figure>
+  <figure><img src="images/0008-2/gained-3-target.svg" alt="Target shape"><figcaption>Target, 5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-2/gained-3-built.svg" alt="The shape the search built"><figcaption>Built in 2, after 21 tried</figcaption></figure>
+  <figure><img src="images/0008-2/gained-4-target.svg" alt="Target shape"><figcaption>Target, 5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-2/gained-4-built.svg" alt="The shape the search built"><figcaption>Built in 3, after 31 tried</figcaption></figure>
+  <figure><img src="images/0008-2/gained-5-target.svg" alt="Target shape"><figcaption>Target, 4 in the trace</figcaption></figure>
+  <figure><img src="images/0008-2/gained-5-built.svg" alt="The shape the search built"><figcaption>Built in 3, after 116 tried</figcaption></figure>
+</div>
+
+<p>These are the first six targets that the widest search still missed.</p>
+<div class="frames grid">
+  <figure><img src="images/0008-2/missed-0-target.svg" alt="A target the search missed"><figcaption>5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-2/missed-1-target.svg" alt="A target the search missed"><figcaption>3 in the trace</figcaption></figure>
+  <figure><img src="images/0008-2/missed-2-target.svg" alt="A target the search missed"><figcaption>5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-2/missed-3-target.svg" alt="A target the search missed"><figcaption>5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-2/missed-4-target.svg" alt="A target the search missed"><figcaption>4 in the trace</figcaption></figure>
+  <figure><img src="images/0008-2/missed-5-target.svg" alt="A target the search missed"><figcaption>3 in the trace</figcaption></figure>
+</div>
+
+
+<h2>What we found</h2>
+<table>
+  <tr><th>Moves in the target's trace</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>All</th></tr>
+  <tr><td>Targets</td><td>5</td><td>186</td><td>284</td><td>260</td><td>286</td><td>1,021</td></tr>
+  <tr><td>Top guess only</td><td>5 (100%)</td><td>151 (81%)</td><td>157 (55%)</td><td>77 (30%)</td><td>42 (15%)</td><td><strong>432 (42%)</strong></td></tr>
+  <tr><td>5 builds kept, 3 guesses on each</td><td>5 (100%)</td><td>177 (95%)</td><td>207 (73%)</td><td>129 (50%)</td><td>79 (28%)</td><td><strong>597 (58%)</strong></td></tr>
+  <tr><td>20 builds kept, 5 guesses on each</td><td>5 (100%)</td><td>182 (98%)</td><td>242 (85%)</td><td>161 (62%)</td><td>107 (37%)</td><td><strong>697 (68%)</strong></td></tr>
+  <tr><td>Random search, 600 moves per target</td><td>5 (100%)</td><td>117 (63%)</td><td>93 (33%)</td><td>44 (17%)</td><td>17 (6%)</td><td><strong>276 (27%)</strong></td></tr>
+</table>
+<table>
+  <tr><th>Search</th><th>Moves tried per target, average</th><th>Most moves tried</th><th>Reached in fewer moves than the trace</th></tr>
+  <tr><td>Top guess only</td><td>4</td><td>6</td><td>341</td></tr>
+  <tr><td>5 builds kept, 3 guesses on each</td><td>34</td><td>72</td><td>438</td></tr>
+  <tr><td>20 builds kept, 5 guesses on each</td><td>159</td><td>430</td><td>482</td></tr>
+  <tr><td>Random search</td><td>600 at most</td><td>600</td><td></td></tr>
+</table>
+<ul>
+  <li><strong>Search lifts reach from 42% to 68% with the same model.</strong> The widest search reaches 697 of 1,021 targets and tries 159 moves per target on average.</li>
+  <li><strong>The gain is largest on long traces.</strong> At five moves, reach goes from 42 targets to 107. At four it goes from 77 to 161.</li>
+  <li><strong>Random search with 600 moves reaches 27%.</strong> The widest search reaches two and a half times as many targets with about a quarter of the moves.</li>
+  <li><strong>Most builds are shorter than the trace.</strong> Of the 697 targets the widest search reached, 482 were built in fewer moves than the random trace that made them.</li>
+  <li><strong>The top guess reaches 432 here and 413 in entry 0008-1.</strong> This search stops as soon as a mesh matches. In entry 0008-1 the modeler had to say "done" itself, and a build could walk past its target or stop short.</li>
+  <li><strong>324 targets are still missed.</strong> The search keeps the builds the modeler scores highest, and on those targets the right build fell out of the 20 it kept.</li>
+</ul>
+
+<h2>Timings</h2>
+<p>On an Apple M2 Max with the model on MPS, for all 1,021 targets: the top guess took 23.7 s,
+the search with 5 kept took 27.0 s, and the search with 20 kept took 47.3 s. Random
+search with 600 moves per target took 34.7 s.</p>
+</body>
+</html>

@@ -40,7 +40,11 @@ def framed(verts, quads):
 
 
 def same_shape(a, b):
-    return not changes_shape(framed(*a), framed(*b), eps=1e-4)
+    a, b = framed(*a), framed(*b)
+    # Two shapes with different side lengths cannot match. This quick test skips most of the work.
+    if np.abs(np.ptp(a[0], axis=0) - np.ptp(b[0], axis=0)).max() > 1e-4:
+        return False
+    return not changes_shape(a, b, eps=1e-4)
 
 
 def build(model, targets):
@@ -76,10 +80,10 @@ def build(model, targets):
     return meshes, made
 
 
-def random_search(target, rng):
+def random_search(target, rng, calls=MAX_MOVES):
     """Say whether random walks from the cube pass through the target within the move limit."""
     mesh = cube()
-    for call in range(MAX_MOVES):
+    for call in range(calls):
         if call % WALK == 0:
             mesh = cube()
         op, amount = rng.choice(CHOICES)
