@@ -4,7 +4,8 @@
     python modeler.py data/round0.npz --input distance
 
 It needs NumPy and PyTorch. It reads the pairs written by pairs.py, and it writes its results
-next to the shard as round0-modeler-points.json and round0-modeler-points.npz.
+next to the shard as round0-modeler-points.json and round0-modeler-points.npz, and its weights
+as round0-modeler-points.pt.
 
 The output is one score for each face and move choice, plus one score for "done". A mesh has
 at most 26 faces and a face has 9 move choices, so there are 26 * 9 + 1 = 235 scores.
@@ -238,6 +239,7 @@ def main():
     print(f"TIME training {seconds:.1f}s, {seconds / args.epochs:.1f}s per epoch")
     out = args.shard.replace(".npz", f"-modeler-{args.input}")
     json.dump(results, open(out + ".json", "w"), indent=1)
+    torch.save(model.state_dict(), out + ".pt")
     np.savez_compressed(out + ".npz", pair=test.cpu().numpy(), guess=guess.cpu().numpy(), label=label.cpu().numpy())
 
 
