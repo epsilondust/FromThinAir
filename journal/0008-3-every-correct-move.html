@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0008-3: Training on every correct move</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0008-2-beam.html">0008-2</a> · next: <a href="0008-4-search-builds.html">0008-4</a></nav>
+<h1>0008-3: Training on every correct move</h1>
+<p class="meta">2026-12-03</p>
+
+<p>The first modeler was trained to copy the trace, and a guess that built the right shape with
+another move counted as wrong. <a href="../answers.py"><code>answers.py</code></a> tries every legal
+move at every step of every trace and lists the ones that are as good as the trace's own. When the
+end is one move away, any move that builds the end shape is correct. When the end is further away,
+a move is correct only when it builds the same mesh as the trace's next step, face for face, because
+the rest of the trace needs those faces. The same model was then trained again with
+<code>modeler.py --answers</code>, where it is charged only for belief placed outside the correct
+moves. Builds and beam search were run again on the same 1,021 held-out targets.</p>
+
+<p>These are the first six targets that the widest search still missed with the new model.</p>
+<div class="frames grid">
+  <figure><img src="images/0008-3/missed-0-target.svg" alt="A target the search missed"></figure>
+  <figure><img src="images/0008-3/missed-1-target.svg" alt="A target the search missed"></figure>
+  <figure><img src="images/0008-3/missed-2-target.svg" alt="A target the search missed"></figure>
+  <figure><img src="images/0008-3/missed-3-target.svg" alt="A target the search missed"></figure>
+  <figure><img src="images/0008-3/missed-4-target.svg" alt="A target the search missed"></figure>
+  <figure><img src="images/0008-3/missed-5-target.svg" alt="A target the search missed"></figure>
+</div>
+
+<h2>What we found</h2>
+<table>
+  <tr><th>Correct moves per step</th><th>Average</th><th>Most</th><th>Steps with more than one</th></tr>
+  <tr><td>End one move away</td><td>8.06</td><td>122</td><td>28,119 of 36,303 (77.5%)</td></tr>
+  <tr><td>End further away</td><td>1.13</td><td>16</td><td>4,583 of 36,303 (12.6%)</td></tr>
+</table>
+<table>
+  <tr><th>Targets reached, of 1,021</th><th>Trained to copy the trace</th><th>Trained on every correct move</th></tr>
+  <tr><td>Build with the top guess, until the modeler says "done"</td><td>413</td><td>416</td></tr>
+  <tr><td>Search, top guess only</td><td>432</td><td>436</td></tr>
+  <tr><td>Search, 5 builds kept, 3 guesses on each</td><td>597</td><td>605</td></tr>
+  <tr><td>Search, 20 builds kept, 5 guesses on each</td><td><strong>697 (68%)</strong></td><td><strong>700 (69%)</strong></td></tr>
+</table>
+<table>
+  <tr><th>Moves in the target's trace</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+  <tr><td>Widest search, trained to copy</td><td>5</td><td>182</td><td>242</td><td>161</td><td>107</td></tr>
+  <tr><td>Widest search, every correct move</td><td>5</td><td>182</td><td>242</td><td>167</td><td>104</td></tr>
+</table>
+<ul>
+  <li><strong>Reach did not move.</strong> The widest search goes from 697 targets to 700, and the plain build from 413 to 416. Each number comes from one training run, and a difference of three targets is inside what a second run could change.</li>
+  <li><strong>The copying model already picked correct moves.</strong> On held-out pairs one move from the end, the new model picks a correct move 91.2% of the time. The copying model built the end shape on 91.6% of those pairs in <a href="0007-2-modeler.html">entry 0007-2</a>. Counting those moves as wrong during training did not hold it back.</li>
+  <li><strong>Most extra answers sit one move from the end.</strong> There a step has 8.06 correct moves on average. Further from the end it has 1.13, because a slid or mirrored mesh has the right shape and the wrong faces for the moves that follow.</li>
+  <li><strong>The misses are further from the end.</strong> With the end two moves away the new model picks a correct move 29.9% of the time, and with it five moves away 15.7%. An inset is still picked 16.5% of the time when the trace made one.</li>
+  <li><strong>The far rule is strict.</strong> It accepts only moves that give the trace's own next mesh. A move that leads to the end shape by another route is still counted as wrong, and 485 of the 700 reached targets were built by such a shorter route.</li>
+</ul>
+
+<h2>Timings</h2>
+<p>On an Apple M2 Max: listing the correct moves for all 36,303 steps took 63.6 s on all cores,
+which is 11 minutes of processor time. Training took 376.7 s for 30 epochs on MPS. The plain
+builds took 2.4 s. The searches took 22.5 s, 27.9 s and 47.1 s for all 1,021 targets.</p>
+</body>
+</html>

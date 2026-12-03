@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0008-6: What beam search is</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0008-5-attention-heads-lesson.html">0008-5</a> · next: <a href="0008-7-harder-targets-lesson.html">0008-7</a></nav>
+<h1>0008-6: What beam search is</h1>
+<p class="meta">2026-12-03</p>
+
+<p>This entry explains the search in <a href="../beam.py"><code>beam.py</code></a>, which
+<a href="0008-2-beam.html">entry 0008-2</a> measured. It measures nothing new. Beam search explores
+several builds at once and keeps only the most promising ones.</p>
+
+<p>The drawing shows a small search that keeps 2 meshes and tries 3 guesses on each. Every square is
+a mesh, and every line is one move.</p>
+<figure><img src="images/0008-6/beam.svg" alt="A tree of meshes that starts at the cube. At each level the best two meshes are kept and the rest are dropped, until one mesh matches the target."></figure>
+
+<h2>The problem it solves</h2>
+<p>The plain build follows the modeler's top guess at every step. One wrong move loses the build,
+because a build never goes back, and the right move was often the modeler's second or third guess.
+Trying every move is the other extreme. A mesh has about 100 legal moves, and 5 moves deep that is
+10 billion builds. Beam search sits between the two.</p>
+
+<h2>How it works</h2>
+<ol>
+  <li>Start with the cube.</li>
+  <li>Ask the modeler for its top 5 moves and apply each one. That gives 5 new meshes.</li>
+  <li>Check each mesh against the target. A match ends the search.</li>
+  <li>Keep the 20 best meshes and drop the rest. The best are the ones whose moves the modeler was most sure of.</li>
+  <li>Ask for the top 5 moves on each kept mesh, which gives up to 100 new meshes, and go back to step 3.</li>
+  <li>Stop at 6 moves deep.</li>
+</ol>
+<p>The kept set is called the beam, and its size is the width. The width is 20 in the widest search
+of entry 0008-2.</p>
+
+<h2>Why it helps</h2>
+<p>A build that starts with the modeler's third guess stays alive when its later moves look good.
+The search recovers from an early mistake that would end a plain build. With the same model, the
+top guess alone reaches 432 of 1,021 held-out targets. With 20 meshes kept and 5 guesses on each,
+the search reaches 697 and tries about 159 moves per target.</p>
+
+<h2>Its limit</h2>
+<p>The search can still drop the right build. When the correct path looks unpromising early on, it
+falls out of the 20 and never comes back. That is what happens on the 324 targets the widest search
+still misses.</p>
+</body>
+</html>

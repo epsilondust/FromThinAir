@@ -1,0 +1,11 @@
+{
+ "training_shapes": 8979,
+ "reached": 6138,
+ "builds_used": 5659,
+ "builds_shorter_than_the_trace": 3746,
+ "pairs": 39975,
+ "pairs_with_a_move": 21445,
+ "moves_in_the_traces_replaced": 18784,
+ "moves_in_the_builds": 12871,
+ "seconds": 452.9182502919575
+}

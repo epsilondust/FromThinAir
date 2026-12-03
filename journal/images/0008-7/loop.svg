@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="system-ui, sans-serif" font-size="13">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2a6fdb"/></marker></defs>
+<rect width="720" height="330" fill="#f4f5f7"/>
+<rect x="60" y="30" width="220" height="84" rx="6" fill="#ffffff" stroke="#2a6fdb" stroke-width="2"/>
+<text x="170" y="54" text-anchor="middle" fill="#2a6fdb" font-weight="600">Targets</text>
+<text x="170" y="76" text-anchor="middle" fill="#1f2430">shapes to aim at</text>
+<rect x="440" y="30" width="220" height="84" rx="6" fill="#ffffff" stroke="#2a6fdb" stroke-width="2"/>
+<text x="550" y="54" text-anchor="middle" fill="#2a6fdb" font-weight="600">Search</text>
+<text x="550" y="76" text-anchor="middle" fill="#1f2430">the modeler builds toward</text>
+<text x="550" y="93" text-anchor="middle" fill="#1f2430">each target</text>
+<rect x="440" y="210" width="220" height="84" rx="6" fill="#ffffff" stroke="#2a6fdb" stroke-width="2"/>
+<text x="550" y="234" text-anchor="middle" fill="#2a6fdb" font-weight="600">Builds</text>
+<text x="550" y="256" text-anchor="middle" fill="#1f2430">every attempt is kept,</text>
+<text x="550" y="273" text-anchor="middle" fill="#1f2430">named by the shape it made</text>
+<rect x="60" y="210" width="220" height="84" rx="6" fill="#ffffff" stroke="#2a6fdb" stroke-width="2"/>
+<text x="170" y="234" text-anchor="middle" fill="#2a6fdb" font-weight="600">Training</text>
+<text x="170" y="256" text-anchor="middle" fill="#1f2430">the modeler learns</text>
+<text x="170" y="273" text-anchor="middle" fill="#1f2430">from the builds</text>
+<line x1="280" y1="72" x2="440" y2="72" stroke="#2a6fdb" stroke-width="2" marker-end="url(#a)"/>
+<line x1="550" y1="114" x2="550" y2="210" stroke="#2a6fdb" stroke-width="2" marker-end="url(#a)"/>
+<line x1="440" y1="252" x2="280" y2="252" stroke="#2a6fdb" stroke-width="2" marker-end="url(#a)"/>
+<line x1="170" y1="210" x2="170" y2="114" stroke="#2a6fdb" stroke-width="2" marker-end="url(#a)"/>
+<text x="360" y="62" text-anchor="middle" fill="#5c6470">the only prompt</text>
+<text x="182" y="158" fill="#5c6470">harder targets: a shape it reaches,</text>
+<text x="182" y="175" fill="#5c6470">plus one or two more moves</text>
+</svg>

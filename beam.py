@@ -72,6 +72,8 @@ def search(model, target, goal, width, top, rng):
 
 if __name__ == "__main__":
     shard, out = sys.argv[1], sys.argv[2]
+    # An optional third word picks other weights, such as "-any", and is added to the name of the results file.
+    tag = sys.argv[3] if len(sys.argv) > 3 else ""
     os.makedirs(out, exist_ok=True)
     d = dict(np.load(shard))
     pairs = dict(np.load(shard.replace(".npz", "-pairs.npz")))
@@ -80,8 +82,10 @@ if __name__ == "__main__":
     targets = [step_mesh(d, corner_start, d["trace_step_start"][t + 1] - 1) for t in traces]
     length = np.diff(d["trace_move_start"])[traces]
 
-    model = Modeler(encoder=False).to(DEVICE)
-    model.load_state_dict(torch.load(shard.replace(".npz", "-modeler-distance.pt"), map_location=DEVICE))
+    weights = torch.load(shard.replace(".npz", f"-modeler-distance{tag}.pt"), map_location=DEVICE)
+    # The width of the model is read from the weights themselves.
+    model = Modeler(encoder=False, dim=len(weights["done"])).to(DEVICE)
+    model.load_state_dict(weights)
     model.eval()
     rng = np.random.default_rng(0)
     goals = torch.from_numpy(np.stack([step_features(v, f, rng)[1] for v, f in targets]).astype(np.float32)).to(DEVICE)
@@ -116,7 +120,7 @@ if __name__ == "__main__":
     }
     results["targets_by_trace_length"] = {int(n): int((length == n).sum()) for n in range(1, 6)}
     print(f"random search with {budget} moves per target: reached {by_chance.sum()}, by trace length {results['random_search']['by_trace_length']}, TIME {seconds:.1f}s")
-    json.dump(results, open(shard.replace(".npz", "-beam.json"), "w"), indent=1)
+    json.dump(results, open(shard.replace(".npz", f"-beam{tag}.json"), "w"), indent=1)
 
     # The first targets that the plain build missed and the widest search reached, and the first it still missed.
     plain, wide = found[SETTINGS[0]], found[SETTINGS[-1]]

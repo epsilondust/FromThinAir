@@ -2,6 +2,7 @@
 
     python modeler.py data/round0.npz --input points
     python modeler.py data/round0.npz --input distance
+    python modeler.py data/round0.npz --input distance --answers
 
 It needs NumPy and PyTorch. It reads the pairs written by pairs.py, and it writes its results
 next to the shard as round0-modeler-points.json and round0-modeler-points.npz, and its weights
@@ -16,6 +17,11 @@ centered and scaled to a bounding box diagonal of 1 on its own.
 
 --input points     the face tokens attend to the end points through a small encoder
 --input distance   no encoder. Each face gets two numbers about the end point nearest its center.
+--answers          count every move listed by answers.py as correct, and not only the trace's own move.
+                   The files it writes get "-any" added to their names.
+--found            train on the builds that found.py searched out. Where a build took the place of a
+                   trace, the pairs of that trace are left out. The files get "-found" added.
+--dim 216          a width other than 96 is added to the names too, as "-dim216".
 """
 
 import argparse
@@ -52,7 +58,7 @@ def step_features(verts, faces, rng):
     return tokens, sample_points(verts, faces, POINTS, rng)
 
 
-def load(shard_path):
+def load(shard_path, answers=False, found=False):
     """Return the features of every step and the pairs, as arrays."""
     d = dict(np.load(shard_path))
     pairs = dict(np.load(shard_path.replace(".npz", "-pairs.npz")))
@@ -70,7 +76,34 @@ def load(shard_path):
     names = [str(name) for name in d["op_names"]]
     choice = np.array([CHOICES.index((names[op], float(amount))) for op, amount in zip(d["move_op"], d["move_amount"])])
     label = np.where(pairs["move"] >= 0, d["move_face"][pairs["move"]] * len(CHOICES) + choice[pairs["move"]], DONE)
-    return dict(tokens=tokens, points=points, count=count, label=label, **pairs)
+    # One row of flags per pair: the answers that count as correct. Without answers.py that is the trace's move alone.
+    correct = np.zeros((len(label), DONE + 1), bool)
+    correct[np.arange(len(label)), label] = True
+    if answers:
+        sets = np.load(shard_path.replace(".npz", "-answers.npz"))
+        moving, one_apart = pairs["move"] >= 0, pairs["end"] - pairs["current"] == 1
+        correct[moving & one_apart] = sets["near"][pairs["move"][moving & one_apart]]
+        correct[moving & ~one_apart] = sets["far"][pairs["move"][moving & ~one_apart]]
+    if found:
+        f = np.load(shard_path.replace(".npz", "-found.npz"))
+        keep = ~np.isin(pairs["trace"], f["replaced"])
+        assert not pairs["test"][~keep].any()  # Only training traces are ever replaced.
+        pairs = {k: v[keep] for k, v in pairs.items()}
+        n = len(f["label"])
+        extra = np.zeros((n, DONE + 1), bool)
+        extra[np.arange(n), f["label"]] = True
+        # The meshes of the builds are added after the steps of the shard.
+        pairs = dict(trace=np.concatenate([pairs["trace"], np.full(n, -1)]), move=np.concatenate([pairs["move"], np.full(n, -1)]),
+                     current=np.concatenate([pairs["current"], f["current"] + steps]), end=np.concatenate([pairs["end"], f["end"] + steps]),
+                     test=np.concatenate([pairs["test"], np.zeros(n, bool)]))
+        label, correct = np.concatenate([label[keep], f["label"]]), np.concatenate([correct[keep], extra])
+        tokens, points, count = np.concatenate([tokens, f["tokens"]]), np.concatenate([points, f["points"]]), np.concatenate([count, f["count"]])
+    return dict(tokens=tokens, points=points, count=count, label=label, correct=correct, **pairs)
+
+
+def loss_of(scores, correct):
+    """The model is charged for the share of its belief that sits outside the correct answers."""
+    return -scores.log_softmax(-1).masked_fill(~correct, float("-inf")).logsumexp(-1).mean()
 
 
 WAVES = 6
@@ -168,12 +201,14 @@ def main():
     p.add_argument("--passes", type=int, default=8)
     p.add_argument("--lr", type=float, default=3e-4)
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--answers", action="store_true")
+    p.add_argument("--found", action="store_true")
     args = p.parse_args()
     self_check()
     torch.manual_seed(args.seed)
 
     clock = time.perf_counter()
-    data = {k: torch.from_numpy(np.asarray(v)).to(DEVICE) for k, v in load(args.shard).items()}
+    data = {k: torch.from_numpy(np.asarray(v)).to(DEVICE) for k, v in load(args.shard, args.answers, args.found).items()}
     train, test = torch.where(~data["test"])[0], torch.where(data["test"])[0]
     print(f"device {DEVICE}, train pairs {len(train)}, test pairs {len(test)}, TIME features {time.perf_counter() - clock:.1f}s")
 
@@ -190,7 +225,7 @@ def main():
         total = 0.0
         for i in range(0, len(order) - args.batch + 1, args.batch):
             index = order[i:i + args.batch]
-            loss = F.cross_entropy(model(*batch(data, index)), data["label"][index])
+            loss = loss_of(model(*batch(data, index)), data["correct"][index])
             optimizer.zero_grad()
             loss.backward()
             optimizer.step()
@@ -200,8 +235,8 @@ def main():
         row = {
             "epoch": epoch + 1,
             "train_loss": total / (len(train) // args.batch),
-            "test_loss": F.cross_entropy(scores, data["label"][test]).item(),
-            "test_right": (scores.argmax(-1) == data["label"][test]).float().mean().item(),
+            "test_loss": loss_of(scores, data["correct"][test]).item(),
+            "test_right": data["correct"][test, scores.argmax(-1)].float().mean().item(),
             "seconds": time.perf_counter() - clock,
         }
         curve.append(row)
@@ -210,8 +245,8 @@ def main():
 
     # The results on the held-out pairs.
     label, guess = data["label"][test], scores.argmax(-1)
-    right = guess == label
-    top3 = (scores.topk(3).indices == label[:, None]).any(-1)
+    right = data["correct"][test, guess]
+    top3 = data["correct"][test].gather(1, scores.topk(3).indices).any(-1)
     moving = label != DONE
     apart = (data["end"] - data["current"])[test]
     # A blind guess picks evenly among the legal scores: 9 per face, and "done".
@@ -226,6 +261,7 @@ def main():
         "right": share(torch.ones_like(right)), "right_top3": top3.float().mean().item(),
         "right_blind": blind.mean().item(),
         "right_moves": share(moving), "right_done": share(~moving),
+        "copied_the_trace_moves": (guess == label)[moving].float().mean().item(),
         "said_done_too_early": (guess[moving] == DONE).float().mean().item(),
         "right_face": (guess[moving] // len(CHOICES) == label[moving] // len(CHOICES)).float().mean().item(),
         "right_by_moves_apart": {int(k): share(moving & (apart == k)) for k in range(1, 6)},
@@ -237,7 +273,7 @@ def main():
         if k != "curve":
             print(k, v)
     print(f"TIME training {seconds:.1f}s, {seconds / args.epochs:.1f}s per epoch")
-    out = args.shard.replace(".npz", f"-modeler-{args.input}")
+    out = args.shard.replace(".npz", f"-modeler-{args.input}{'-any' if args.answers else ''}{'-found' if args.found else ''}{'' if args.dim == 96 else f'-dim{args.dim}'}")
     json.dump(results, open(out + ".json", "w"), indent=1)
     torch.save(model.state_dict(), out + ".pt")
     np.savez_compressed(out + ".npz", pair=test.cpu().numpy(), guess=guess.cpu().numpy(), label=label.cpu().numpy())

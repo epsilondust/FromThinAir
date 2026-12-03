@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0008-4: Training on the builds that search finds</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0008-3-every-correct-move.html">0008-3</a> · next: <a href="0008-5-attention-heads-lesson.html">0008-5</a></nav>
+<h1>0008-4: Training on the builds that search finds</h1>
+<p class="meta">2026-12-03</p>
+
+<p>A trace is one random way to make its final shape, and often a long one.
+<a href="../found.py"><code>found.py</code></a> runs the widest beam search of
+<a href="0008-2-beam.html">entry 0008-2</a> on the final shape of every training trace, with the
+copying model. When the search finds a build with no more moves than the trace, the pairs of that
+build take the place of the pairs of the trace. The same model was then trained from the start
+with <code>modeler.py --found</code>, and builds and beam search were run again on the same 1,021
+held-out targets.</p>
+
+<p>These are the first six targets that the widest search still missed with the new model.</p>
+<div class="frames grid">
+  <figure><img src="images/0008-4/missed-0-target.svg" alt="A target the search missed"></figure>
+  <figure><img src="images/0008-4/missed-1-target.svg" alt="A target the search missed"></figure>
+  <figure><img src="images/0008-4/missed-2-target.svg" alt="A target the search missed"></figure>
+  <figure><img src="images/0008-4/missed-3-target.svg" alt="A target the search missed"></figure>
+  <figure><img src="images/0008-4/missed-4-target.svg" alt="A target the search missed"></figure>
+  <figure><img src="images/0008-4/missed-5-target.svg" alt="A target the search missed"></figure>
+</div>
+
+<h2>What we found</h2>
+<table>
+  <tr><th>Search on the training shapes</th><th>Count</th></tr>
+  <tr><td>Training shapes</td><td>8,979</td></tr>
+  <tr><td>Reached by the search</td><td>6,138 (68%)</td></tr>
+  <tr><td>Builds that took the place of a trace</td><td>5,659</td></tr>
+  <tr><td>Of those, shorter than the trace</td><td>3,746</td></tr>
+  <tr><td>Moves in the traces that were replaced</td><td>18,784</td></tr>
+  <tr><td>Moves in the builds that replaced them</td><td>12,871</td></tr>
+</table>
+<table>
+  <tr><th>Targets reached, of 1,021</th><th>Trained to copy the trace</th><th>Trained on every correct move</th><th>Trained on the builds from search</th></tr>
+  <tr><td>Build with the top guess, until the modeler says "done"</td><td>413</td><td>416</td><td>415</td></tr>
+  <tr><td>Search, top guess only</td><td>432</td><td>436</td><td>428</td></tr>
+  <tr><td>Search, 5 builds kept, 3 guesses on each</td><td>597</td><td>605</td><td>605</td></tr>
+  <tr><td>Search, 20 builds kept, 5 guesses on each</td><td><strong>697</strong></td><td><strong>700</strong></td><td><strong>698</strong></td></tr>
+</table>
+<table>
+  <tr><th>Faces in the target</th><th>6</th><th>7 to 10</th><th>11 to 14</th><th>15 to 18</th><th>19 to 26</th></tr>
+  <tr><td>Targets</td><td>32</td><td>170</td><td>321</td><td>305</td><td>193</td></tr>
+  <tr><td>Reached by the widest search, copying model</td><td>26 (81%)</td><td>144 (85%)</td><td>234 (73%)</td><td>189 (62%)</td><td>100 (52%)</td></tr>
+</table>
+<ul>
+  <li><strong>Reach did not move.</strong> Three ways of training give 697, 700 and 698 targets with the widest search. A second run of the same search on the copying model, with other sample points on the targets, gave 693. The three results are inside that spread.</li>
+  <li><strong>The search reaches the same share of training shapes as held-out shapes.</strong> It reached 68% of the 8,979 shapes the model was trained on and 68% of the 1,021 it never saw.</li>
+  <li><strong>Shorter builds did not make the task easier to learn.</strong> The builds that replaced traces have 12,871 moves where the traces had 18,784, and reach stayed where it was.</li>
+  <li><strong>Reach falls as the target gets more faces.</strong> It is 85% at 7 to 10 faces and 52% at 19 to 26. Six targets with 6 faces, which are boxes, were missed too.</li>
+  <li><strong>Insets in the trace do not explain the misses.</strong> Reach is 68% for targets whose trace has no inset, 66% with one or two, and 75% with three.</li>
+</ul>
+
+<h2>Timings</h2>
+<p>On an Apple M2 Max with the model on MPS: the search over the 8,979 training shapes took
+452.9 s in one process. Training took 325.0 s for 30 epochs. The plain builds took 2.2 s. The
+searches on the held-out targets took 21.7 s, 25.7 s and 45.8 s.</p>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0008-7: How the modeler can make its next training set</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0008-6-beam-search-lesson.html">0008-6</a> · next: <a href="0008-8-wider-model.html">0008-8</a></nav>
+<h1>0008-7: How the modeler can make its next training set</h1>
+<p class="meta">2026-12-03</p>
+
+<p>This entry explains where targets more complex than round zero can come from, and what part the
+modeler plays in making its own training data. It measures nothing new.</p>
+
+<figure><img src="images/0008-7/loop.svg" alt="A loop: targets go to the search, the search makes builds, the builds train the modeler, and harder targets come from the shapes it reaches."></figure>
+
+<h2>The target is the only prompt</h2>
+<p>The modeler answers one question: given this mesh and this target shape, which move comes next?
+The target is the only thing it can be asked with, and it cannot invent one. A harder target has to
+come from somewhere else, and then the modeler does the rest.</p>
+
+<h2>Four places a harder target can come from</h2>
+<table>
+  <tr><th>Source</th><th>How it works</th><th>What it needs</th></tr>
+  <tr><td>Push past what it can build</td><td>Take a shape the modeler reaches, apply one or two more random moves, and use the result as a new target. Each target sits just beyond its skill. Once it learns those, the same step is repeated from the new edge.</td><td>Nothing new</td></tr>
+  <tr><td>Keep every attempt</td><td>When a search misses its target, the mesh it ended on is still a real shape with a known, correct build. That build is kept and named by the shape it made.</td><td>Nothing new</td></tr>
+  <tr><td>Real shapes as targets</td><td>Meshes from a public collection such as Objaverse are given as targets. Most are missed at first, and each miss still leaves a build of the nearest shape the modeler could make.</td><td>A download of the meshes</td></tr>
+  <tr><td>Longer random traces</td><td>Traces of 10 or 20 random moves in place of 5.</td><td>Nothing new</td></tr>
+</table>
+<ul>
+  <li><strong>Keeping every attempt is where the modeler writes its own data.</strong> Each search gives a correct build of some shape, whether it hits its target or misses.</li>
+  <li><strong>Pushing past the edge grows the shapes round by round.</strong> Nobody designs the harder shapes. They follow from what the modeler can already reach.</li>
+  <li><strong>Real shapes give the growth a direction.</strong> The first two sources make shapes more complex, and real targets pull them toward objects.</li>
+  <li><strong>Longer random traces are the cheapest source.</strong> Random moves make shapes that look random.</li>
+</ul>
+
+<h2>The limit</h2>
+<p>Every source assumes the modeler can learn harder shapes. In
+<a href="0008-4-search-builds.html">entry 0008-4</a> the widest search reaches 68% of the round
+zero shapes, on the ones it trained on and on the ones it never saw.</p>
+</body>
+</html>

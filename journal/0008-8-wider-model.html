@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0008-8: A model with five times the weights</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0008-7-harder-targets-lesson.html">0008-7</a></nav>
+<h1>0008-8: A model with five times the weights</h1>
+<p class="meta">2026-12-03</p>
+
+<p>The modeler was trained again at a width of 216 in place of 96, with
+<code>modeler.py --input distance --dim 216</code>. That is 570,250 weights where the first model
+has 115,210. The pairs, the input and the loss are those of the first model in
+<a href="0007-2-modeler.html">entry 0007-2</a>. Builds and beam search were run again on the same
+1,021 held-out targets. <a href="0008-5-attention-heads-lesson.html">Entry 0008-5</a> explains
+what the width is.</p>
+
+<p>The chart shows the loss of both models after each epoch. The wider model keeps getting better on
+its training pairs while its loss on the held-out pairs turns upward.</p>
+<figure><img src="images/0008-8/loss.svg" alt="Loss after each epoch for width 96 and width 216, on training pairs and on held-out pairs"></figure>
+
+<h2>What we found</h2>
+<table>
+  <tr><th>Targets reached, of 1,021</th><th>Width 96</th><th>Width 216</th></tr>
+  <tr><td>Build with the top guess, until the modeler says "done"</td><td>413</td><td>415</td></tr>
+  <tr><td>Search, top guess only</td><td>432</td><td>431</td></tr>
+  <tr><td>Search, 5 builds kept, 3 guesses on each</td><td>597</td><td>601</td></tr>
+  <tr><td>Search, 20 builds kept, 5 guesses on each</td><td><strong>697 (68%)</strong></td><td><strong>701 (69%)</strong></td></tr>
+</table>
+<table>
+  <tr><th>After 30 epochs</th><th>Width 96</th><th>Width 216</th></tr>
+  <tr><td>Weights</td><td>115,210</td><td>570,250</td></tr>
+  <tr><td>Loss on the training pairs</td><td>1.267</td><td>1.025</td></tr>
+  <tr><td>Loss on the held-out pairs</td><td>1.349</td><td>1.405</td></tr>
+  <tr><td>Held-out pairs where the top guess is the trace's move</td><td>64.1%</td><td>63.7%</td></tr>
+</table>
+<ul>
+  <li><strong>Reach did not move.</strong> The widest search reaches 701 targets against 697. Two runs of the same search on the same model differ by about 4 targets.</li>
+  <li><strong>The wider model learned its training pairs better and the held-out pairs worse.</strong> Its training loss fell to 1.025 from 1.267, and its held-out loss rose to 1.405 from 1.349. The held-out loss was 1.351 after 20 epochs and climbed from there.</li>
+  <li><strong>Four models now reach the same share.</strong> Copying the trace, every correct move, the builds from search and five times the weights give 697, 700, 698 and 701. All four see the target the same way: each face gets the distance to the nearest of 256 target points and the part of it along the face normal.</li>
+</ul>
+
+<h2>Timings</h2>
+<p>On an Apple M2 Max with the model on MPS, training took 718.9 s for 30 epochs, which is 24.0 s
+per epoch against 11 to 18 s at width 96. The plain builds took 2.8 s, and the searches took
+23.5 s, 28.7 s and 51.2 s.</p>
+</body>
+</html>

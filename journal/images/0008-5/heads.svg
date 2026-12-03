@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="system-ui, sans-serif" font-size="13">
+<rect width="720" height="330" fill="#f4f5f7"/>
+<text x="20" y="32" fill="#5c6470">One face: a list of 96 numbers, cut into 4 slices of 24</text>
+<rect x="20" y="40" width="170" height="30" fill="#2a6fdb" fill-opacity="0.25" stroke="#2a6fdb"/>
+<text x="105" y="60" text-anchor="middle" fill="#1f2430">numbers 1 to 24</text>
+<rect x="190" y="40" width="170" height="30" fill="#d9822b" fill-opacity="0.25" stroke="#d9822b"/>
+<text x="275" y="60" text-anchor="middle" fill="#1f2430">numbers 25 to 48</text>
+<rect x="360" y="40" width="170" height="30" fill="#3a9a5c" fill-opacity="0.25" stroke="#3a9a5c"/>
+<text x="445" y="60" text-anchor="middle" fill="#1f2430">numbers 49 to 72</text>
+<rect x="530" y="40" width="170" height="30" fill="#9a5cc6" fill-opacity="0.25" stroke="#9a5cc6"/>
+<text x="615" y="60" text-anchor="middle" fill="#1f2430">numbers 73 to 96</text>
+<line x1="105" y1="70" x2="105" y2="110" stroke="#2a6fdb" stroke-width="2"/>
+<rect x="35" y="110" width="140" height="92" rx="6" fill="#ffffff" stroke="#2a6fdb" stroke-width="2"/>
+<text x="105" y="130" text-anchor="middle" fill="#2a6fdb" font-weight="600">Head 1</text>
+<text x="105" y="150" text-anchor="middle" fill="#1f2430">asks its own question,</text>
+<text x="105" y="167" text-anchor="middle" fill="#1f2430">scores the other faces,</text>
+<text x="105" y="184" text-anchor="middle" fill="#1f2430">gathers their notes</text>
+<line x1="105" y1="202" x2="105" y2="238" stroke="#2a6fdb" stroke-width="2"/>
+<line x1="275" y1="70" x2="275" y2="110" stroke="#d9822b" stroke-width="2"/>
+<rect x="205" y="110" width="140" height="92" rx="6" fill="#ffffff" stroke="#d9822b" stroke-width="2"/>
+<text x="275" y="130" text-anchor="middle" fill="#d9822b" font-weight="600">Head 2</text>
+<text x="275" y="150" text-anchor="middle" fill="#1f2430">asks its own question,</text>
+<text x="275" y="167" text-anchor="middle" fill="#1f2430">scores the other faces,</text>
+<text x="275" y="184" text-anchor="middle" fill="#1f2430">gathers their notes</text>
+<line x1="275" y1="202" x2="275" y2="238" stroke="#d9822b" stroke-width="2"/>
+<line x1="445" y1="70" x2="445" y2="110" stroke="#3a9a5c" stroke-width="2"/>
+<rect x="375" y="110" width="140" height="92" rx="6" fill="#ffffff" stroke="#3a9a5c" stroke-width="2"/>
+<text x="445" y="130" text-anchor="middle" fill="#3a9a5c" font-weight="600">Head 3</text>
+<text x="445" y="150" text-anchor="middle" fill="#1f2430">asks its own question,</text>
+<text x="445" y="167" text-anchor="middle" fill="#1f2430">scores the other faces,</text>
+<text x="445" y="184" text-anchor="middle" fill="#1f2430">gathers their notes</text>
+<line x1="445" y1="202" x2="445" y2="238" stroke="#3a9a5c" stroke-width="2"/>
+<line x1="615" y1="70" x2="615" y2="110" stroke="#9a5cc6" stroke-width="2"/>
+<rect x="545" y="110" width="140" height="92" rx="6" fill="#ffffff" stroke="#9a5cc6" stroke-width="2"/>
+<text x="615" y="130" text-anchor="middle" fill="#9a5cc6" font-weight="600">Head 4</text>
+<text x="615" y="150" text-anchor="middle" fill="#1f2430">asks its own question,</text>
+<text x="615" y="167" text-anchor="middle" fill="#1f2430">scores the other faces,</text>
+<text x="615" y="184" text-anchor="middle" fill="#1f2430">gathers their notes</text>
+<line x1="615" y1="202" x2="615" y2="238" stroke="#9a5cc6" stroke-width="2"/>
+<text x="20" y="254" fill="#5c6470">The four results placed end to end: the face's new list of 96 numbers</text>
+<rect x="20" y="262" width="170" height="30" fill="#2a6fdb" fill-opacity="0.25" stroke="#2a6fdb"/>
+<text x="105" y="282" text-anchor="middle" fill="#1f2430">numbers 1 to 24</text>
+<rect x="190" y="262" width="170" height="30" fill="#d9822b" fill-opacity="0.25" stroke="#d9822b"/>
+<text x="275" y="282" text-anchor="middle" fill="#1f2430">numbers 25 to 48</text>
+<rect x="360" y="262" width="170" height="30" fill="#3a9a5c" fill-opacity="0.25" stroke="#3a9a5c"/>
+<text x="445" y="282" text-anchor="middle" fill="#1f2430">numbers 49 to 72</text>
+<rect x="530" y="262" width="170" height="30" fill="#9a5cc6" fill-opacity="0.25" stroke="#9a5cc6"/>
+<text x="615" y="282" text-anchor="middle" fill="#1f2430">numbers 73 to 96</text>
+<text x="20" y="318" fill="#5c6470">The model repeats this step 8 times with the same weights.</text>
+</svg>

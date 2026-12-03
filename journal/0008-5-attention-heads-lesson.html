@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0008-5: How the modeler's faces read each other</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0008-4-search-builds.html">0008-4</a> · next: <a href="0008-6-beam-search-lesson.html">0008-6</a></nav>
+<h1>0008-5: How the modeler's faces read each other</h1>
+<p class="meta">2026-12-03</p>
+
+<p>This entry explains the attention step inside <a href="../modeler.py"><code>modeler.py</code></a>,
+and why the width of the model has to divide by 4. It measures nothing new.</p>
+
+<figure><img src="images/0008-5/heads.svg" alt="A list of 96 numbers cut into four slices, one per head, and joined back into 96 numbers"></figure>
+
+<h2>Each face is a list of numbers</h2>
+<p>The model starts with 19 numbers for each face: its center, normal, area and four corners. The
+first layer turns those into a longer list, which holds the model's working notes about the face.
+The width of the model is the length of that list, and today it is 96. A cube has 6 faces, which
+makes 6 lists of 96 numbers.</p>
+
+<h2>What attention does</h2>
+<p>A face cannot choose a move from its own numbers alone. The top face needs to know that a side
+face sits next to it, how tall the shape is, and what the other faces are doing. Attention is the
+step where faces read each other's notes. For each face it works in three parts:</p>
+<ol>
+  <li>The face forms a question from its notes, such as "which faces are near me and point the same way?"</li>
+  <li>Every other face gets a score for how well it answers that question.</li>
+  <li>The face takes in the notes of the others, weighted by those scores. A face with a high score adds a lot, and a face with a low score adds almost nothing.</li>
+</ol>
+<p>After this step the 96 numbers of each face include information about the faces that mattered
+to it.</p>
+
+<h2>Why there are four heads</h2>
+<p>One question per face is limiting. A face may want to know about its neighbors, about the face
+opposite it and about the largest face, all at once, and one set of scores has to blend those into
+one answer. The model asks 4 questions side by side, and each one is called a head. To keep the
+cost the same, a head does not get all 96 numbers. The list is cut into 4 slices of 24, and each
+head works with its own slice. Each head ends up reading different faces for different reasons.
+Nobody tells a head what to look for, and training sorts that out.</p>
+
+<h2>Joining back</h2>
+<p>Each head gives back 24 numbers of gathered information. The four results are placed end to
+end, which makes 96 again. That is the new list of the face, and the next pass starts from it. The
+model runs the step 8 times with the same weights, and each pass lets information travel further
+across the mesh.</p>
+
+<h2>Why the width must divide by 4</h2>
+<p>The cut into slices has to be even. A width of 96 gives 24 numbers to each head. A width of 215
+would give 53.75, and PyTorch stops with <code>embed_dim must be divisible by num_heads</code>.</p>
+<table>
+  <tr><th>Weights, against today</th><th>Width</th><th>Numbers per head</th><th>Weights, about</th></tr>
+  <tr><td>Today</td><td>96</td><td>24</td><td>115,210</td></tr>
+  <tr><td>2 times</td><td>136</td><td>34</td><td>230,000</td></tr>
+  <tr><td>5 times</td><td>216</td><td>54</td><td>580,000</td></tr>
+  <tr><td>7 times</td><td>256</td><td>64</td><td>800,000</td></tr>
+</table>
+<p>The number of weights grows with the square of the width. Five times the weights needs a width
+of 96 times the square root of 5, which is about 214.7, and 216 is the nearest width that divides
+by 4. The weight counts for the larger widths are estimates from that rule. Only the first row was
+counted.</p>
+</body>
+</html>
