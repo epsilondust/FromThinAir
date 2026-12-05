@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0008-9: A richer view of the target</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0008-8-wider-model.html">0008-8</a> · next: <a href="0009-1-target-frame.html">0009-1</a></nav>
+<h1>0008-9: A richer view of the target</h1>
+<p class="meta">2026-12-03</p>
+
+<p>Until now each face learned two numbers about the target: how far the target point nearest its
+center is, and how much of that lies along its normal. With <code>modeler.py --input distance
+--rich</code> a face learns those two numbers for its center and for each of its four corners, and
+it also gets the 8 target points nearest its center, as offsets from the center. That is 34
+numbers about the target where there were 2. The target is still 256 points, the width is still
+96, and the model is still trained to copy the trace. Builds and beam search were run again on the
+same 1,021 held-out targets.</p>
+
+<p>These six targets were missed by the top guess and reached by the widest search, with the new input.</p>
+<div class="frames grid">
+  <figure><img src="images/0008-9/gained-0-target.svg" alt="Target shape"><figcaption>Target, 3 in the trace</figcaption></figure>
+  <figure><img src="images/0008-9/gained-0-built.svg" alt="The shape the search built"><figcaption>Built in 3, after 41 tried</figcaption></figure>
+  <figure><img src="images/0008-9/gained-1-target.svg" alt="Target shape"><figcaption>Target, 5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-9/gained-1-built.svg" alt="The shape the search built"><figcaption>Built in 3, after 32 tried</figcaption></figure>
+  <figure><img src="images/0008-9/gained-2-target.svg" alt="Target shape"><figcaption>Target, 2 in the trace</figcaption></figure>
+  <figure><img src="images/0008-9/gained-2-built.svg" alt="The shape the search built"><figcaption>Built in 2, after 8 tried</figcaption></figure>
+  <figure><img src="images/0008-9/gained-3-target.svg" alt="Target shape"><figcaption>Target, 3 in the trace</figcaption></figure>
+  <figure><img src="images/0008-9/gained-3-built.svg" alt="The shape the search built"><figcaption>Built in 3, after 41 tried</figcaption></figure>
+  <figure><img src="images/0008-9/gained-4-target.svg" alt="Target shape"><figcaption>Target, 4 in the trace</figcaption></figure>
+  <figure><img src="images/0008-9/gained-4-built.svg" alt="The shape the search built"><figcaption>Built in 3, after 36 tried</figcaption></figure>
+  <figure><img src="images/0008-9/gained-5-target.svg" alt="Target shape"><figcaption>Target, 3 in the trace</figcaption></figure>
+  <figure><img src="images/0008-9/gained-5-built.svg" alt="The shape the search built"><figcaption>Built in 3, after 56 tried</figcaption></figure>
+</div>
+
+<p>These are the first six targets that the widest search still missed.</p>
+<div class="frames grid">
+  <figure><img src="images/0008-9/missed-0-target.svg" alt="A target the search missed"><figcaption>5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-9/missed-1-target.svg" alt="A target the search missed"><figcaption>5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-9/missed-2-target.svg" alt="A target the search missed"><figcaption>5 in the trace</figcaption></figure>
+  <figure><img src="images/0008-9/missed-3-target.svg" alt="A target the search missed"><figcaption>4 in the trace</figcaption></figure>
+  <figure><img src="images/0008-9/missed-4-target.svg" alt="A target the search missed"><figcaption>3 in the trace</figcaption></figure>
+  <figure><img src="images/0008-9/missed-5-target.svg" alt="A target the search missed"><figcaption>4 in the trace</figcaption></figure>
+</div>
+
+<h2>What we found</h2>
+<table>
+  <tr><th>Targets reached, of 1,021</th><th>Two numbers per face</th><th>Richer view</th></tr>
+  <tr><td>Build with the top guess, until the modeler says "done"</td><td>413 (40%)</td><td><strong>487 (48%)</strong></td></tr>
+  <tr><td>Search, top guess only</td><td>432 (42%)</td><td>506 (50%)</td></tr>
+  <tr><td>Search, 5 builds kept, 3 guesses on each</td><td>597 (58%)</td><td>659 (65%)</td></tr>
+  <tr><td>Search, 20 builds kept, 5 guesses on each</td><td>697 (68%)</td><td><strong>748 (73%)</strong></td></tr>
+</table>
+<table>
+  <tr><th>Moves in the target's trace</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+  <tr><td>Targets</td><td>5</td><td>186</td><td>284</td><td>260</td><td>286</td></tr>
+  <tr><td>Widest search, two numbers per face</td><td>5</td><td>182</td><td>242</td><td>161</td><td>107</td></tr>
+  <tr><td>Widest search, richer view</td><td>5</td><td>182</td><td>259</td><td>170</td><td>132</td></tr>
+</table>
+<table>
+  <tr><th>Held-out pairs with a move as the answer</th><th>Two numbers per face</th><th>Richer view</th></tr>
+  <tr><td>Top guess is the trace's move</td><td>36.3%</td><td>40.3%</td></tr>
+  <tr><td>Top guess is on the trace's face</td><td>48.6%</td><td>53.4%</td></tr>
+  <tr><td>Trace's move is an inset</td><td>17.4%</td><td>21.6%</td></tr>
+</table>
+<ul>
+  <li><strong>This is the first change that moved reach.</strong> The plain build goes from 413 targets to 487, and the widest search from 697 to 748. Four earlier changes to the labels, the data and the size of the model each stayed within 4 targets of 697.</li>
+  <li><strong>The top guess gains the most.</strong> Reach with no search rises by 74 targets, and reach with the widest search by 51.</li>
+  <li><strong>The gain is on the longer traces.</strong> At five moves the widest search reaches 132 targets where it reached 107, and at three moves 259 where it reached 242. At two moves it was already at 182 of 186.</li>
+  <li><strong>The search needs fewer moves.</strong> The widest search tries 143 moves per target on average, down from 159.</li>
+  <li><strong>The model barely grew.</strong> It has 118,282 weights against 115,210. The gain comes from what a face is shown.</li>
+  <li><strong>273 targets are still missed.</strong></li>
+</ul>
+
+<h2>Timings</h2>
+<p>On an Apple M2 Max with the model on MPS, training took 390.6 s for 30 epochs, which is 13.0 s
+per epoch. The plain builds took 2.3 s, and the searches took 21.2 s, 25.5 s and 45.5 s.</p>
+</body>
+</html>

@@ -22,6 +22,16 @@ centered and scaled to a bounding box diagonal of 1 on its own.
 --found            train on the builds that found.py searched out. Where a build took the place of a
                    trace, the pairs of that trace are left out. The files get "-found" added.
 --dim 216          a width other than 96 is added to the names too, as "-dim216".
+--rich             with --input distance, each face learns more about the end shape: the same two
+                   numbers for each of its four corners, and where the 8 end points nearest its
+                   center lie. The files get "-rich" added.
+--frame            show the current mesh in the frame of the end shape, placed and sized as it sits
+                   inside it, and not centered and scaled on its own. The files get "-frame" added.
+--grid             with --rich, each face is tested against the end shape at 25 places spread evenly
+                   over it, and not only at its center and corners. The pattern shows whether the
+                   face lies under one feature of the end shape or cuts across one. The files get
+                   "-grid" added.
+--points 1024      sample that many points on the end shape, and not 256. The files get "-points1024" added.
 """
 
 import argparse
@@ -45,10 +55,26 @@ DONE = MAX_FACES * len(CHOICES)
 DEVICE = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
 
 
-def step_features(verts, faces, rng):
-    """Return the face tokens and the surface points of one mesh, in its own centered and scaled frame."""
+def use_points(tag):
+    """Set the number of end points from the name of a set of weights, such as "-rich-points1024"."""
+    global POINTS
+    if "-points" in tag:
+        POINTS = int(tag.split("-points")[1].split("-")[0])
+
+
+def frame_of(verts):
+    """Return the center and the size of a mesh: the middle and the diagonal of its bounding box."""
     low, high = verts.min(axis=0), verts.max(axis=0)
-    verts = (verts - (low + high) / 2) / np.linalg.norm(high - low)
+    return (low + high) / 2, np.linalg.norm(high - low)
+
+
+def step_features(verts, faces, rng, frame=None):
+    """Return the face tokens and the surface points of one mesh, in its own centered and scaled frame.
+
+    With a frame, which is the center and size of another mesh, that frame is used in place of its own.
+    """
+    center, size = frame or frame_of(verts)
+    verts = (verts - center) / size
     quads = verts[np.array(faces)]
     # Half the cross product of the two diagonals is the area of a quad, pointing along its normal.
     across = np.cross(quads[:, 2] - quads[:, 0], quads[:, 3] - quads[:, 1]) / 2
@@ -58,7 +84,14 @@ def step_features(verts, faces, rng):
     return tokens, sample_points(verts, faces, POINTS, rng)
 
 
-def load(shard_path, answers=False, found=False):
+def reframe(tokens, ratio, shift):
+    """Move face tokens to another frame. The places are scaled and shifted, and the areas are scaled twice."""
+    ratio, shift = ratio[:, None, None], shift[:, None]
+    corners = tokens[..., 7:19].unflatten(-1, (4, 3)) * ratio[..., None] + shift[:, :, None]
+    return torch.cat([tokens[..., :3] * ratio + shift, tokens[..., 3:6], tokens[..., 6:7] * ratio ** 2, corners.flatten(-2)], -1)
+
+
+def load(shard_path, answers=False, found=False, frame=False):
     """Return the features of every step and the pairs, as arrays."""
     d = dict(np.load(shard_path))
     pairs = dict(np.load(shard_path.replace(".npz", "-pairs.npz")))
@@ -67,11 +100,14 @@ def load(shard_path, answers=False, found=False):
     tokens = np.zeros((steps, MAX_FACES, 19), np.float32)
     points = np.zeros((steps, POINTS, 3), np.float32)
     count = np.diff(d["step_face_start"])
+    center, size = np.zeros((steps, 3), np.float32), np.zeros(steps, np.float32)
     # shortcut: the end points are sampled once, so a step always shows the same 256 points.
     # Sample fresh points each epoch if the model starts to memorize them.
     rng = np.random.default_rng(0)
     for s in range(steps):
-        tokens[s, :count[s]], points[s] = step_features(*step_mesh(d, corner_start, s), rng)
+        verts, quads = step_mesh(d, corner_start, s)
+        tokens[s, :count[s]], points[s] = step_features(verts, quads, rng)
+        center[s], size[s] = frame_of(verts)
 
     names = [str(name) for name in d["op_names"]]
     choice = np.array([CHOICES.index((names[op], float(amount))) for op, amount in zip(d["move_op"], d["move_amount"])])
@@ -98,7 +134,11 @@ def load(shard_path, answers=False, found=False):
                      test=np.concatenate([pairs["test"], np.zeros(n, bool)]))
         label, correct = np.concatenate([label[keep], f["label"]]), np.concatenate([correct[keep], extra])
         tokens, points, count = np.concatenate([tokens, f["tokens"]]), np.concatenate([points, f["points"]]), np.concatenate([count, f["count"]])
-    return dict(tokens=tokens, points=points, count=count, label=label, correct=correct, **pairs)
+    data = dict(tokens=tokens, points=points, count=count, label=label, correct=correct, **pairs)
+    if frame:
+        assert not found  # The builds of found.py are stored without their place in the trace.
+        data.update(center=center, size=size)
+    return data
 
 
 def loss_of(scores, correct):
@@ -107,6 +147,16 @@ def loss_of(scores, correct):
 
 
 WAVES = 6
+AROUND = 8  # The end points nearest a face center that --rich shows to the face.
+
+
+SIDE = 5  # The places that --grid tests on a face form a 5 by 5 grid.
+
+
+def grid_weights():
+    """Return the share of each of the four corners in each place of the grid, from corner to corner."""
+    v, u = torch.meshgrid(torch.linspace(0, 1, SIDE), torch.linspace(0, 1, SIDE), indexing="ij")
+    return torch.stack([(1 - u) * (1 - v), u * (1 - v), u * v, (1 - u) * v], -1).flatten(0, 1)
 
 
 class Waves(nn.Module):
@@ -120,10 +170,14 @@ class Waves(nn.Module):
 class Modeler(nn.Module):
     """One block of attention, run `passes` times with the same weights."""
 
-    def __init__(self, encoder, dim=96, passes=8, heads=4):
+    def __init__(self, encoder, dim=96, passes=8, heads=4, rich=False, grid=False):
         super().__init__()
         self.passes = passes
-        self.face = nn.Linear(19 if encoder else 21, dim)
+        self.rich = rich
+        self.grid = grid
+        if grid:
+            self.register_buffer("spots", grid_weights(), persistent=False)
+        self.face = nn.Linear(19 if encoder else 19 + 2 * (SIDE * SIDE if grid else 5) + 3 * AROUND if rich else 21, dim)
         self.done = nn.Parameter(torch.zeros(dim))
         self.point = nn.Sequential(Waves(), nn.Linear(3 + 6 * WAVES, dim), nn.GELU(), nn.Linear(dim, dim)) if encoder else None
         self.among = nn.MultiheadAttention(dim, heads, batch_first=True)
@@ -136,7 +190,22 @@ class Modeler(nn.Module):
     def forward(self, tokens, count, points):
         B = len(tokens)
         empty = torch.arange(MAX_FACES, device=tokens.device)[None] >= count[:, None]
-        if self.point is None:
+        if self.point is None and self.rich:
+            center, normal = tokens[..., :3], tokens[..., 3:6]
+            # Five places on each face: its center and its four corners. For each one, the nearest
+            # end point: how far it is, and how far along the normal of the face. With the grid
+            # there are 25 places, and the one in the middle is the center.
+            corners = tokens[..., 7:19].unflatten(-1, (4, 3))
+            places = self.spots @ corners if self.grid else torch.cat([center[:, :, None], corners], 2)
+            middle = SIDE * SIDE // 2 if self.grid else 0
+            gaps = torch.cdist(places.flatten(1, 2), points).unflatten(1, (MAX_FACES, places.shape[2]))
+            rows = torch.arange(B, device=tokens.device)[:, None, None]
+            offset = points[rows, gaps.argmin(-1)] - places
+            # The end points nearest the center, nearest first, as offsets from the center.
+            around = points[rows, gaps[:, :, middle].topk(AROUND, largest=False).indices] - center[:, :, None]
+            tokens = torch.cat([tokens, offset.norm(dim=-1), (offset * normal[:, :, None]).sum(-1), around.flatten(2)], -1)
+            faces = self.face(tokens)
+        elif self.point is None:
             # The end point nearest each face center: how far it is, and how far along the normal.
             center, normal = tokens[..., :3], tokens[..., 3:6]
             nearest = torch.cdist(center, points).argmin(-1)
@@ -164,12 +233,19 @@ class Modeler(nn.Module):
 
 
 def batch(data, index):
-    return data["tokens"][data["current"][index]], data["count"][data["current"][index]], data["points"][data["end"][index]]
+    current, end = data["current"][index], data["end"][index]
+    tokens = data["tokens"][current]
+    if "size" in data:
+        # Both steps of a pair sit in the space of their trace, so the current mesh can be shown
+        # where it lies inside the end shape.
+        tokens = reframe(tokens, data["size"][current] / data["size"][end], (data["center"][current] - data["center"][end]) / data["size"][end][:, None])
+    return tokens, data["count"][current], data["points"][end]
 
 
 @torch.no_grad()
 def evaluate(model, data, index, size=2048):
     model.eval()
+    size = 256 if model.grid else size  # The grid measures 25 places on every face against every end point.
     scores = torch.cat([model(*batch(data, index[i:i + size])) for i in range(0, len(index), size)])
     model.train()
     return scores
@@ -183,8 +259,16 @@ def self_check():
     assert np.allclose(tokens[:, 6], 1 / 3) and np.allclose(np.linalg.norm(tokens[:, 3:6], axis=1), 1)
     assert (np.einsum("ij,ij->i", tokens[:, :3], tokens[:, 3:6]) > 0).all()
     assert np.allclose(np.abs(points).max(axis=1), 0.5 / np.sqrt(3))
-    for encoder in (True, False):
-        model = Modeler(encoder, passes=2)
+    # Tokens moved to another frame are the tokens made in that frame.
+    there = (np.array([0.5, -1.0, 0.25]), 7.0)
+    moved = reframe(torch.from_numpy(tokens)[None], torch.tensor([np.sqrt(12) / there[1]]), torch.from_numpy(-there[0] / there[1])[None])
+    assert np.allclose(moved[0].numpy(), step_features(cube_verts, cube_faces, np.random.default_rng(0), there)[0])
+    # The middle place of the grid is the center of the face, and the first place is its first corner.
+    spots = grid_weights()
+    assert torch.allclose(spots[SIDE * SIDE // 2], torch.full((4,), 0.25)) and torch.allclose(spots[0], torch.tensor([1.0, 0, 0, 0]))
+    assert torch.allclose(spots.sum(-1), torch.ones(SIDE * SIDE))
+    for encoder, rich, grid in ((True, False, False), (False, False, False), (False, True, False), (False, True, True)):
+        model = Modeler(encoder, passes=2, rich=rich, grid=grid)
         scores = model(torch.zeros(2, MAX_FACES, 19), torch.tensor([6, MAX_FACES]), torch.zeros(2, POINTS, 3))
         assert scores.shape == (2, DONE + 1)
         assert torch.isinf(scores[0, 6 * len(CHOICES):DONE]).all() and torch.isfinite(scores[0, :6 * len(CHOICES)]).all()
@@ -203,16 +287,22 @@ def main():
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--answers", action="store_true")
     p.add_argument("--found", action="store_true")
+    p.add_argument("--rich", action="store_true")
+    p.add_argument("--frame", action="store_true")
+    p.add_argument("--grid", action="store_true")
+    p.add_argument("--points", type=int, default=POINTS)
     args = p.parse_args()
+    tail = "" if args.points == POINTS else f"-points{args.points}"
+    use_points(tail)
     self_check()
     torch.manual_seed(args.seed)
 
     clock = time.perf_counter()
-    data = {k: torch.from_numpy(np.asarray(v)).to(DEVICE) for k, v in load(args.shard, args.answers, args.found).items()}
+    data = {k: torch.from_numpy(np.asarray(v)).to(DEVICE) for k, v in load(args.shard, args.answers, args.found, args.frame).items()}
     train, test = torch.where(~data["test"])[0], torch.where(data["test"])[0]
     print(f"device {DEVICE}, train pairs {len(train)}, test pairs {len(test)}, TIME features {time.perf_counter() - clock:.1f}s")
 
-    model = Modeler(args.input == "points", args.dim, args.passes).to(DEVICE)
+    model = Modeler(args.input == "points", args.dim, args.passes, rich=args.rich, grid=args.grid).to(DEVICE)
     print(f"weights {sum(w.numel() for w in model.parameters())}")
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
     steps = args.epochs * (len(train) // args.batch)
@@ -273,7 +363,7 @@ def main():
         if k != "curve":
             print(k, v)
     print(f"TIME training {seconds:.1f}s, {seconds / args.epochs:.1f}s per epoch")
-    out = args.shard.replace(".npz", f"-modeler-{args.input}{'-any' if args.answers else ''}{'-found' if args.found else ''}{'' if args.dim == 96 else f'-dim{args.dim}'}")
+    out = args.shard.replace(".npz", f"-modeler-{args.input}{'-any' if args.answers else ''}{'-found' if args.found else ''}{'' if args.dim == 96 else f'-dim{args.dim}'}{'-rich' if args.rich else ''}{'-frame' if args.frame else ''}{'-grid' if args.grid else ''}{tail}")
     json.dump(results, open(out + ".json", "w"), indent=1)
     torch.save(model.state_dict(), out + ".pt")
     np.savez_compressed(out + ".npz", pair=test.cpu().numpy(), guess=guess.cpu().numpy(), label=label.cpu().numpy())

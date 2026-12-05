@@ -1,0 +1,69 @@
+{
+ "1x1": {
+  "kept": 1,
+  "tried_on_each": 1,
+  "reached": 561,
+  "by_trace_length": {
+   "1": 5,
+   "2": 161,
+   "3": 192,
+   "4": 127,
+   "5": 76
+  },
+  "moves_tried_mean": 3.799216454456415,
+  "moves_tried_max": 6,
+  "reached_in_fewer_moves_than_the_trace": 401,
+  "seconds": 20.59964345797198
+ },
+ "5x3": {
+  "kept": 5,
+  "tried_on_each": 3,
+  "reached": 739,
+  "by_trace_length": {
+   "1": 5,
+   "2": 182,
+   "3": 249,
+   "4": 182,
+   "5": 121
+  },
+  "moves_tried_mean": 27.47894221351616,
+  "moves_tried_max": 72,
+  "reached_in_fewer_moves_than_the_trace": 489,
+  "seconds": 23.7137650839868
+ },
+ "20x5": {
+  "kept": 20,
+  "tried_on_each": 5,
+  "reached": 820,
+  "by_trace_length": {
+   "1": 5,
+   "2": 184,
+   "3": 266,
+   "4": 212,
+   "5": 153
+  },
+  "moves_tried_mean": 119.42409402546524,
+  "moves_tried_max": 430,
+  "reached_in_fewer_moves_than_the_trace": 529,
+  "seconds": 39.40159454202512
+ },
+ "random_search": {
+  "moves_per_target": 600,
+  "reached": 276,
+  "by_trace_length": {
+   "1": 5,
+   "2": 117,
+   "3": 93,
+   "4": 44,
+   "5": 17
+  },
+  "seconds": 34.21492158295587
+ },
+ "targets_by_trace_length": {
+  "1": 5,
+  "2": 186,
+  "3": 284,
+  "4": 260,
+  "5": 286
+ }
+}

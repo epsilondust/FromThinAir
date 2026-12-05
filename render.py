@@ -42,7 +42,11 @@ def face_normal(points):
 
 
 def draw(mesh, highlight, scale, cam, base=(205, 215, 230), line="#1b1e24", paper="#f4f5f7"):
-    """Draw one mesh. Pass paper=None to leave the background clear, for drawing on another image."""
+    """Draw one mesh. Pass paper=None to leave the background clear, for drawing on another image.
+
+    Pass line=None to draw a shape with no edge lines. A target is a shape and its edges are not
+    there to be matched, so it is drawn that way.
+    """
     VIEW, RIGHT, UP = cam
     polygons = []
     for index, face in enumerate(mesh["faces"]):
@@ -57,14 +61,15 @@ def draw(mesh, highlight, scale, cam, base=(205, 215, 230), line="#1b1e24", pape
         xy = " ".join(
             "%.1f,%.1f" % (SIZE / 2 + scale * dot(p, RIGHT), SIZE / 2 - scale * dot(p, UP)) for p in points
         )
-        polygons.append((depth, f'<polygon points="{xy}" fill="{color}"/>'))
+        # With no edge lines, each face is outlined in its own color, which closes the hairline gaps between faces.
+        polygons.append((depth, f'<polygon points="{xy}" fill="{color}"' + ("/>" if line else f' stroke="{color}"/>')))
     # shortcut: faces are drawn far to near by their center, which can misorder deep dents.
     # Upgrade to a real depth buffer when the shapes get complex.
     polygons.sort()
     body = "\n".join(p for _, p in polygons)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SIZE} {SIZE}" '
-        f'stroke="{line}" stroke-width="1" stroke-linejoin="round">\n'
+        f'stroke="{line or "none"}" stroke-width="1" stroke-linejoin="round">\n'
         + (f'<rect width="{SIZE}" height="{SIZE}" fill="{paper}" stroke="none"/>\n' if paper else "")
         + f'{body}\n</svg>\n'
     )

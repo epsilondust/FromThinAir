@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" stroke="#1b1e24" stroke-width="1" stroke-linejoin="round">
+<rect width="360" height="360" fill="#f4f5f7" stroke="none"/>
+<polygon points="59.1,258.3 73.8,257.0 71.1,254.6 60.6,255.7" fill="rgb(171,180,192)"/>
+<polygon points="27.9,110.9 59.1,258.3 60.6,255.7 30.6,113.4" fill="rgb(171,180,192)"/>
+<polygon points="41.1,112.2 30.6,113.4 60.6,255.7 71.1,254.6" fill="rgb(171,180,192)"/>
+<polygon points="73.8,257.0 42.6,109.6 41.1,112.2 71.1,254.6" fill="rgb(171,180,192)"/>
+<polygon points="198.7,155.8 286.2,103.0 130.1,56.8 42.6,109.6" fill="rgb(199,209,224)"/>
+<polygon points="42.6,109.6 27.9,110.9 30.6,113.4 41.1,112.2" fill="rgb(171,180,192)"/>
+<polygon points="286.2,241.2 286.2,103.0 198.7,155.8 198.7,294.0" fill="rgb(166,174,186)"/>
+<polygon points="198.7,294.0 198.7,155.8 42.6,109.6 73.8,257.0" fill="rgb(171,180,192)"/>
+</svg>

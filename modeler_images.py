@@ -85,7 +85,7 @@ if __name__ == "__main__":
                 name = f"{kind}-{outcome}-{n}"
                 for tag, m, highlight in (("guess", current, -1 if guess == DONE else guess // len(CHOICES)), ("trace", current, face), ("end", end, -1)):
                     with open(f"{out}/{name}-{tag}.svg", "w") as f:
-                        f.write(draw(m, highlight, scale, cam))
+                        f.write(draw(m, highlight, scale, cam, **({"line": None} if tag == "end" else {})))
                 captions[name] = {"guess": say(guess), "trace": say(label), "apart": int(pairs["end"][pair] - pairs["current"][pair])}
     with open(f"{out}/curve.svg", "w") as f:
         f.write(chart(curves))

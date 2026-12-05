@@ -1,6 +1,7 @@
 """Build held-out shapes from the cube with a beam search over the modeler's top guesses.
 
     python beam.py data/round0.npz journal/images/0008-2
+    python beam.py data/round0.npz journal/images/0008-10 -rich 3
 
 builds.py takes only the modeler's top guess at each step, and one wrong move ends the build.
 A beam search keeps the best few unfinished builds. At each step it tries the modeler's top
@@ -23,7 +24,7 @@ import torch
 
 from builds import as_drawing, random_search, same_shape
 from evals import step_mesh
-from modeler import CHOICES, DEVICE, DONE, MAX_FACES, Modeler, step_features
+from modeler import CHOICES, DEVICE, DONE, MAX_FACES, Modeler, frame_of, step_features, use_points
 from moves import apply_move, cube, faces
 from render import draw, fit
 
@@ -32,8 +33,42 @@ SETTINGS = [(1, 1), (5, 3), (20, 5)]  # Builds kept, and guesses tried on each. 
 PER_KIND = 6
 
 
-def search(model, target, goal, width, top, rng):
-    """Return the moves of the first build that matches the target, or None, and the moves tried."""
+INSET = torch.tensor([op == "inset" for op, _ in CHOICES] * MAX_FACES)
+
+
+def guesses(model, meshes, goal, top, rng, only=None, frame=None):
+    """Return the modeler's top moves on each mesh as rows of (log-probability, move)."""
+    tokens = np.zeros((len(meshes), MAX_FACES, 19), np.float32)
+    count = np.zeros(len(meshes), np.int64)
+    for row, mesh in enumerate(meshes):
+        quads = faces(mesh)
+        count[row] = len(quads)
+        tokens[row, :len(quads)] = step_features(mesh[0], quads, rng, frame)[0]
+    with torch.no_grad():
+        scores = model(torch.from_numpy(tokens).to(DEVICE), torch.from_numpy(count).to(DEVICE), goal.expand(len(meshes), -1, -1))
+    # "Done" is left out. The search stops by itself when a mesh matches the target.
+    scores = scores.log_softmax(-1)[:, :DONE]
+    if only is not None:
+        scores = scores.masked_fill(~only.to(DEVICE), float("-inf"))
+    best = scores.topk(top, dim=-1)
+    rows = []
+    for values, picks in zip(best.values.tolist(), best.indices.tolist()):
+        row = []
+        for value, g in zip(values, picks):
+            if value > float("-inf"):
+                op, amount = CHOICES[g % len(CHOICES)]
+                row.append((value, {"op": op, "face": g // len(CHOICES), "amount": amount}))
+        rows.append(row)
+    return rows
+
+
+def search(model, target, goal, width, top, rng, pairs=0, frame=None):
+    """Return the moves of the first build that matches the target, or None, and the moves tried.
+
+    An inset leaves the shape as it was, and it only shows once a later move uses the new faces.
+    With pairs above zero, the top insets on each build are made as well, and the modeler's top
+    moves are tried on each of those meshes within the same step.
+    """
     start = cube()
     if same_shape((start[0], faces(start)), target):
         return [], 0
@@ -43,28 +78,28 @@ def search(model, target, goal, width, top, rng):
         beam = [b for b in beam if len(faces(b[1])) <= MAX_FACES]
         if not beam:
             break
-        tokens = np.zeros((len(beam), MAX_FACES, 19), np.float32)
-        count = np.zeros(len(beam), np.int64)
-        for row, (_, mesh, _) in enumerate(beam):
-            quads = faces(mesh)
-            count[row] = len(quads)
-            tokens[row, :len(quads)] = step_features(mesh[0], quads, rng)[0]
-        with torch.no_grad():
-            scores = model(torch.from_numpy(tokens).to(DEVICE), torch.from_numpy(count).to(DEVICE), goal.expand(len(beam), -1, -1))
-        # "Done" is left out. The search stops by itself when a mesh matches the target.
-        best = scores.log_softmax(-1)[:, :DONE].topk(top, dim=-1)
         grown = []
-        for (score, mesh, moves), values, guesses in zip(beam, best.values.tolist(), best.indices.tolist()):
-            for value, g in zip(values, guesses):
-                if value == float("-inf"):
-                    continue
-                op, amount = CHOICES[g % len(CHOICES)]
-                move = {"op": op, "face": g // len(CHOICES), "amount": amount}
+        for (score, mesh, moves), row in zip(beam, guesses(model, [b[1] for b in beam], goal, top, rng, frame=frame)):
+            for value, move in row:
                 after = apply_move(mesh, move)
                 tried += 1
                 if same_shape((after[0], faces(after)), target):
                     return moves + [move], tried
                 grown.append((score + value, after, moves + [move]))
+        if pairs:
+            inset = []
+            for (score, mesh, moves), row in zip(beam, guesses(model, [b[1] for b in beam], goal, pairs, rng, INSET, frame)):
+                # An inset adds four faces, and the mesh must still fit the model's output.
+                if len(moves) + 2 <= DEPTH and len(faces(mesh)) + 4 <= MAX_FACES:
+                    inset += [(score + value, apply_move(mesh, move), moves + [move]) for value, move in row]
+            tried += len(inset)
+            for (score, mesh, moves), row in zip(inset, guesses(model, [b[1] for b in inset], goal, top, rng, frame=frame) if inset else []):
+                for value, move in row:
+                    after = apply_move(mesh, move)
+                    tried += 1
+                    if same_shape((after[0], faces(after)), target):
+                        return moves + [move], tried
+                    grown.append((score + value, after, moves + [move]))
         grown.sort(key=lambda b: -b[0])
         beam = grown[:width]
     return None, tried
@@ -74,6 +109,8 @@ if __name__ == "__main__":
     shard, out = sys.argv[1], sys.argv[2]
     # An optional third word picks other weights, such as "-any", and is added to the name of the results file.
     tag = sys.argv[3] if len(sys.argv) > 3 else ""
+    # An optional fourth word is the number of insets to follow one move further on each build.
+    follow = int(sys.argv[4]) if len(sys.argv) > 4 else 0
     os.makedirs(out, exist_ok=True)
     d = dict(np.load(shard))
     pairs = dict(np.load(shard.replace(".npz", "-pairs.npz")))
@@ -82,19 +119,31 @@ if __name__ == "__main__":
     targets = [step_mesh(d, corner_start, d["trace_step_start"][t + 1] - 1) for t in traces]
     length = np.diff(d["trace_move_start"])[traces]
 
+    use_points(tag)
     weights = torch.load(shard.replace(".npz", f"-modeler-distance{tag}.pt"), map_location=DEVICE)
-    # The width of the model is read from the weights themselves.
-    model = Modeler(encoder=False, dim=len(weights["done"])).to(DEVICE)
+    # The width of the model and the kind of its input are read from the weights themselves.
+    model = Modeler(encoder=False, dim=len(weights["done"]), rich=weights["face.weight"].shape[1] > 21, grid=weights["face.weight"].shape[1] > 53).to(DEVICE)
     model.load_state_dict(weights)
     model.eval()
     rng = np.random.default_rng(0)
     goals = torch.from_numpy(np.stack([step_features(v, f, rng)[1] for v, f in targets]).astype(np.float32)).to(DEVICE)
 
+    # Weights trained with --frame see the current mesh inside the end shape. The cube of a trace
+    # starts at the origin of the space its end shape sits in, so the true place of the cube is
+    # known here. For a shape with no trace the place of the cube would have to be searched.
+    frames = [frame_of(v) if "-frame" in tag else None for v, _ in targets]
+
     results, found = {}, {}
     for width, top in SETTINGS:
         clock = time.perf_counter()
-        runs = [search(model, target, goals[i:i + 1], width, top, rng) for i, target in enumerate(targets)]
+        runs = [search(model, target, goals[i:i + 1], width, top, rng, follow, frames[i]) for i, target in enumerate(targets)]
         seconds = time.perf_counter() - clock
+        # Every build the search returns is made again from the cube and checked against its target.
+        for (moves, _), target in zip(runs, targets):
+            mesh = cube()
+            for move in moves or []:
+                mesh = apply_move(mesh, move)
+            assert moves is None or same_shape((mesh[0], faces(mesh)), target)
         reached = np.array([moves is not None for moves, _ in runs])
         tried = np.array([n for _, n in runs])
         shorter = sum(len(moves) < length[i] for i, (moves, _) in enumerate(runs) if moves is not None)
@@ -120,7 +169,7 @@ if __name__ == "__main__":
     }
     results["targets_by_trace_length"] = {int(n): int((length == n).sum()) for n in range(1, 6)}
     print(f"random search with {budget} moves per target: reached {by_chance.sum()}, by trace length {results['random_search']['by_trace_length']}, TIME {seconds:.1f}s")
-    json.dump(results, open(shard.replace(".npz", f"-beam{tag}.json"), "w"), indent=1)
+    json.dump(results, open(shard.replace(".npz", f"-beam{tag}{f'-pairs{follow}' if follow else ''}.json"), "w"), indent=1)
 
     # The first targets that the plain build missed and the widest search reached, and the first it still missed.
     plain, wide = found[SETTINGS[0]], found[SETTINGS[-1]]
@@ -141,7 +190,7 @@ if __name__ == "__main__":
             scale, cam, _ = fit({"steps": steps, "moves": []})
             for tag, mesh in zip(("target", "built"), steps):
                 with open(f"{out}/{kind}-{n}-{tag}.svg", "w") as f:
-                    f.write(draw(mesh, -1, scale, cam))
+                    f.write(draw(mesh, -1, scale, cam, **({"line": None} if tag == "target" else {})))
             captions[f"{kind}-{n}"] = {
                 "trace_moves": int(length[i]), "tried": int(wide[i][1]),
                 "moves": [f"{m['op']} {m['amount']:g}" for m in wide[i][0]] if kind == "gained" else None,

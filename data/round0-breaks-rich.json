@@ -1,0 +1,128 @@
+{
+ "targets": 1021,
+ "reached": {
+  "targets": 748,
+  "steps_per_target_mean": 2.641711229946524,
+  "by_rank": {
+   "no_break_on_the_trace": 416,
+   "break_on_a_spare_move": 92,
+   "break_by_move": {
+    "inset": 182,
+    "extrude": 62,
+    "slide": 88
+   },
+   "break_by_move_not_spare": {
+    "extrude": 62,
+    "inset": 90,
+    "slide": 88
+   },
+   "break_by_moves_to_go": {
+    "1": 3,
+    "2": 109,
+    "3": 128,
+    "4": 65,
+    "5": 27
+   },
+   "break_by_rank": {
+    "past 20": 99,
+    "6 to 10": 122,
+    "11 to 20": 111
+   },
+   "breaks_per_target_mean": 0.6323529411764706
+  },
+  "by_rank_any_order": {
+   "no_break_on_the_trace": 581,
+   "break_on_a_spare_move": 26,
+   "break_by_move": {
+    "slide": 82,
+    "inset": 48,
+    "extrude": 37
+   },
+   "break_by_move_not_spare": {
+    "slide": 82,
+    "inset": 22,
+    "extrude": 37
+   },
+   "break_by_moves_to_go": {
+    "1": 4,
+    "2": 57,
+    "3": 61,
+    "4": 35,
+    "5": 10
+   },
+   "break_by_rank": {
+    "6 to 10": 83,
+    "11 to 20": 51,
+    "past 20": 33
+   },
+   "breaks_per_target_mean": 0.2767379679144385
+  }
+ },
+ "kept": 20,
+ "tried_on_each": 5,
+ "search_seconds": 46.9019557920401,
+ "walk_seconds": 12.628226917004213,
+ "missed": {
+  "targets": 273,
+  "steps_per_target_mean": 4.285714285714286,
+  "by_rank": {
+   "no_break_on_the_trace": 12,
+   "break_on_a_spare_move": 4,
+   "break_by_move": {
+    "slide": 130,
+    "extrude": 55,
+    "inset": 76
+   },
+   "break_by_move_not_spare": {
+    "slide": 130,
+    "extrude": 55,
+    "inset": 72
+   },
+   "break_by_moves_to_go": {
+    "1": 5,
+    "2": 34,
+    "3": 63,
+    "4": 93,
+    "5": 66
+   },
+   "break_by_rank": {
+    "11 to 20": 81,
+    "6 to 10": 84,
+    "past 20": 96
+   },
+   "breaks_per_target_mean": 1.6483516483516483
+  },
+  "by_rank_any_order": {
+   "no_break_on_the_trace": 39,
+   "break_on_a_spare_move": 3,
+   "break_by_move": {
+    "slide": 127,
+    "extrude": 48,
+    "inset": 59
+   },
+   "break_by_move_not_spare": {
+    "slide": 127,
+    "extrude": 48,
+    "inset": 56
+   },
+   "break_by_moves_to_go": {
+    "1": 10,
+    "2": 35,
+    "3": 62,
+    "4": 73,
+    "5": 54
+   },
+   "break_by_rank": {
+    "11 to 20": 76,
+    "6 to 10": 92,
+    "past 20": 66
+   },
+   "breaks_per_target_mean": 1.2673992673992673
+  }
+ },
+ "trace_moves_walked": {
+  "inset": 755,
+  "slide": 1134,
+  "extrude": 1257
+ }
+}

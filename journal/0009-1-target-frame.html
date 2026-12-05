@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0009-1: The mesh in the target's frame</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0008-9-richer-target.html">0008-9</a> · next: <a href="0009-2-face-grid.html">0009-2</a></nav>
+<h1>0009-1: The mesh in the target's frame</h1>
+<p class="meta">2026-12-04</p>
+
+<p>Until now the mesh at each step was centered and scaled by its own bounding box, and the target
+was centered and scaled by its own, and the two were laid over each other. A cube at step one filled
+the whole view, wherever it sat inside the finished shape. With <code>modeler.py --input distance
+--rich --frame</code> the mesh at each step is shown in the target's frame, placed and sized as it
+sits inside the finished shape. A face can now see which way the target lies from it and how far.
+During a build the place of the first cube inside the target is taken from the trace. The target is
+still 256 points, and the model is still trained to copy the trace. Builds and beam search were run
+again on the same 1,021 held-out targets.</p>
+
+<p>Before the change, <code>breaks.py</code> walked the trace of each target the widest search
+missed and found the first step where none of the model's top 5 guesses was a correct move, in any
+valid order of the moves. It was run again with the new weights.</p>
+
+<p>From this entry on, a target is drawn without its edge lines. The target is a shape to match, and
+its own faces are never copied.</p>
+
+<p>These six targets were missed by the top guess and reached by the widest search, with the new input.</p>
+<div class="frames grid">
+  <figure><img src="images/0009-1/gained-0-target.svg" alt="Target shape"><figcaption>Target, 2 in the trace</figcaption></figure>
+  <figure><img src="images/0009-1/gained-0-built.svg" alt="The shape the search built"><figcaption>Built in 2, after 16 tried</figcaption></figure>
+  <figure><img src="images/0009-1/gained-1-target.svg" alt="Target shape"><figcaption>Target, 2 in the trace</figcaption></figure>
+  <figure><img src="images/0009-1/gained-1-built.svg" alt="The shape the search built"><figcaption>Built in 2, after 11 tried</figcaption></figure>
+  <figure><img src="images/0009-1/gained-2-target.svg" alt="Target shape"><figcaption>Target, 3 in the trace</figcaption></figure>
+  <figure><img src="images/0009-1/gained-2-built.svg" alt="The shape the search built"><figcaption>Built in 3, after 126 tried</figcaption></figure>
+  <figure><img src="images/0009-1/gained-3-target.svg" alt="Target shape"><figcaption>Target, 4 in the trace</figcaption></figure>
+  <figure><img src="images/0009-1/gained-3-built.svg" alt="The shape the search built"><figcaption>Built in 4, after 226 tried</figcaption></figure>
+  <figure><img src="images/0009-1/gained-4-target.svg" alt="Target shape"><figcaption>Target, 2 in the trace</figcaption></figure>
+  <figure><img src="images/0009-1/gained-4-built.svg" alt="The shape the search built"><figcaption>Built in 3, after 89 tried</figcaption></figure>
+  <figure><img src="images/0009-1/gained-5-target.svg" alt="Target shape"><figcaption>Target, 3 in the trace</figcaption></figure>
+  <figure><img src="images/0009-1/gained-5-built.svg" alt="The shape the search built"><figcaption>Built in 3, after 51 tried</figcaption></figure>
+</div>
+
+<p>These are the first six targets that the widest search still missed.</p>
+<div class="frames grid">
+  <figure><img src="images/0009-1/missed-0-target.svg" alt="A target the search missed"><figcaption>3 in the trace</figcaption></figure>
+  <figure><img src="images/0009-1/missed-1-target.svg" alt="A target the search missed"><figcaption>5 in the trace</figcaption></figure>
+  <figure><img src="images/0009-1/missed-2-target.svg" alt="A target the search missed"><figcaption>5 in the trace</figcaption></figure>
+  <figure><img src="images/0009-1/missed-3-target.svg" alt="A target the search missed"><figcaption>4 in the trace</figcaption></figure>
+  <figure><img src="images/0009-1/missed-4-target.svg" alt="A target the search missed"><figcaption>4 in the trace</figcaption></figure>
+  <figure><img src="images/0009-1/missed-5-target.svg" alt="A target the search missed"><figcaption>5 in the trace</figcaption></figure>
+</div>
+
+<h2>What we found</h2>
+<table>
+  <tr><th>Targets reached, of 1,021</th><th>Own frame</th><th>Target's frame</th></tr>
+  <tr><td>Build with the top guess, until the modeler says "done"</td><td>487 (48%)</td><td><strong>538 (53%)</strong></td></tr>
+  <tr><td>Search, top guess only</td><td>506 (50%)</td><td>561 (55%)</td></tr>
+  <tr><td>Search, 5 builds kept, 3 guesses on each</td><td>659 (65%)</td><td>739 (72%)</td></tr>
+  <tr><td>Search, 20 builds kept, 5 guesses on each</td><td>748 (73%)</td><td><strong>820 (80%)</strong></td></tr>
+</table>
+<table>
+  <tr><th>Moves in the target's trace</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+  <tr><td>Targets</td><td>5</td><td>186</td><td>284</td><td>260</td><td>286</td></tr>
+  <tr><td>Widest search, own frame</td><td>5</td><td>182</td><td>259</td><td>170</td><td>132</td></tr>
+  <tr><td>Widest search, target's frame</td><td>5</td><td>184</td><td>266</td><td>212</td><td>153</td></tr>
+</table>
+<table>
+  <tr><th>Held-out pairs with a move as the answer</th><th>Own frame</th><th>Target's frame</th></tr>
+  <tr><td>Top guess is the trace's move</td><td>40.3%</td><td>52.1%</td></tr>
+  <tr><td>Top guess is on the trace's face</td><td>53.4%</td><td>68.3%</td></tr>
+  <tr><td>Trace's move is an inset</td><td>21.6%</td><td>15.1%</td></tr>
+</table>
+<table>
+  <tr><th>Targets the widest search missed</th><th>Own frame</th><th>Target's frame</th></tr>
+  <tr><td>Missed</td><td>273</td><td>201</td></tr>
+  <tr><td>Break on a slide</td><td>127</td><td>54</td></tr>
+  <tr><td>Break on an inset</td><td>59</td><td>72</td></tr>
+  <tr><td>Break on an extrude</td><td>48</td><td>23</td></tr>
+  <tr><td>No break, a correct move was in the top 5 at every step</td><td>39</td><td>52</td></tr>
+</table>
+<ul>
+  <li><strong>Reach rises at every search width.</strong> The plain build goes from 487 targets to 538, and the widest search from 748 to 820.</li>
+  <li><strong>Four-move targets gain the most.</strong> The widest search reaches 212 of 260 where it reached 170. At five moves it reaches 153 of 286 where it reached 132.</li>
+  <li><strong>Slides were the main break in the old frame.</strong> They caused 127 of 234 breaks. A slide moves a face along its normal, and the old view hid which way the target lay. In the target's frame slides cause 54 breaks.</li>
+  <li><strong>Insets are now the main break.</strong> They cause 72 of 149 breaks, and the top guess names the trace's inset on 15.1% of held-out inset pairs, down from 21.6%. An inset on a flat face leaves the shape as it was, and the model is only shown the shape.</li>
+  <li><strong>Some insets cannot be told from the shape.</strong> Of 1,276 held-out inset pairs, 360 are insets that no later move uses, and the end shape is the same without them.</li>
+  <li><strong>The search drops builds it could have finished.</strong> On 52 missed targets a correct move was in the top 5 at every step.</li>
+  <li><strong>The search needs fewer moves.</strong> The widest search tries 119 moves per target on average, down from 143.</li>
+</ul>
+
+<h2>Timings</h2>
+<p>On an Apple M2 Max with the model on MPS, training took 389.0 s for 30 epochs, which is 13.0 s
+per epoch. The plain builds took 1.9 s, and the searches took 20.6 s, 23.7 s and 39.4 s. The break
+check took 40.6 s for its search and 12.1 s for the walk through the traces.</p>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0009-2: A grid of places on each face</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0009-1-target-frame.html">0009-1</a></nav>
+<h1>0009-2: A grid of places on each face</h1>
+<p class="meta">2026-12-04</p>
+
+<p>A face has tested itself against the target at five places, its center and its four corners.
+With <code>modeler.py --input distance --rich --frame --grid --points 1024</code> a face tests
+itself at 25 places on a 5 by 5 grid laid across it, and the target is 1,024 points where it was
+256. At each place the face learns how far the nearest target point is and how much of that lies
+along its normal, which makes 50 numbers where there were 10. A face has 93 inputs in all, and the
+model has 122,122 weights. The same model was also trained with 1,024 points and no grid, to tell
+the two changes apart. Builds and beam search were run again on the same 1,021 held-out targets.</p>
+
+<p>These six targets were missed by the top guess and reached by the widest search, with the new input.</p>
+<div class="frames grid">
+  <figure><img src="images/0009-2/gained-0-target.svg" alt="Target shape"><figcaption>Target, 2 in the trace</figcaption></figure>
+  <figure><img src="images/0009-2/gained-0-built.svg" alt="The shape the search built"><figcaption>Built in 2, after 11 tried</figcaption></figure>
+  <figure><img src="images/0009-2/gained-1-target.svg" alt="Target shape"><figcaption>Target, 3 in the trace</figcaption></figure>
+  <figure><img src="images/0009-2/gained-1-built.svg" alt="The shape the search built"><figcaption>Built in 3, after 36 tried</figcaption></figure>
+  <figure><img src="images/0009-2/gained-2-target.svg" alt="Target shape"><figcaption>Target, 5 in the trace</figcaption></figure>
+  <figure><img src="images/0009-2/gained-2-built.svg" alt="The shape the search built"><figcaption>Built in 5, after 276 tried</figcaption></figure>
+  <figure><img src="images/0009-2/gained-3-target.svg" alt="Target shape"><figcaption>Target, 5 in the trace</figcaption></figure>
+  <figure><img src="images/0009-2/gained-3-built.svg" alt="The shape the search built"><figcaption>Built in 5, after 241 tried</figcaption></figure>
+  <figure><img src="images/0009-2/gained-4-target.svg" alt="Target shape"><figcaption>Target, 2 in the trace</figcaption></figure>
+  <figure><img src="images/0009-2/gained-4-built.svg" alt="The shape the search built"><figcaption>Built in 2, after 11 tried</figcaption></figure>
+  <figure><img src="images/0009-2/gained-5-target.svg" alt="Target shape"><figcaption>Target, 4 in the trace</figcaption></figure>
+  <figure><img src="images/0009-2/gained-5-built.svg" alt="The shape the search built"><figcaption>Built in 4, after 161 tried</figcaption></figure>
+</div>
+
+<p>These are the first six targets that the widest search still missed.</p>
+<div class="frames grid">
+  <figure><img src="images/0009-2/missed-0-target.svg" alt="A target the search missed"><figcaption>3 in the trace</figcaption></figure>
+  <figure><img src="images/0009-2/missed-1-target.svg" alt="A target the search missed"><figcaption>5 in the trace</figcaption></figure>
+  <figure><img src="images/0009-2/missed-2-target.svg" alt="A target the search missed"><figcaption>4 in the trace</figcaption></figure>
+  <figure><img src="images/0009-2/missed-3-target.svg" alt="A target the search missed"><figcaption>4 in the trace</figcaption></figure>
+  <figure><img src="images/0009-2/missed-4-target.svg" alt="A target the search missed"><figcaption>5 in the trace</figcaption></figure>
+  <figure><img src="images/0009-2/missed-5-target.svg" alt="A target the search missed"><figcaption>5 in the trace</figcaption></figure>
+</div>
+
+<h2>What we found</h2>
+<table>
+  <tr><th>Targets reached, of 1,021</th><th>5 places, 256 points</th><th>5 places, 1,024 points</th><th>25 places, 1,024 points</th></tr>
+  <tr><td>Build with the top guess, until the modeler says "done"</td><td>538 (53%)</td><td>548 (54%)</td><td><strong>603 (59%)</strong></td></tr>
+  <tr><td>Search, top guess only</td><td>561 (55%)</td><td>not run</td><td>622 (61%)</td></tr>
+  <tr><td>Search, 5 builds kept, 3 guesses on each</td><td>739 (72%)</td><td>not run</td><td>788 (77%)</td></tr>
+  <tr><td>Search, 20 builds kept, 5 guesses on each</td><td>820 (80%)</td><td>not run</td><td><strong>861 (84%)</strong></td></tr>
+</table>
+<table>
+  <tr><th>Moves in the target's trace</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+  <tr><td>Targets</td><td>5</td><td>186</td><td>284</td><td>260</td><td>286</td></tr>
+  <tr><td>Widest search, 5 places</td><td>5</td><td>184</td><td>266</td><td>212</td><td>153</td></tr>
+  <tr><td>Widest search, 25 places</td><td>5</td><td>186</td><td>272</td><td>230</td><td>168</td></tr>
+</table>
+<table>
+  <tr><th>Held-out pairs with a move as the answer</th><th>5 places, 256 points</th><th>5 places, 1,024 points</th><th>25 places, 1,024 points</th></tr>
+  <tr><td>Top guess is the trace's move</td><td>52.1%</td><td>53.7%</td><td>56.5%</td></tr>
+  <tr><td>Top guess is on the trace's face</td><td>68.3%</td><td>69.6%</td><td>70.8%</td></tr>
+  <tr><td>Trace's move is an inset</td><td>15.1%</td><td>14.4%</td><td>19.5%</td></tr>
+</table>
+<ul>
+  <li><strong>The grid is what helps.</strong> More target points alone move the plain build from 538 targets to 548. The grid on top of them moves it to 603.</li>
+  <li><strong>The widest search reaches 861 of 1,021.</strong> That is 84%, up from 80%.</li>
+  <li><strong>Every two-move target is reached.</strong> The widest search gets all 186.</li>
+  <li><strong>Five-move targets are still the hardest.</strong> The widest search reaches 168 of 286.</li>
+  <li><strong>Insets improve and stay the weakest move.</strong> The top guess names the trace's inset on 19.5% of held-out inset pairs, against 74.5% for an extrude and 57.5% for a slide.</li>
+  <li><strong>The search needs fewer moves.</strong> The widest search tries 106 moves per target on average, down from 119.</li>
+  <li><strong>All runs are one seed.</strong> Earlier reruns of one setup differed by about 11 targets.</li>
+</ul>
+
+<h2>Timings</h2>
+<p>On an Apple M2 Max with the model on MPS, training with the grid took 498.3 s for 30 epochs,
+which is 16.6 s per epoch. Training with 1,024 points and no grid took 401.5 s. The plain builds
+took 2.4 s, and the searches took 20.8 s, 24.3 s and 39.9 s.</p>
+</body>
+</html>

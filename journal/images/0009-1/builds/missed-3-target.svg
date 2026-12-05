@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" stroke="none" stroke-width="1" stroke-linejoin="round">
+<rect width="360" height="360" fill="#f4f5f7" stroke="none"/>
+<polygon points="266.9,131.1 284.8,120.3 182.6,90.1 164.7,100.9" fill="rgb(199,209,224)" stroke="rgb(199,209,224)"/>
+<polygon points="266.9,230.1 284.8,219.3 284.8,120.3 266.9,131.1" fill="rgb(166,174,186)" stroke="rgb(166,174,186)"/>
+<polygon points="164.7,100.9 113.6,71.6 42.0,114.8 93.1,144.1" fill="rgb(201,211,226)" stroke="rgb(201,211,226)"/>
+<polygon points="93.1,144.1 42.0,114.8 42.0,227.9 93.1,243.0" fill="rgb(171,180,192)" stroke="rgb(171,180,192)"/>
+<polygon points="195.3,174.3 266.9,131.1 164.7,100.9 93.1,144.1" fill="rgb(199,209,224)" stroke="rgb(199,209,224)"/>
+<polygon points="266.9,230.1 266.9,131.1 195.3,174.3 195.3,273.3" fill="rgb(166,174,186)" stroke="rgb(166,174,186)"/>
+<polygon points="93.1,144.1 57.3,151.5 159.5,181.8 195.3,174.3" fill="rgb(194,203,217)" stroke="rgb(194,203,217)"/>
+<polygon points="159.5,294.9 159.5,181.8 57.3,151.5 57.3,264.6" fill="rgb(171,180,192)" stroke="rgb(171,180,192)"/>
+<polygon points="220.9,167.7 185.1,189.3 185.1,302.4 220.9,280.8" fill="rgb(166,174,186)" stroke="rgb(166,174,186)"/>
+<polygon points="159.5,294.9 185.1,302.4 185.1,189.3 159.5,181.8" fill="rgb(171,180,192)" stroke="rgb(171,180,192)"/>
+<polygon points="159.5,181.8 185.1,189.3 220.9,167.7 195.3,174.3" fill="rgb(192,202,216)" stroke="rgb(192,202,216)"/>
+</svg>

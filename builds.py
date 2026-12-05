@@ -23,7 +23,7 @@ import numpy as np
 import torch
 
 from evals import shape_distance, step_mesh
-from modeler import CHOICES, DEVICE, DONE, MAX_FACES, Modeler, step_features
+from modeler import CHOICES, DEVICE, DONE, MAX_FACES, Modeler, frame_of, step_features, use_points
 from moves import apply_move, cube, faces
 from pairs import changes_shape
 from render import draw, fit
@@ -47,7 +47,7 @@ def same_shape(a, b):
     return not changes_shape(a, b, eps=1e-4)
 
 
-def build(model, targets):
+def build(model, targets, in_frame=False):
     """Run every build at once, one move per pass. Return the final meshes and the moves made."""
     rng = np.random.default_rng(0)
     goal = torch.from_numpy(np.stack([step_features(v, f, rng)[1] for v, f in targets]).astype(np.float32)).to(DEVICE)
@@ -64,7 +64,7 @@ def build(model, targets):
         for row, i in enumerate(active):
             quads = faces(meshes[i])
             count[row] = len(quads)
-            tokens[row, :len(quads)] = step_features(meshes[i][0], quads, rng)[0]
+            tokens[row, :len(quads)] = step_features(meshes[i][0], quads, rng, frame_of(targets[i][0]) if in_frame else None)[0]
         with torch.no_grad():
             guess = model(torch.from_numpy(tokens).to(DEVICE), torch.from_numpy(count).to(DEVICE), goal[active]).argmax(-1).tolist()
         still = []
@@ -109,9 +109,10 @@ if __name__ == "__main__":
     targets = [step_mesh(d, corner_start, d["trace_step_start"][t + 1] - 1) for t in traces]
     length = np.diff(d["trace_move_start"])[traces]
 
+    use_points(tag)
     weights = torch.load(shard.replace(".npz", f"-modeler-distance{tag}.pt"), map_location=DEVICE)
-    # The width of the model is read from the weights themselves.
-    model = Modeler(encoder=False, dim=len(weights["done"])).to(DEVICE)
+    # The width of the model and the kind of its input are read from the weights themselves.
+    model = Modeler(encoder=False, dim=len(weights["done"]), rich=weights["face.weight"].shape[1] > 21, grid=weights["face.weight"].shape[1] > 53).to(DEVICE)
     model.load_state_dict(weights)
     model.eval()
 
@@ -119,7 +120,9 @@ if __name__ == "__main__":
     assert same_shape((cube()[0], faces(cube())), (cube()[0] * 3 + 1, faces(cube())))
 
     clock = time.perf_counter()
-    meshes, made = build(model, targets)
+    # Weights trained with --frame see the current mesh inside the end shape. The cube of a trace
+    # starts at the origin of the space its end shape sits in, so the true place of the cube is known here.
+    meshes, made = build(model, targets, "-frame" in tag)
     seconds_build = time.perf_counter() - clock
     built = [(m[0], faces(m)) for m in meshes]
     reached = np.array([same_shape(b, t) for b, t in zip(built, targets)])
@@ -168,7 +171,7 @@ if __name__ == "__main__":
             scale, cam, _ = fit({"steps": [target, result], "moves": []})
             for tag, mesh in (("target", target), ("built", result)):
                 with open(f"{out}/{kind}-{n}-{tag}.svg", "w") as f:
-                    f.write(draw(mesh, -1, scale, cam))
+                    f.write(draw(mesh, -1, scale, cam, **({"line": None} if tag == "target" else {})))
             captions[f"{kind}-{n}"] = {
                 "trace_moves": int(length[i]), "moves": [f"{m['op']} {m['amount']:g}" for m in made[i]],
                 "gap": float(gap_end[i]),

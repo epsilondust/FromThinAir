@@ -1,0 +1,130 @@
+{
+ "reached-0": {
+  "trace_moves": 5,
+  "moves": [
+   "extrude 1",
+   "extrude 0.5"
+  ],
+  "gap": 4.7115089607530084e-18
+ },
+ "reached-1": {
+  "trace_moves": 5,
+  "moves": [
+   "slide 0.25",
+   "extrude 0.5",
+   "extrude 0.5"
+  ],
+  "gap": 5.051514762044462e-18
+ },
+ "reached-2": {
+  "trace_moves": 5,
+  "moves": [
+   "extrude 1",
+   "slide 0.5",
+   "extrude 0.25"
+  ],
+  "gap": 6.498870452203987e-18
+ },
+ "reached-3": {
+  "trace_moves": 5,
+  "moves": [
+   "extrude 0.5",
+   "extrude 1",
+   "extrude 0.5"
+  ],
+  "gap": 4.232725281383409e-18
+ },
+ "reached-4": {
+  "trace_moves": 5,
+  "moves": [
+   "extrude 0.5",
+   "extrude 0.5",
+   "extrude 0.5"
+  ],
+  "gap": 3.858025010572419e-18
+ },
+ "reached-5": {
+  "trace_moves": 5,
+  "moves": [
+   "extrude 0.25",
+   "extrude 0.25",
+   "slide -0.5"
+  ],
+  "gap": 4.157047969743921e-18
+ },
+ "missed-0": {
+  "trace_moves": 2,
+  "moves": [
+   "inset 0.4",
+   "extrude 0.5",
+   "slide -0.5"
+  ],
+  "gap": 0.0013127858842053404
+ },
+ "missed-1": {
+  "trace_moves": 3,
+  "moves": [
+   "slide -0.5",
+   "inset 0.2",
+   "extrude 0.5",
+   "slide -0.5",
+   "slide 0.5",
+   "slide -0.5",
+   "slide 0.5",
+   "slide -0.5",
+   "slide 0.5",
+   "slide -0.5"
+  ],
+  "gap": 0.022536397962669236
+ },
+ "missed-2": {
+  "trace_moves": 5,
+  "moves": [
+   "slide -0.25",
+   "slide -0.5",
+   "extrude 0.5",
+   "inset 0.2",
+   "extrude 0.5",
+   "slide -0.5"
+  ],
+  "gap": 0.031042607820757524
+ },
+ "missed-3": {
+  "trace_moves": 3,
+  "moves": [
+   "inset 0.4",
+   "slide 0.5",
+   "inset 0.4",
+   "slide 0.25",
+   "slide -0.25"
+  ],
+  "gap": 0.0040968461729364285
+ },
+ "missed-4": {
+  "trace_moves": 5,
+  "moves": [
+   "extrude 1",
+   "extrude 0.5",
+   "extrude 1",
+   "extrude 0.5",
+   "slide -0.25"
+  ],
+  "gap": 0.003572417884527987
+ },
+ "missed-5": {
+  "trace_moves": 2,
+  "moves": [
+   "slide 0.5",
+   "inset 0.4",
+   "slide 0.5",
+   "inset 0.4",
+   "extrude 0.25",
+   "slide -0.25",
+   "slide 0.25",
+   "slide 0.25",
+   "slide 0.25",
+   "slide 0.25"
+  ],
+  "gap": 0.0020717165936045097
+ }
+}

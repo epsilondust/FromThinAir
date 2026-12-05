@@ -38,8 +38,8 @@ if __name__ == "__main__":
     length = np.diff(d["trace_move_start"])
 
     weights = torch.load(shard.replace(".npz", f"-modeler-distance{tag}.pt"), map_location=DEVICE)
-    # The width of the model is read from the weights themselves.
-    model = Modeler(encoder=False, dim=len(weights["done"])).to(DEVICE)
+    # The width of the model and the kind of its input are read from the weights themselves.
+    model = Modeler(encoder=False, dim=len(weights["done"]), rich=weights["face.weight"].shape[1] > 21, grid=weights["face.weight"].shape[1] > 53).to(DEVICE)
     model.load_state_dict(weights)
     model.eval()
     rng = np.random.default_rng(0)

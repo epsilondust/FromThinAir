@@ -1,0 +1,43 @@
+{
+ "targets": 1021,
+ "max_moves": 10,
+ "reached": 548,
+ "reached_by_random_search": 46,
+ "by_trace_length": {
+  "1": {
+   "targets": 5,
+   "reached": 5,
+   "reached_by_random_search": 1
+  },
+  "2": {
+   "targets": 186,
+   "reached": 161,
+   "reached_by_random_search": 17
+  },
+  "3": {
+   "targets": 284,
+   "reached": 192,
+   "reached_by_random_search": 17
+  },
+  "4": {
+   "targets": 260,
+   "reached": 122,
+   "reached_by_random_search": 7
+  },
+  "5": {
+   "targets": 286,
+   "reached": 68,
+   "reached_by_random_search": 4
+  }
+ },
+ "moves_made_mean": 3.403525954946131,
+ "stopped_at_the_move_limit": 86,
+ "gap_from_cube_mean": 0.037197242940179585,
+ "gap_at_end_mean": 0.005953785434548994,
+ "gap_at_end_mean_when_missed": 0.012797166867774165,
+ "gap_from_cube_mean_when_missed": 0.041025404358151246,
+ "ended_closer_than_the_cube_when_missed": 456,
+ "missed": 473,
+ "seconds_build": 2.192035667016171,
+ "seconds_random_search": 0.7265384999918751
+}
