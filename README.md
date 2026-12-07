@@ -28,22 +28,9 @@ The 48 shapes below were picked at random from the ones in the first dataset tha
 
 They look like lumpy blocks rather than real objects, which is what random moves produce. Getting from blocks to recognizable objects is the next part of the plan, and none of it is built yet.
 
-## What is here
-
-| File | What it does |
-| --- | --- |
-| `executor.py` | Runs modeling moves on a cube and records the mesh after every move. It uses Blender's `bmesh` with no window. |
-| `shard.py` | Reads and writes the dataset files. A shard is one `.npz` file that holds many examples as plain arrays. |
-| `evals.py` | Checks a mesh for flaws, and measures how far apart two shapes are. |
-| `stats.py` | Prints what a dataset file holds. |
-| `render.py` | Draws the steps of a build as images. |
-| `index.html` | A browser player that steps through one build. |
-| `data/round0.npz` | The first dataset: 10,000 examples. |
-| `journal/` | The record of every step so far, with images, numbers and timings. |
-
 ## The first dataset
 
-`data/round0.npz` holds 10,000 examples, each between one and five moves away from a cube. The move set is small for now. It has three moves, and each one acts on a single face.
+The first dataset holds 10,000 examples, each between one and five moves away from a cube. The move set is small for now. It has three moves, and each one acts on a single face.
 
 | Move | What it does |
 | --- | --- |
@@ -63,7 +50,7 @@ The numbers below were measured on an Apple M2 Max using one process.
 
 ## Checking the shapes
 
-Random moves often produce bad geometry, and `evals.py` checks every shape for it. The image below shows a row of shapes that pass, a row of shapes that cut through themselves, and a row of shapes with a bent face.
+Random moves often produce bad geometry, and every shape is checked for it. The image below shows a row of shapes that pass, a row of shapes that cut through themselves, and a row of shapes with a bent face.
 
 ![Rows of shapes that are clean, that cut through themselves, and that have a bent face](images/flags.svg)
 
@@ -76,28 +63,6 @@ Random moves often produce bad geometry, and `evals.py` checks every shape for i
 | Has a thin face | 1,294 |
 
 Longer builds fail more often. Every one-move shape passes every check, while only 43% of five-move shapes do.
-
-## Running it
-
-You need Blender 5.1 and a Python with NumPy.
-
-The first command makes a dataset. It writes the file, reads it back, and replays every move list as a check.
-
-```
-blender -b --factory-startup --python executor.py -- --n 10000 --seed 0 --out data/round0.npz
-```
-
-The second runs the checks on that file.
-
-```
-python evals.py data/round0.npz
-```
-
-The third remakes the images on this page.
-
-```
-python readme_images.py
-```
 
 ## The journal
 
