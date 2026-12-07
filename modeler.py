@@ -9,7 +9,7 @@ next to the shard as round0-modeler-points.json and round0-modeler-points.npz, a
 as round0-modeler-points.pt.
 
 The output is one score for each face and move choice, plus one score for "done". A mesh has
-at most 26 faces and a face has 9 move choices, so there are 26 * 9 + 1 = 235 scores.
+at most 46 faces and a face has 21 move choices, so there are 46 * 21 + 1 = 967 scores.
 
 The current mesh enters as one token per face: its center, normal, area and four corners.
 The end shape enters as 256 points sampled on its surface, with no faces. Each shape is
@@ -45,11 +45,12 @@ from torch import nn
 
 from evals import sample_points, step_mesh
 
-MAX_FACES = 26
+MAX_FACES = 46
 POINTS = 256
 # The same table as AMOUNTS in executor.py, which cannot be imported outside Blender.
-CHOICES = [("extrude", 0.25), ("extrude", 0.5), ("extrude", 1.0), ("inset", 0.2), ("inset", 0.4),
-           ("slide", -0.5), ("slide", -0.25), ("slide", 0.25), ("slide", 0.5)]
+AMOUNTS = {"extrude": [0.25, 0.5, 1.0], "slide": [-0.5, -0.25, 0.25, 0.5]}
+AMOUNTS.update({f"inset{inset}+{op}": AMOUNTS[op] for inset in (0.2, 0.4) for op in ("extrude", "slide")})
+CHOICES = [(op, amount) for op in sorted(AMOUNTS) for amount in AMOUNTS[op]]
 DONE = MAX_FACES * len(CHOICES)
 
 DEVICE = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
@@ -81,7 +82,8 @@ def step_features(verts, faces, rng, frame=None):
     area = np.linalg.norm(across, axis=1, keepdims=True)
     # A face squeezed to a line has no area. Its normal is left at zero.
     tokens = np.concatenate([quads.mean(axis=1), across / np.maximum(area, 1e-12), area, quads.reshape(len(faces), 12)], axis=1)
-    return tokens, sample_points(verts, faces, POINTS, rng)
+    # A caller that wants only the face tokens passes no rng, and the surface points are not sampled.
+    return tokens, sample_points(verts, faces, POINTS, rng) if rng is not None else None
 
 
 def reframe(tokens, ratio, shift):
@@ -339,7 +341,7 @@ def main():
     top3 = data["correct"][test].gather(1, scores.topk(3).indices).any(-1)
     moving = label != DONE
     apart = (data["end"] - data["current"])[test]
-    # A blind guess picks evenly among the legal scores: 9 per face, and "done".
+    # A blind guess picks evenly among the legal scores: 21 per face, and "done".
     blind = 1 / (data["count"][data["current"][test]] * len(CHOICES) + 1)
 
     def share(mask):
@@ -355,7 +357,7 @@ def main():
         "said_done_too_early": (guess[moving] == DONE).float().mean().item(),
         "right_face": (guess[moving] // len(CHOICES) == label[moving] // len(CHOICES)).float().mean().item(),
         "right_by_moves_apart": {int(k): share(moving & (apart == k)) for k in range(1, 6)},
-        "right_by_move": {name: share(moving & torch.tensor([c[0] == name for c in CHOICES], device=DEVICE)[label % len(CHOICES)])
+        "right_by_move": {name: share(moving & torch.tensor([c[0].startswith(name) for c in CHOICES], device=DEVICE)[label % len(CHOICES)])
                           for name in ("extrude", "inset", "slide")},
         "curve": curve,
     }

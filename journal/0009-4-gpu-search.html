@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0009-4: The whole search step on the GPU</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0009-3-birch.html">0009-3</a></nav>
+<h1>0009-4: The whole search step on the GPU</h1>
+<p class="meta">2026-12-06</p>
+
+<p>The beam search in 0009-3 ran the model on the GPU and did everything else on the CPU, one
+mesh at a time. The new file <code>gpu.py</code> moves the other three parts of a search step to
+the GPU, in 32-bit numbers, for every mesh of every target at once.</p>
+<ul>
+  <li><strong>Features.</strong> <code>face_tokens</code> makes the 93 inputs of each face from packed meshes.</li>
+  <li><strong>Match check.</strong> <code>same_shapes</code> tells whether a build has the target's shape. A quick test on the sides of the bounding box runs first, and the exact test of vertices against triangles runs only on the rows that pass it.</li>
+  <li><strong>Playout.</strong> <code>play</code> applies one move to each mesh. A mesh is held in fixed room for 55 faces and 56 vertices, with one free face slot at most.</li>
+</ul>
+<p><code>search_all</code> in <code>beam.py</code> now keeps all its builds as rows on the GPU.
+At each depth it takes the kept rows, makes the features, asks the model, plays the chosen moves,
+and checks every new mesh against its target. The old search in <code>search</code> is unchanged,
+and both were run on the 990 held-out Birch targets with the weights from 0009-3.</p>
+
+<p><code>breaks.py</code> was also run on Birch for the first time. It walks each target's trace
+and finds the first step where the trace's move falls out of the 20 kept builds. It stopped on
+trace 3986, where two faces sit on the same four corners after an
+<code>inset0.4+extrude</code> and an <code>inset0.2+extrude</code>. <code>find_face</code> now
+takes the face the trace itself moved when there is such a tie.</p>
+
+<h2>What we found</h2>
+<table>
+  <tr><th>Search on 990 targets</th><th>Reached</th><th>Old search</th><th>GPU features and match</th><th>GPU playout too</th></tr>
+  <tr><td>Top guess only</td><td>401</td><td>25.7 s</td><td>2.3 s</td><td>2.0 s</td></tr>
+  <tr><td>5 builds kept, 3 guesses on each</td><td>615</td><td>32.5 s</td><td>6.2 s</td><td>3.1 s</td></tr>
+  <tr><td>20 builds kept, 5 guesses on each</td><td>731</td><td>52.2 s</td><td>23.9 s</td><td><strong>9.6 s</strong></td></tr>
+</table>
+<table>
+  <tr><th>Trace walk, widest search</th><th>731 reached</th><th>259 missed</th></tr>
+  <tr><td>Trace never breaks</td><td>635</td><td>33</td></tr>
+  <tr><td>Trace never breaks, moves in any order</td><td>690</td><td>92</td></tr>
+  <tr><td>Breaks per target</td><td>0.145</td><td>1.239</td></tr>
+  <tr><td>Steps per trace</td><td>3.18</td><td>4.54</td></tr>
+</table>
+<table>
+  <tr><th>Move where a missed target's trace breaks</th><th>Breaks</th></tr>
+  <tr><td>slide</td><td>50</td></tr>
+  <tr><td>extrude</td><td>49</td></tr>
+  <tr><td>inset0.4+slide</td><td>39</td></tr>
+  <tr><td>inset0.2+slide</td><td>39</td></tr>
+  <tr><td>inset0.4+extrude</td><td>27</td></tr>
+  <tr><td>inset0.2+extrude</td><td>22</td></tr>
+</table>
+<ul>
+  <li><strong>The GPU search picks the same moves.</strong> On all 990 targets and all three settings, the old search and the new one reach the same targets with the same moves.</li>
+  <li><strong>The widest search is 5.4 times faster.</strong> It takes 9.6 s where it took 52.2 s.</li>
+  <li><strong>Each GPU part matches the CPU.</strong> The match check agrees on all 32,764 pairs tested. Playout agrees on all 35,308 moves of the Birch traces and on 463,680 rows that try every choice, with a largest vertex gap of 2.38e-7.</li>
+  <li><strong>The model is now the largest part.</strong> Of the 9.6 s, features and the model take 6.63 s, the match check 2.34 s, and playout 0.17 s. Playout on the CPU took 12.76 s.</li>
+  <li><strong>The widest depth holds 73,800 meshes at once.</strong> The GPU memory pool reached 7.5 GiB.</li>
+  <li><strong>Most missed targets break on the trace.</strong> 226 of the 259 lose the trace's move at some step. The other 33 keep it at every step and are still missed.</li>
+  <li><strong>Three cases were never run.</strong> They are the CPU fallback for a mesh over 46 faces, a search with no frame, and a plain inset as its own move.</li>
+</ul>
+
+<h2>Timings</h2>
+<p>All times are on an Apple M2 Max with the GPU parts on MPS. The search times are in the first
+table. On 30,000 rows, playout took 2.87 s on the CPU and 0.0058 s on the GPU. On 32,764 pairs,
+the match check took 2.51 s on the CPU and 0.291 s on the GPU, plus 0.251 s to pack the meshes.
+<code>breaks.py</code> took 52.1 s for its search, which is the old one, and 14.7 s for the walk.
+<code>answers.py</code> took 187.3 s on the 35,308 moves of Birch.</p>
+</body>
+</html>

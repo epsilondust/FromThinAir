@@ -1,0 +1,91 @@
+{
+ "gained-0": {
+  "trace_moves": 5,
+  "tried": 241,
+  "moves": [
+   "slide 0.5",
+   "slide 0.5",
+   "extrude 0.5",
+   "extrude 1",
+   "inset0.4+slide 0.25"
+  ]
+ },
+ "gained-1": {
+  "trace_moves": 3,
+  "tried": 43,
+  "moves": [
+   "extrude 0.5",
+   "extrude 1",
+   "inset0.2+slide 0.25"
+  ]
+ },
+ "gained-2": {
+  "trace_moves": 3,
+  "tried": 162,
+  "moves": [
+   "slide -0.25",
+   "extrude 0.25",
+   "extrude 0.5",
+   "slide -0.25"
+  ]
+ },
+ "gained-3": {
+  "trace_moves": 2,
+  "tried": 11,
+  "moves": [
+   "inset0.2+slide 0.25",
+   "slide 0.25"
+  ]
+ },
+ "gained-4": {
+  "trace_moves": 5,
+  "tried": 233,
+  "moves": [
+   "extrude 1",
+   "extrude 1",
+   "inset0.4+slide 0.5",
+   "extrude 1",
+   "extrude 0.25"
+  ]
+ },
+ "gained-5": {
+  "trace_moves": 4,
+  "tried": 161,
+  "moves": [
+   "slide 0.5",
+   "extrude 1",
+   "extrude 0.5",
+   "slide -0.25"
+  ]
+ },
+ "missed-0": {
+  "trace_moves": 4,
+  "tried": 430,
+  "moves": null
+ },
+ "missed-1": {
+  "trace_moves": 5,
+  "tried": 430,
+  "moves": null
+ },
+ "missed-2": {
+  "trace_moves": 5,
+  "tried": 430,
+  "moves": null
+ },
+ "missed-3": {
+  "trace_moves": 5,
+  "tried": 430,
+  "moves": null
+ },
+ "missed-4": {
+  "trace_moves": 3,
+  "tried": 430,
+  "moves": null
+ },
+ "missed-5": {
+  "trace_moves": 5,
+  "tried": 430,
+  "moves": null
+ }
+}

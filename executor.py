@@ -9,6 +9,9 @@ The output is a shard file. See shard.py for its layout.
 A move is a dict: {"op": "extrude" | "inset" | "slide", "face": index, "amount": number}.
 A face is named by its index in the mesh that the move is applied to.
 
+An inset is a setup move, and the traces never make one alone. A paired move such as
+"inset0.2+extrude" insets the face by 0.2 and then extrudes the inner face by the amount.
+
 A trace is {"moves": [...], "steps": [...]}. steps[0] is the start cube.
 steps[i] is the mesh after move i. Each step is {"verts": [[x, y, z]], "faces": [[i, j, ...]]}.
 """
@@ -26,12 +29,11 @@ import bmesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import shard  # noqa: E402
 
-# The trial move set. Each move has a fixed list of amounts, so a move is one of 9 choices per face.
-AMOUNTS = {
-    "extrude": [0.25, 0.5, 1.0],
-    "inset": [0.2, 0.4],
-    "slide": [-0.5, -0.25, 0.25, 0.5],
-}
+# The trial move set. Each move has a fixed list of amounts, so a move is one of 21 choices per face:
+# 3 extrudes and 4 slides, each of them alone, after an inset of 0.2, or after an inset of 0.4.
+AMOUNTS = {"extrude": [0.25, 0.5, 1.0], "slide": [-0.5, -0.25, 0.25, 0.5]}
+INSETS = [0.2, 0.4]
+AMOUNTS.update({f"inset{inset}+{op}": AMOUNTS[op] for inset in INSETS for op in ("extrude", "slide")})
 
 
 def apply_move(bm, move):
@@ -40,14 +42,20 @@ def apply_move(bm, move):
     amount = move["amount"]
     # The normal is copied first, because extrude replaces the face.
     normal = face.normal.copy()
-    if move["op"] == "extrude":
+    op = move["op"]
+    if "+" in op:
+        # The inset keeps the face object as its inner face, so the second move acts on that one.
+        first, op = op.split("+")
+        shortest = min(edge.calc_length() for edge in face.edges)
+        bmesh.ops.inset_individual(bm, faces=[face], thickness=float(first[len("inset"):]) * shortest)
+    if op == "extrude":
         face = bmesh.ops.extrude_discrete_faces(bm, faces=[face])["faces"][0]
         bmesh.ops.translate(bm, verts=face.verts, vec=normal * amount)
-    elif move["op"] == "inset":
+    elif op == "inset":
         # The amount is a fraction of the shortest edge, so the inset always fits inside the face.
         shortest = min(edge.calc_length() for edge in face.edges)
         bmesh.ops.inset_individual(bm, faces=[face], thickness=amount * shortest)
-    elif move["op"] == "slide":
+    elif op == "slide":
         bmesh.ops.translate(bm, verts=face.verts, vec=normal * amount)
     else:
         raise ValueError(f"unknown move: {move['op']}")
@@ -82,7 +90,10 @@ def random_trace(rng, max_moves=5):
     bm.normal_update()
     moves = []
     for _ in range(rng.randint(1, max_moves)):
-        op = rng.choice(sorted(AMOUNTS))
+        op = rng.choice(["extrude", "slide"])
+        # One move in three is set up by an inset.
+        if rng.random() < 1 / 3:
+            op = f"inset{rng.choice(INSETS)}+{op}"
         move = {"op": op, "face": rng.randrange(len(bm.faces)), "amount": rng.choice(AMOUNTS[op])}
         apply_move(bm, move)
         moves.append(move)

@@ -57,10 +57,13 @@ def builds_it(moves, target):
     return same_shape(as_pair(mesh), target)
 
 
-def find_face(mesh, corners, eps=1e-4):
-    """Return the number of the face with these corners, or None."""
+def find_face(mesh, corners, prefer=None, eps=1e-4):
+    """Return the number of the face with these corners, or None. On a tie, prefer the face numbered prefer."""
     gap = np.linalg.norm(mesh[0][faces(mesh)][:, :, None] - corners[None, None], axis=-1)
     match = np.flatnonzero((gap.min(axis=1).max(axis=1) < eps) & (gap.min(axis=2).max(axis=1) < eps))
+    # Two faces can sit on the same corners. The trace's own number then picks the face it moved.
+    if prefer in match:
+        return prefer
     return int(match[0]) if len(match) else None
 
 
@@ -73,7 +76,7 @@ def other_orders(mesh, rest, target):
         now = mesh
         for j in order:
             move, corners = rest[j]
-            face = find_face(now, corners)
+            face = find_face(now, corners, move["face"])
             if face is None:
                 break
             if j == order[0]:
@@ -102,7 +105,7 @@ def walk(model, moves, first_move, target, goal, near, far, rng, frame=None):
     for k, mesh in enumerate(meshes[:-1]):
         quads = faces(mesh)
         count[k] = len(quads)
-        tokens[k, :len(quads)] = step_features(mesh[0], quads, rng, frame)[0]
+        tokens[k, :len(quads)] = step_features(mesh[0], quads, None, frame)[0]
     with torch.no_grad():
         scores = model(torch.from_numpy(tokens).to(DEVICE), torch.from_numpy(count).to(DEVICE), goal.expand(steps, -1, -1))
     scores = scores[:, :DONE].cpu().numpy()
@@ -161,7 +164,7 @@ if __name__ == "__main__":
         walks.append(rows)
     walk_seconds = time.perf_counter() - clock
 
-    results = {"targets": len(targets), "reached": int(reached.sum()), "kept": WIDTH, "tried_on_each": TOP,
+    results = {"targets": len(targets), "targets_reached": int(reached.sum()), "kept": WIDTH, "tried_on_each": TOP,
                "search_seconds": search_seconds, "walk_seconds": walk_seconds}
     for name, group in (("missed", ~reached), ("reached", reached)):
         chosen = [walks[i] for i in np.flatnonzero(group)]

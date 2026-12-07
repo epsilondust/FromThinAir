@@ -64,7 +64,7 @@ def build(model, targets, in_frame=False):
         for row, i in enumerate(active):
             quads = faces(meshes[i])
             count[row] = len(quads)
-            tokens[row, :len(quads)] = step_features(meshes[i][0], quads, rng, frame_of(targets[i][0]) if in_frame else None)[0]
+            tokens[row, :len(quads)] = step_features(meshes[i][0], quads, None, frame_of(targets[i][0]) if in_frame else None)[0]
         with torch.no_grad():
             guess = model(torch.from_numpy(tokens).to(DEVICE), torch.from_numpy(count).to(DEVICE), goal[active]).argmax(-1).tolist()
         still = []

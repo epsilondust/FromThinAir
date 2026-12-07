@@ -1,0 +1,144 @@
+{
+ "reached-0": {
+  "trace_moves": 5,
+  "moves": [
+   "extrude 1",
+   "inset0.4+slide 0.25",
+   "extrude 0.25",
+   "extrude 1",
+   "slide -0.5",
+   "inset0.4+extrude 0.5",
+   "slide -0.25"
+  ],
+  "gap": 5.9245165331677014e-18
+ },
+ "reached-1": {
+  "trace_moves": 5,
+  "moves": [
+   "slide 0.5",
+   "extrude 0.25",
+   "extrude 0.5",
+   "inset0.2+extrude 0.5",
+   "extrude 0.25"
+  ],
+  "gap": 3.941291737419306e-18
+ },
+ "reached-2": {
+  "trace_moves": 5,
+  "moves": [
+   "extrude 1",
+   "slide 0.5",
+   "extrude 0.25",
+   "inset0.2+extrude 0.25",
+   "inset0.4+slide -0.25"
+  ],
+  "gap": 6.144710155237347e-18
+ },
+ "reached-3": {
+  "trace_moves": 5,
+  "moves": [
+   "inset0.2+extrude 0.25",
+   "extrude 0.5",
+   "extrude 1"
+  ],
+  "gap": 6.832204191821455e-09
+ },
+ "reached-4": {
+  "trace_moves": 5,
+  "moves": [
+   "slide -0.25",
+   "extrude 1",
+   "extrude 0.25",
+   "extrude 1",
+   "extrude 0.25"
+  ],
+  "gap": 4.662936703425657e-18
+ },
+ "reached-5": {
+  "trace_moves": 5,
+  "moves": [
+   "extrude 1",
+   "extrude 0.25",
+   "extrude 1",
+   "extrude 0.5",
+   "extrude 0.25",
+   "slide -0.25"
+  ],
+  "gap": 4.074897586987885e-05
+ },
+ "missed-0": {
+  "trace_moves": 4,
+  "moves": [
+   "inset0.4+extrude 0.5",
+   "slide -0.5"
+  ],
+  "gap": 0.056019285383834626
+ },
+ "missed-1": {
+  "trace_moves": 5,
+  "moves": [
+   "slide 0.5",
+   "extrude 1",
+   "slide 0.5",
+   "slide 0.5",
+   "inset0.4+slide -0.25",
+   "inset0.4+slide 0.25",
+   "slide 0.25",
+   "inset0.4+slide 0.25",
+   "slide -0.25",
+   "slide -0.25"
+  ],
+  "gap": 0.008912243797715637
+ },
+ "missed-2": {
+  "trace_moves": 5,
+  "moves": [
+   "extrude 1",
+   "slide -0.25",
+   "inset0.4+extrude 0.25",
+   "inset0.4+slide 0.25",
+   "slide -0.5",
+   "slide 0.5",
+   "slide -0.5",
+   "slide 0.5",
+   "slide -0.5",
+   "slide 0.5"
+  ],
+  "gap": 0.024512405731768605
+ },
+ "missed-3": {
+  "trace_moves": 3,
+  "moves": [
+   "extrude 0.5",
+   "extrude 0.25",
+   "extrude 1"
+  ],
+  "gap": 0.0019203959179451896
+ },
+ "missed-4": {
+  "trace_moves": 3,
+  "moves": [
+   "extrude 0.25",
+   "slide -0.25",
+   "extrude 0.5",
+   "slide -0.5"
+  ],
+  "gap": 0.01745899261239571
+ },
+ "missed-5": {
+  "trace_moves": 5,
+  "moves": [
+   "extrude 0.5",
+   "slide -0.5",
+   "slide -0.5",
+   "inset0.4+slide 0.5",
+   "slide -0.25",
+   "slide 0.5",
+   "slide 0.5",
+   "slide 0.5",
+   "inset0.2+extrude 1",
+   "inset0.4+slide 0.25"
+  ],
+  "gap": 0.03663508949208091
+ }
+}

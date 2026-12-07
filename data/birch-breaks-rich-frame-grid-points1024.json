@@ -1,0 +1,155 @@
+{
+ "targets": 990,
+ "reached": {
+  "targets": 731,
+  "steps_per_target_mean": 3.1833105335157317,
+  "by_rank": {
+   "no_break_on_the_trace": 635,
+   "break_on_a_spare_move": 0,
+   "break_by_move": {
+    "slide": 35,
+    "inset0.4+slide": 6,
+    "extrude": 22,
+    "inset0.2+slide": 16,
+    "inset0.2+extrude": 13,
+    "inset0.4+extrude": 4
+   },
+   "break_by_move_not_spare": {
+    "slide": 35,
+    "inset0.4+slide": 6,
+    "extrude": 22,
+    "inset0.2+slide": 16,
+    "inset0.2+extrude": 13,
+    "inset0.4+extrude": 4
+   },
+   "break_by_moves_to_go": {
+    "1": 5,
+    "2": 22,
+    "3": 33,
+    "4": 26,
+    "5": 10
+   },
+   "break_by_rank": {
+    "11 to 20": 25,
+    "past 20": 12,
+    "6 to 10": 59
+   },
+   "breaks_per_target_mean": 0.14500683994528044
+  },
+  "by_rank_any_order": {
+   "no_break_on_the_trace": 690,
+   "break_on_a_spare_move": 0,
+   "break_by_move": {
+    "slide": 16,
+    "inset0.4+extrude": 1,
+    "inset0.2+slide": 4,
+    "inset0.2+extrude": 8,
+    "inset0.4+slide": 2,
+    "extrude": 10
+   },
+   "break_by_move_not_spare": {
+    "slide": 16,
+    "inset0.4+extrude": 1,
+    "inset0.2+slide": 4,
+    "inset0.2+extrude": 8,
+    "inset0.4+slide": 2,
+    "extrude": 10
+   },
+   "break_by_moves_to_go": {
+    "1": 6,
+    "2": 10,
+    "3": 10,
+    "4": 12,
+    "5": 3
+   },
+   "break_by_rank": {
+    "11 to 20": 7,
+    "past 20": 4,
+    "6 to 10": 30
+   },
+   "breaks_per_target_mean": 0.060191518467852256
+  }
+ },
+ "kept": 20,
+ "tried_on_each": 5,
+ "search_seconds": 52.08612137497403,
+ "walk_seconds": 14.676709958002903,
+ "missed": {
+  "targets": 259,
+  "steps_per_target_mean": 4.536679536679537,
+  "by_rank": {
+   "no_break_on_the_trace": 33,
+   "break_on_a_spare_move": 0,
+   "break_by_move": {
+    "inset0.4+slide": 39,
+    "slide": 50,
+    "inset0.2+slide": 39,
+    "inset0.4+extrude": 27,
+    "extrude": 49,
+    "inset0.2+extrude": 22
+   },
+   "break_by_move_not_spare": {
+    "inset0.4+slide": 39,
+    "slide": 50,
+    "inset0.2+slide": 39,
+    "inset0.4+extrude": 27,
+    "extrude": 49,
+    "inset0.2+extrude": 22
+   },
+   "break_by_moves_to_go": {
+    "1": 32,
+    "2": 41,
+    "3": 50,
+    "4": 64,
+    "5": 39
+   },
+   "break_by_rank": {
+    "past 20": 67,
+    "11 to 20": 68,
+    "6 to 10": 91
+   },
+   "breaks_per_target_mean": 1.2393822393822393
+  },
+  "by_rank_any_order": {
+   "no_break_on_the_trace": 92,
+   "break_on_a_spare_move": 0,
+   "break_by_move": {
+    "inset0.4+slide": 27,
+    "slide": 50,
+    "inset0.4+extrude": 15,
+    "extrude": 35,
+    "inset0.2+slide": 24,
+    "inset0.2+extrude": 16
+   },
+   "break_by_move_not_spare": {
+    "inset0.4+slide": 27,
+    "slide": 50,
+    "inset0.4+extrude": 15,
+    "extrude": 35,
+    "inset0.2+slide": 24,
+    "inset0.2+extrude": 16
+   },
+   "break_by_moves_to_go": {
+    "1": 45,
+    "2": 30,
+    "3": 35,
+    "4": 36,
+    "5": 21
+   },
+   "break_by_rank": {
+    "past 20": 48,
+    "11 to 20": 43,
+    "6 to 10": 76
+   },
+   "breaks_per_target_mean": 0.8301158301158301
+  }
+ },
+ "trace_moves_walked": {
+  "inset0.4+slide": 299,
+  "slide": 1118,
+  "inset0.2+slide": 303,
+  "inset0.2+extrude": 289,
+  "extrude": 1187,
+  "inset0.4+extrude": 306
+ }
+}

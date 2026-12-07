@@ -39,13 +39,24 @@ def faces(mesh):
     return np.array([slot for slot in mesh[1] if slot is not None])
 
 
-def apply_move(mesh, move):
+def apply_move(mesh, move, normal=None):
     """Return the mesh after one move. The input mesh is left as it was."""
+    if "+" in move["op"]:
+        # A paired move. The inner face of the inset keeps its slot. Its index can still change,
+        # because the side faces of the inset may fill empty slots that come before it.
+        first, op = move["op"].split("+")
+        at = [i for i, slot in enumerate(mesh[1]) if slot is not None][move["face"]]
+        old = mesh[1][at]
+        mesh = apply_move(mesh, {"op": "inset", "face": move["face"], "amount": float(first[len("inset"):])})
+        inner = sum(slot is not None for slot in mesh[1][:at])
+        # The second move goes along the normal of the face as it was. An inset that is too deep
+        # for a thin face turns the inner face over, and Blender still uses the old normal.
+        return apply_move(mesh, {**move, "op": op, "face": inner}, face_normal(mesh[0][old]))
     verts, slots, free = mesh[0], list(mesh[1]), list(mesh[2])
     at = [i for i, slot in enumerate(slots) if slot is not None][move["face"]]
     f = np.array(slots[at])
     quad = verts[f]
-    normal = face_normal(quad)
+    normal = face_normal(quad) if normal is None else normal
     amount = np.float32(move["amount"])
     new = np.arange(len(verts), len(verts) + 4)
     after = np.roll(f, -1)

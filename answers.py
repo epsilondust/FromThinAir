@@ -16,7 +16,8 @@ keeps two sets for each move of the shard:
           The rest of the trace can still be made from such a mesh, so these are the correct
           answers to a pair whose end is further away.
 
-Each set is a row of 235 flags in the order of the model's scores. far is always inside near.
+Each set is a row of flags in the order of the model's scores, one for each face and move choice,
+plus one for "done". far is always inside near.
 """
 
 import sys
@@ -114,8 +115,12 @@ if __name__ == "__main__":
     for name, flags in (("near", near), ("far", far)):
         n = flags.sum(axis=1)
         print(f"{name}: correct answers per move mean {n.mean():.2f}, max {n.max()}, moves with more than one {(n > 1).sum()} ({(n > 1).mean():.1%})")
+    # Moves are grouped by how their name starts, as in modeler.py. A paired move such as
+    # inset0.2+extrude counts as an inset, and a shard may have no plain inset at all.
     for op in ("extrude", "inset", "slide"):
-        mask = d["move_op"] == names.index(op)
+        mask = np.array([names[i].startswith(op) for i in d["move_op"]])
+        if not mask.any():
+            continue
         print(f"{op}: near mean {near[mask].sum(axis=1).mean():.2f}, far mean {far[mask].sum(axis=1).mean():.2f}")
     print(f"TIME answers {seconds:.1f}s")
     np.savez_compressed(path.replace(".npz", "-answers.npz"), near=near, far=far)

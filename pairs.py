@@ -21,7 +21,9 @@ import time
 
 import numpy as np
 
-from evals import distance_to_surface, step_mesh, triangles
+import os
+
+from evals import distance_to_surface, step_mesh, triangles, volume
 
 TEST_SHARE = 10  # One surface group in ten is held out.
 
@@ -34,6 +36,23 @@ def changes_shape(before, after, eps=1e-5):
         distance_to_surface(after[0], triangles(*before)).max() > eps
         or distance_to_surface(before[0], triangles(*after)).max() > eps
     )
+
+
+def surface_groups(d):
+    """Give every trace a group number. Traces whose end meshes have the same surface share a group."""
+    # shortcut: a surface is told by its volume, its area and the sides of its bounding box, rounded.
+    # Two different surfaces can share a group, which only moves both to the same side of the split.
+    # Compare the surfaces themselves if the groups are ever counted as distinct shapes.
+    corner_start = np.concatenate([[0], np.cumsum(d["face_sizes"], dtype=np.int64)])
+    keys = {}
+    groups = []
+    for t in range(len(d["trace_step_start"]) - 1):
+        verts, quads = step_mesh(d, corner_start, int(d["trace_step_start"][t + 1]) - 1)
+        tris = triangles(verts, quads)
+        area = np.linalg.norm(np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0]), axis=1).sum() / 2
+        key = tuple(np.round([volume(verts, quads), area, *sorted(verts.max(axis=0) - verts.min(axis=0))], 3))
+        groups.append(keys.setdefault(key, len(keys)))
+    return np.array(groups)
 
 
 def build(d, surface):
@@ -83,7 +102,11 @@ def self_check(d, surface, pairs, dropped):
 
 
 if __name__ == "__main__":
-    d, surface = dict(np.load(sys.argv[1])), np.load(sys.argv[2])
+    d = dict(np.load(sys.argv[1]))
+    # A shard with no surface file yet gets one.
+    if not os.path.exists(sys.argv[2]):
+        np.save(sys.argv[2], surface_groups(d))
+    surface = np.load(sys.argv[2])
     clock = time.perf_counter()
     pairs, dropped, by_op = build(d, surface)
     seconds = time.perf_counter() - clock
