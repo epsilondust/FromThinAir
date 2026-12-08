@@ -1,0 +1,1622 @@
+{
+ "table": {
+  "faces": 46,
+  "size": 10.392304845413264,
+  "cube": {
+   "gap_mean": 0.11927096545696259,
+   "gap_max": 0.46432870626449585
+  },
+  "model": {
+   "gap_mean": 0.08000191301107407,
+   "gap_max": 0.43245595693588257,
+   "moves": [
+    {
+     "op": "slide",
+     "face": 0,
+     "amount": 0.5
+    },
+    {
+     "op": "extrude",
+     "face": 1,
+     "amount": 1.0
+    },
+    {
+     "op": "slide",
+     "face": 6,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 6,
+     "amount": 0.5
+    },
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 1,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 380,
+   "tried": 430,
+   "seconds": 1.488721292000264
+  },
+  "closeness": {
+   "gap_mean": 0.07488860189914703,
+   "gap_max": 0.430999755859375,
+   "moves": [
+    {
+     "op": "slide",
+     "face": 0,
+     "amount": 0.5
+    },
+    {
+     "op": "extrude",
+     "face": 1,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 1,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 0,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 3,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 350,
+   "tried": 430,
+   "seconds": 0.3973494579549879
+  },
+  "random": {
+   "gap_mean": 0.10351339727640152,
+   "gap_max": 0.44653937220573425,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "inset0.2+slide",
+     "face": 9,
+     "amount": -0.5
+    },
+    {
+     "op": "inset0.4+slide",
+     "face": 8,
+     "amount": 0.5
+    },
+    {
+     "op": "extrude",
+     "face": 0,
+     "amount": 0.5
+    },
+    {
+     "op": "inset0.2+slide",
+     "face": 11,
+     "amount": -0.25
+    }
+   ],
+   "found_after": 263,
+   "tried": 430,
+   "seconds": 0.5216789160622284
+  }
+ },
+ "pedestal-table": {
+  "faces": 34,
+  "size": 9.848857801796104,
+  "cube": {
+   "gap_mean": 0.08079889416694641,
+   "gap_max": 0.28798478841781616
+  },
+  "model": {
+   "gap_mean": 0.04082060232758522,
+   "gap_max": 0.28537124395370483,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 0.5
+    },
+    {
+     "op": "extrude",
+     "face": 4,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 4,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 15,
+     "amount": 1.0
+    },
+    {
+     "op": "slide",
+     "face": 21,
+     "amount": -0.5
+    },
+    {
+     "op": "extrude",
+     "face": 8,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 429,
+   "tried": 430,
+   "seconds": 0.4036581659456715
+  },
+  "closeness": {
+   "gap_mean": 0.03619784861803055,
+   "gap_max": 0.28010955452919006,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 4,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 4,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 5,
+     "amount": 0.5
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "inset0.2+extrude",
+     "face": 12,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 24,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 360,
+   "tried": 430,
+   "seconds": 0.4182289579184726
+  },
+  "random": {
+   "gap_mean": 0.06942570209503174,
+   "gap_max": 0.2854178547859192,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 4,
+     "amount": 0.25
+    },
+    {
+     "op": "inset0.4+slide",
+     "face": 5,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 1,
+     "amount": 0.5
+    },
+    {
+     "op": "inset0.4+extrude",
+     "face": 4,
+     "amount": 1.0
+    },
+    {
+     "op": "inset0.2+slide",
+     "face": 18,
+     "amount": -0.25
+    },
+    {
+     "op": "inset0.4+slide",
+     "face": 17,
+     "amount": 0.25
+    }
+   ],
+   "found_after": 270,
+   "tried": 430,
+   "seconds": 0.4440598329529166
+  }
+ },
+ "stool": {
+  "faces": 30,
+  "size": 5.744562646538029,
+  "cube": {
+   "gap_mean": 0.07707379013299942,
+   "gap_max": 0.5222329497337341
+  },
+  "model": {
+   "gap_mean": 0.013708262704312801,
+   "gap_max": 0.1685553938150406,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 4,
+     "amount": 0.5
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 4,
+     "amount": 1.0
+    },
+    {
+     "op": "slide",
+     "face": 5,
+     "amount": 0.5
+    }
+   ],
+   "found_after": 215,
+   "tried": 430,
+   "seconds": 0.36641524999868125
+  },
+  "closeness": {
+   "gap_mean": 0.013201269321143627,
+   "gap_max": 0.12788806855678558,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 4,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 5,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 5,
+     "amount": 0.5
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "slide",
+     "face": 4,
+     "amount": 0.5
+    },
+    {
+     "op": "inset0.2+slide",
+     "face": 7,
+     "amount": -0.5
+    }
+   ],
+   "found_after": 364,
+   "tried": 430,
+   "seconds": 0.38213358307257295
+  },
+  "random": {
+   "gap_mean": 0.05068584531545639,
+   "gap_max": 0.37485164403915405,
+   "moves": [
+    {
+     "op": "inset0.4+extrude",
+     "face": 4,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 79,
+   "tried": 430,
+   "seconds": 0.4234722499968484
+  }
+ },
+ "chair": {
+  "faces": 35,
+  "size": 8.48528137423857,
+  "cube": {
+   "gap_mean": 0.05990924686193466,
+   "gap_max": 0.3535534143447876
+  },
+  "model": {
+   "gap_mean": 0.03720536082983017,
+   "gap_max": 0.3535534143447876,
+   "moves": [
+    {
+     "op": "inset0.4+extrude",
+     "face": 4,
+     "amount": 1.0
+    },
+    {
+     "op": "slide",
+     "face": 9,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 9,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 9,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 13,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 11,
+     "amount": 0.25
+    }
+   ],
+   "found_after": 400,
+   "tried": 430,
+   "seconds": 0.4009040829259902
+  },
+  "closeness": {
+   "gap_mean": 0.03720536082983017,
+   "gap_max": 0.3535534143447876,
+   "moves": [
+    {
+     "op": "inset0.4+extrude",
+     "face": 4,
+     "amount": 1.0
+    },
+    {
+     "op": "slide",
+     "face": 9,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 9,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 13,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 9,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 11,
+     "amount": 0.25
+    }
+   ],
+   "found_after": 335,
+   "tried": 430,
+   "seconds": 0.3827888750238344
+  },
+  "random": {
+   "gap_mean": 0.048058412969112396,
+   "gap_max": 0.3066016435623169,
+   "moves": [
+    {
+     "op": "inset0.4+extrude",
+     "face": 4,
+     "amount": 1.0
+    },
+    {
+     "op": "inset0.2+extrude",
+     "face": 2,
+     "amount": 0.5
+    },
+    {
+     "op": "inset0.4+extrude",
+     "face": 4,
+     "amount": 0.5
+    }
+   ],
+   "found_after": 399,
+   "tried": 430,
+   "seconds": 0.45506166701670736
+  }
+ },
+ "bottle": {
+  "faces": 22,
+  "size": 6.18465843842649,
+  "cube": {
+   "gap_mean": 0.060505930334329605,
+   "gap_max": 0.32338082790374756
+  },
+  "model": {
+   "gap_mean": 0.002579922555014491,
+   "gap_max": 0.019177017733454704,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 4,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "inset0.2+extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "slide",
+     "face": 17,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 18,
+     "amount": -0.25
+    },
+    {
+     "op": "inset0.4+slide",
+     "face": 18,
+     "amount": 0.25
+    }
+   ],
+   "found_after": 405,
+   "tried": 430,
+   "seconds": 0.35713716701138765
+  },
+  "closeness": {
+   "gap_mean": 0.0020369759295135736,
+   "gap_max": 0.01925751380622387,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 4,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "inset0.2+extrude",
+     "face": 5,
+     "amount": 0.25
+    },
+    {
+     "op": "inset0.2+extrude",
+     "face": 17,
+     "amount": 1.0
+    },
+    {
+     "op": "slide",
+     "face": 25,
+     "amount": 0.25
+    },
+    {
+     "op": "slide",
+     "face": 24,
+     "amount": -0.25
+    }
+   ],
+   "found_after": 334,
+   "tried": 430,
+   "seconds": 0.3702039170311764
+  },
+  "random": {
+   "gap_mean": 0.03997667506337166,
+   "gap_max": 0.24253562092781067,
+   "moves": [
+    {
+     "op": "slide",
+     "face": 4,
+     "amount": 0.5
+    },
+    {
+     "op": "inset0.2+extrude",
+     "face": 5,
+     "amount": 0.25
+    },
+    {
+     "op": "extrude",
+     "face": 7,
+     "amount": 1.0
+    },
+    {
+     "op": "inset0.2+slide",
+     "face": 11,
+     "amount": -0.25
+    },
+    {
+     "op": "inset0.4+extrude",
+     "face": 11,
+     "amount": 0.25
+    },
+    {
+     "op": "inset0.2+extrude",
+     "face": 27,
+     "amount": 0.5
+    }
+   ],
+   "found_after": 90,
+   "tried": 430,
+   "seconds": 0.3775188330328092
+  }
+ },
+ "mug": {
+  "faces": 38,
+  "size": 4.69041575982343,
+  "cube": {
+   "gap_mean": 0.040553852915763855,
+   "gap_max": 0.25747206807136536
+  },
+  "model": {
+   "gap_mean": 0.002834403421729803,
+   "gap_max": 0.06842929869890213,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 4,
+     "amount": 1.0
+    },
+    {
+     "op": "inset0.4+extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "slide",
+     "face": 14,
+     "amount": -0.25
+    },
+    {
+     "op": "slide",
+     "face": 16,
+     "amount": -0.25
+    },
+    {
+     "op": "extrude",
+     "face": 17,
+     "amount": 1.0
+    },
+    {
+     "op": "slide",
+     "face": 16,
+     "amount": 0.25
+    }
+   ],
+   "found_after": 395,
+   "tried": 430,
+   "seconds": 0.46680445899255574
+  },
+  "closeness": {
+   "gap_mean": 0.0028972842264920473,
+   "gap_max": 0.06842929869890213,
+   "moves": [
+    {
+     "op": "slide",
+     "face": 4,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 4,
+     "amount": 0.5
+    },
+    {
+     "op": "inset0.4+extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "slide",
+     "face": 12,
+     "amount": -0.25
+    },
+    {
+     "op": "slide",
+     "face": 10,
+     "amount": -0.25
+    },
+    {
+     "op": "slide",
+     "face": 11,
+     "amount": 0.25
+    }
+   ],
+   "found_after": 334,
+   "tried": 430,
+   "seconds": 0.4645713339559734
+  },
+  "random": {
+   "gap_mean": 0.02464163489639759,
+   "gap_max": 0.21478267014026642,
+   "moves": [
+    {
+     "op": "slide",
+     "face": 4,
+     "amount": 0.5
+    }
+   ],
+   "found_after": 85,
+   "tried": 430,
+   "seconds": 0.4704682909650728
+  }
+ },
+ "monitor": {
+  "faces": 24,
+  "size": 9.810708435174291,
+  "cube": {
+   "gap_mean": 0.1331031769514084,
+   "gap_max": 0.5934369564056396
+  },
+  "model": {
+   "gap_mean": 0.09684154391288757,
+   "gap_max": 0.4794633984565735,
+   "moves": [
+    {
+     "op": "slide",
+     "face": 5,
+     "amount": 0.25
+    },
+    {
+     "op": "slide",
+     "face": 5,
+     "amount": 0.25
+    },
+    {
+     "op": "inset0.4+extrude",
+     "face": 5,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 65,
+   "tried": 430,
+   "seconds": 0.2997813749825582
+  },
+  "closeness": {
+   "gap_mean": 0.059520870447158813,
+   "gap_max": 0.36036035418510437,
+   "moves": [
+    {
+     "op": "inset0.2+extrude",
+     "face": 5,
+     "amount": 0.25
+    },
+    {
+     "op": "inset0.4+extrude",
+     "face": 9,
+     "amount": 1.0
+    },
+    {
+     "op": "slide",
+     "face": 14,
+     "amount": -0.25
+    },
+    {
+     "op": "slide",
+     "face": 13,
+     "amount": -0.5
+    },
+    {
+     "op": "inset0.2+extrude",
+     "face": 17,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 25,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 335,
+   "tried": 430,
+   "seconds": 0.3698641250375658
+  },
+  "random": {
+   "gap_mean": 0.10425332188606262,
+   "gap_max": 0.5166407823562622,
+   "moves": [
+    {
+     "op": "slide",
+     "face": 0,
+     "amount": -0.25
+    },
+    {
+     "op": "inset0.2+extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "inset0.4+extrude",
+     "face": 9,
+     "amount": 0.25
+    },
+    {
+     "op": "extrude",
+     "face": 20,
+     "amount": 0.25
+    },
+    {
+     "op": "inset0.2+extrude",
+     "face": 22,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 203,
+   "tried": 430,
+   "seconds": 0.39009970892220736
+  }
+ },
+ "hammer": {
+  "faces": 30,
+  "size": 9.394147114027968,
+  "cube": {
+   "gap_mean": 0.07785457372665405,
+   "gap_max": 0.6386955380439758
+  },
+  "model": {
+   "gap_mean": 0.014098514802753925,
+   "gap_max": 0.3193477690219879,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 0,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 1,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 0,
+     "amount": 0.5
+    },
+    {
+     "op": "inset0.4+extrude",
+     "face": 3,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 21,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 4,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 376,
+   "tried": 430,
+   "seconds": 0.4275796660222113
+  },
+  "closeness": {
+   "gap_mean": 0.010789366438984871,
+   "gap_max": 0.21289852261543274,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 0,
+     "amount": 1.0
+    },
+    {
+     "op": "inset0.4+extrude",
+     "face": 3,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 13,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 4,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 13,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 335,
+   "tried": 430,
+   "seconds": 0.4291808749549091
+  },
+  "random": {
+   "gap_mean": 0.05521770194172859,
+   "gap_max": 0.5322462916374207,
+   "moves": [
+    {
+     "op": "inset0.2+extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "inset0.4+slide",
+     "face": 7,
+     "amount": 0.5
+    },
+    {
+     "op": "inset0.4+extrude",
+     "face": 16,
+     "amount": 0.25
+    },
+    {
+     "op": "inset0.4+extrude",
+     "face": 4,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 14,
+     "amount": 0.5
+    }
+   ],
+   "found_after": 293,
+   "tried": 430,
+   "seconds": 0.42380483308807015
+  }
+ },
+ "stairs": {
+  "faces": 16,
+  "size": 8.717797887081348,
+  "cube": {
+   "gap_mean": 0.14195668697357178,
+   "gap_max": 0.6473312973976135
+  },
+  "model": {
+   "gap_mean": 0.03534659743309021,
+   "gap_max": 0.23595218360424042,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 15,
+     "amount": 1.0
+    },
+    {
+     "op": "slide",
+     "face": 19,
+     "amount": 0.5
+    },
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 337,
+   "tried": 430,
+   "seconds": 0.2965561670716852
+  },
+  "closeness": {
+   "gap_mean": 0.03690994530916214,
+   "gap_max": 0.2555178999900818,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 7,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 15,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 8,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 419,
+   "tried": 430,
+   "seconds": 0.31163562508299947
+  },
+  "random": {
+   "gap_mean": 0.10665007680654526,
+   "gap_max": 0.5489397048950195,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "inset0.2+slide",
+     "face": 9,
+     "amount": -0.5
+    },
+    {
+     "op": "inset0.4+slide",
+     "face": 8,
+     "amount": 0.5
+    }
+   ],
+   "found_after": 261,
+   "tried": 430,
+   "seconds": 0.34188824996817857
+  }
+ },
+ "letter-t": {
+  "faces": 18,
+  "size": 6.0,
+  "cube": {
+   "gap_mean": 0.07619114965200424,
+   "gap_max": 0.3333333432674408
+  },
+  "model": {
+   "gap_mean": 0.0,
+   "gap_max": 0.0,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 0,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 3,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 0,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 131,
+   "tried": 430,
+   "seconds": 0.3401881669415161
+  },
+  "closeness": {
+   "gap_mean": 0.0,
+   "gap_max": 0.0,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 4,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 0,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 131,
+   "tried": 430,
+   "seconds": 0.3335584580199793
+  },
+  "random": {
+   "gap_mean": 0.050291310995817184,
+   "gap_max": 0.20638835430145264,
+   "moves": [
+    {
+     "op": "inset0.2+extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "inset0.4+slide",
+     "face": 7,
+     "amount": 0.5
+    },
+    {
+     "op": "inset0.4+extrude",
+     "face": 16,
+     "amount": 0.25
+    },
+    {
+     "op": "inset0.4+extrude",
+     "face": 4,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 14,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 28,
+     "amount": 0.25
+    }
+   ],
+   "found_after": 294,
+   "tried": 430,
+   "seconds": 0.35476741602178663
+  }
+ },
+ "letter-l": {
+  "faces": 14,
+  "size": 6.0,
+  "cube": {
+   "gap_mean": 0.07793112844228745,
+   "gap_max": 0.3333333432674408
+  },
+  "model": {
+   "gap_mean": 0.0,
+   "gap_max": 0.0,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 131,
+   "tried": 430,
+   "seconds": 0.3194696669233963
+  },
+  "closeness": {
+   "gap_mean": 0.0,
+   "gap_max": 0.0,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 131,
+   "tried": 430,
+   "seconds": 0.3118917919928208
+  },
+  "random": {
+   "gap_mean": 0.0525936521589756,
+   "gap_max": 0.3333333432674408,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 259,
+   "tried": 430,
+   "seconds": 0.32846779108513147
+  }
+ },
+ "house": {
+  "faces": 24,
+  "size": 4.90815647672321,
+  "cube": {
+   "gap_mean": 0.04847584292292595,
+   "gap_max": 0.3056137263774872
+  },
+  "model": {
+   "gap_mean": 0.0005963650182820857,
+   "gap_max": 0.015430650673806667,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "slide",
+     "face": 5,
+     "amount": 0.5
+    },
+    {
+     "op": "inset0.4+extrude",
+     "face": 7,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 16,
+     "amount": -0.25
+    },
+    {
+     "op": "slide",
+     "face": 14,
+     "amount": -0.25
+    },
+    {
+     "op": "extrude",
+     "face": 13,
+     "amount": 0.25
+    }
+   ],
+   "found_after": 334,
+   "tried": 430,
+   "seconds": 0.3744693340267986
+  },
+  "closeness": {
+   "gap_mean": 0.0005963650182820857,
+   "gap_max": 0.015430650673806667,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "slide",
+     "face": 5,
+     "amount": 0.5
+    },
+    {
+     "op": "inset0.4+extrude",
+     "face": 7,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 14,
+     "amount": -0.25
+    },
+    {
+     "op": "slide",
+     "face": 16,
+     "amount": -0.25
+    },
+    {
+     "op": "extrude",
+     "face": 13,
+     "amount": 0.25
+    }
+   ],
+   "found_after": 334,
+   "tried": 430,
+   "seconds": 0.3724237499991432
+  },
+  "random": {
+   "gap_mean": 0.0139235844835639,
+   "gap_max": 0.16299398243427277,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 259,
+   "tried": 430,
+   "seconds": 0.3859822080703452
+  }
+ },
+ "plus": {
+  "faces": 22,
+  "size": 6.0,
+  "cube": {
+   "gap_mean": 0.06556810438632965,
+   "gap_max": 0.1666666716337204
+  },
+  "model": {
+   "gap_mean": 0.0,
+   "gap_max": 0.0,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 3,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 0,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 0,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 1,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 131,
+   "tried": 430,
+   "seconds": 0.345914667006582
+  },
+  "closeness": {
+   "gap_mean": 0.0,
+   "gap_max": 0.0,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 1,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 0,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 131,
+   "tried": 430,
+   "seconds": 0.35001708299387246
+  },
+  "random": {
+   "gap_mean": 0.0411258265376091,
+   "gap_max": 0.1666666716337204,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "inset0.2+slide",
+     "face": 9,
+     "amount": -0.5
+    },
+    {
+     "op": "inset0.4+slide",
+     "face": 8,
+     "amount": 0.5
+    },
+    {
+     "op": "extrude",
+     "face": 0,
+     "amount": 0.5
+    },
+    {
+     "op": "inset0.2+slide",
+     "face": 11,
+     "amount": -0.25
+    }
+   ],
+   "found_after": 263,
+   "tried": 430,
+   "seconds": 0.3740095410030335
+  }
+ },
+ "pillar": {
+  "faces": 10,
+  "size": 5.3999999999999995,
+  "cube": {
+   "gap_mean": 0.08347673714160919,
+   "gap_max": 0.4814814627170563
+  },
+  "model": {
+   "gap_mean": 0.001121422159485519,
+   "gap_max": 0.023919785395264626,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 0.5
+    },
+    {
+     "op": "inset0.4+slide",
+     "face": 5,
+     "amount": 0.25
+    },
+    {
+     "op": "inset0.2+slide",
+     "face": 6,
+     "amount": -0.25
+    }
+   ],
+   "found_after": 233,
+   "tried": 430,
+   "seconds": 0.2938312089536339
+  },
+  "closeness": {
+   "gap_mean": 0.001121422159485519,
+   "gap_max": 0.023919785395264626,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 0.5
+    },
+    {
+     "op": "inset0.4+slide",
+     "face": 5,
+     "amount": 0.25
+    },
+    {
+     "op": "inset0.2+slide",
+     "face": 6,
+     "amount": -0.25
+    }
+   ],
+   "found_after": 233,
+   "tried": 430,
+   "seconds": 0.2911483329953626
+  },
+  "random": {
+   "gap_mean": 0.048608459532260895,
+   "gap_max": 0.3061641454696655,
+   "moves": [
+    {
+     "op": "slide",
+     "face": 1,
+     "amount": -0.5
+    },
+    {
+     "op": "extrude",
+     "face": 5,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 9,
+     "amount": 0.25
+    },
+    {
+     "op": "inset0.4+slide",
+     "face": 11,
+     "amount": 0.5
+    },
+    {
+     "op": "inset0.4+slide",
+     "face": 7,
+     "amount": 0.5
+    }
+   ],
+   "found_after": 185,
+   "tried": 430,
+   "seconds": 0.3037356659770012
+  }
+ },
+ "couch": {
+  "faces": 19,
+  "size": 7.810249675906654,
+  "cube": {
+   "gap_mean": 0.09703532606363297,
+   "gap_max": 0.3816364109516144
+  },
+  "model": {
+   "gap_mean": 0.03440724313259125,
+   "gap_max": 0.28416988253593445,
+   "moves": [
+    {
+     "op": "slide",
+     "face": 1,
+     "amount": 0.5
+    },
+    {
+     "op": "slide",
+     "face": 1,
+     "amount": 0.5
+    },
+    {
+     "op": "extrude",
+     "face": 0,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 1,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 0,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 11,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 402,
+   "tried": 430,
+   "seconds": 0.28704154095612466
+  },
+  "closeness": {
+   "gap_mean": 0.03331977128982544,
+   "gap_max": 0.2560737431049347,
+   "moves": [
+    {
+     "op": "slide",
+     "face": 0,
+     "amount": 0.5
+    },
+    {
+     "op": "extrude",
+     "face": 1,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 7,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 0,
+     "amount": 1.0
+    },
+    {
+     "op": "extrude",
+     "face": 0,
+     "amount": 1.0
+    }
+   ],
+   "found_after": 332,
+   "tried": 430,
+   "seconds": 0.31019487499725074
+  },
+  "random": {
+   "gap_mean": 0.07352845370769501,
+   "gap_max": 0.33672085404396057,
+   "moves": [
+    {
+     "op": "extrude",
+     "face": 2,
+     "amount": 1.0
+    },
+    {
+     "op": "inset0.2+slide",
+     "face": 9,
+     "amount": -0.5
+    },
+    {
+     "op": "inset0.4+slide",
+     "face": 8,
+     "amount": 0.5
+    },
+    {
+     "op": "extrude",
+     "face": 0,
+     "amount": 0.5
+    },
+    {
+     "op": "inset0.2+slide",
+     "face": 11,
+     "amount": -0.25
+    }
+   ],
+   "found_after": 263,
+   "tried": 430,
+   "seconds": 0.3570075830211863
+  }
+ }
+}

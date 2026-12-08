@@ -1,0 +1,220 @@
+{
+ "table": {
+  "cut": "closeness",
+  "gap_mean": 0.0749,
+  "gap_max": 0.431,
+  "cube_gap_mean": 0.1193,
+  "tried": 430,
+  "moves": [
+   "slide 0.5",
+   "extrude 1",
+   "extrude 1",
+   "extrude 1",
+   "extrude 1",
+   "extrude 1"
+  ]
+ },
+ "pedestal-table": {
+  "cut": "closeness",
+  "gap_mean": 0.0362,
+  "gap_max": 0.2801,
+  "cube_gap_mean": 0.0808,
+  "tried": 430,
+  "moves": [
+   "extrude 1",
+   "extrude 0.5",
+   "slide 0.5",
+   "extrude 1",
+   "inset0.2+extrude 1",
+   "extrude 1"
+  ]
+ },
+ "stool": {
+  "cut": "closeness",
+  "gap_mean": 0.0132,
+  "gap_max": 0.1279,
+  "cube_gap_mean": 0.0771,
+  "tried": 430,
+  "moves": [
+   "extrude 0.5",
+   "slide 0.5",
+   "slide 0.5",
+   "extrude 1",
+   "slide 0.5",
+   "inset0.2+slide -0.5"
+  ]
+ },
+ "chair": {
+  "cut": "model",
+  "gap_mean": 0.0372,
+  "gap_max": 0.3536,
+  "cube_gap_mean": 0.0599,
+  "tried": 430,
+  "moves": [
+   "inset0.4+extrude 1",
+   "slide 0.5",
+   "slide 0.5",
+   "slide 0.5",
+   "slide 0.5",
+   "slide 0.25"
+  ]
+ },
+ "bottle": {
+  "cut": "closeness",
+  "gap_mean": 0.002,
+  "gap_max": 0.0193,
+  "cube_gap_mean": 0.0605,
+  "tried": 430,
+  "moves": [
+   "extrude 1",
+   "extrude 1",
+   "inset0.2+extrude 0.25",
+   "inset0.2+extrude 1",
+   "slide 0.25",
+   "slide -0.25"
+  ]
+ },
+ "mug": {
+  "cut": "model",
+  "gap_mean": 0.0028,
+  "gap_max": 0.0684,
+  "cube_gap_mean": 0.0406,
+  "tried": 430,
+  "moves": [
+   "extrude 1",
+   "inset0.4+extrude 1",
+   "slide -0.25",
+   "slide -0.25",
+   "extrude 1",
+   "slide 0.25"
+  ]
+ },
+ "monitor": {
+  "cut": "closeness",
+  "gap_mean": 0.0595,
+  "gap_max": 0.3604,
+  "cube_gap_mean": 0.1331,
+  "tried": 430,
+  "moves": [
+   "inset0.2+extrude 0.25",
+   "inset0.4+extrude 1",
+   "slide -0.25",
+   "slide -0.5",
+   "inset0.2+extrude 1",
+   "extrude 1"
+  ]
+ },
+ "hammer": {
+  "cut": "closeness",
+  "gap_mean": 0.0108,
+  "gap_max": 0.2129,
+  "cube_gap_mean": 0.0779,
+  "tried": 430,
+  "moves": [
+   "extrude 1",
+   "inset0.4+extrude 1",
+   "extrude 1",
+   "extrude 1",
+   "extrude 1",
+   "extrude 1"
+  ]
+ },
+ "stairs": {
+  "cut": "model",
+  "gap_mean": 0.0353,
+  "gap_max": 0.236,
+  "cube_gap_mean": 0.142,
+  "tried": 430,
+  "moves": [
+   "extrude 1",
+   "extrude 1",
+   "extrude 1",
+   "extrude 1",
+   "slide 0.5",
+   "extrude 1"
+  ]
+ },
+ "letter-t": {
+  "cut": "model",
+  "gap_mean": 0.0,
+  "gap_max": 0.0,
+  "cube_gap_mean": 0.0762,
+  "tried": 430,
+  "moves": [
+   "extrude 1",
+   "extrude 1",
+   "extrude 1",
+   "extrude 1"
+  ]
+ },
+ "letter-l": {
+  "cut": "model",
+  "gap_mean": 0.0,
+  "gap_max": 0.0,
+  "cube_gap_mean": 0.0779,
+  "tried": 430,
+  "moves": [
+   "extrude 1",
+   "extrude 1",
+   "extrude 1",
+   "extrude 1"
+  ]
+ },
+ "house": {
+  "cut": "model",
+  "gap_mean": 0.0006,
+  "gap_max": 0.0154,
+  "cube_gap_mean": 0.0485,
+  "tried": 430,
+  "moves": [
+   "extrude 1",
+   "slide 0.5",
+   "inset0.4+extrude 0.5",
+   "slide -0.25",
+   "slide -0.25",
+   "extrude 0.25"
+  ]
+ },
+ "plus": {
+  "cut": "model",
+  "gap_mean": 0.0,
+  "gap_max": 0.0,
+  "cube_gap_mean": 0.0656,
+  "tried": 430,
+  "moves": [
+   "extrude 1",
+   "extrude 1",
+   "extrude 1",
+   "extrude 1"
+  ]
+ },
+ "pillar": {
+  "cut": "model",
+  "gap_mean": 0.0011,
+  "gap_max": 0.0239,
+  "cube_gap_mean": 0.0835,
+  "tried": 430,
+  "moves": [
+   "extrude 1",
+   "extrude 1",
+   "extrude 0.5",
+   "inset0.4+slide 0.25",
+   "inset0.2+slide -0.25"
+  ]
+ },
+ "couch": {
+  "cut": "closeness",
+  "gap_mean": 0.0333,
+  "gap_max": 0.2561,
+  "cube_gap_mean": 0.097,
+  "tried": 430,
+  "moves": [
+   "slide 0.5",
+   "extrude 1",
+   "extrude 1",
+   "extrude 1",
+   "extrude 1",
+   "extrude 1"
+  ]
+ }
+}

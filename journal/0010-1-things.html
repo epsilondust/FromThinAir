@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0010-1: Building toward things</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Each target and its build share one frame, joined by an arrow. */
+.pairs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pair { margin: 0; padding: 6px; border: 1px solid #d9dce1; border-radius: 6px; }
+.pair div { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4px; }
+.pair figcaption { display: flex; justify-content: space-between; }
+/* A small label sits above each value, so a caption reads as name, time and closeness. */
+.pair figcaption span { display: flex; flex-direction: column; }
+.pair figcaption span::before { font-size: 11px; color: #8b929c; }
+.pair figcaption span:nth-child(1)::before { content: "Name"; }
+.pair figcaption span:nth-child(2)::before { content: "Time"; }
+.pair figcaption span:nth-child(2) { align-items: center; }
+.pair figcaption span:nth-child(3)::before { content: "Closeness"; }
+.pair figcaption span:nth-child(3) { align-items: flex-end; }
+.pair img { width: 100%; display: block; }
+.pair .arrow { font: 600 22px system-ui, sans-serif; color: #5c6470; }
+@media (max-width: 640px) { .pairs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<nav><a href="index.html">Journal</a> · previous: <a href="0009-4-gpu-search.html">0009-4</a></nav>
+<h1>0010-1: Building toward things</h1>
+<p class="meta">2026-12-06</p>
+
+<p>Every target so far was made by our own random moves, and the search stopped only when a build
+matched its target exactly. <code>things.py</code> holds 15 targets that no trace made: a table, a
+pedestal table, a stool, a chair, a bottle, a mug, a monitor, a hammer, stairs, the letters T and
+L, a house with a chimney, a plus, a pillar and a couch. Each is written by hand as a list of boxes
+that touch. Some are within reach of 6 moves and 46 faces, and some are far outside it, because
+four legs need a face split that no move makes. The first box of every thing is the start cube,
+which gives the cube a known place inside the target, as it has in a trace.</p>
+
+<p>A thing will rarely match a build exactly, and the search needs a measure of how close a build
+is. The gap is the average distance between the two surfaces, measured both ways and divided by
+the size of the target. From the target it uses 1,024 points, and from the build it uses 32 points
+on every face. The search makes the same steps as before with the Birch weights from 0009-3, with
+20 builds kept and 5 guesses on each for 6 moves. It scores every mesh it makes, and each thing
+keeps its closest build. The beam was cut in two ways, by the model's score as before and by the
+gap. A random search with the same 430 moves per thing was run for comparison.</p>
+
+<p>Each pair below is a target on the left with an arrow to its closest build, from the closest pair to the farthest. The build plays from the cube one move at a time, with the face of the next move marked, and then rests on the finished build. Each caption gives the search time and the gap as a percent of the target's size.</p>
+<div class="pairs">
+  <figure class="pair"><div><img src="images/0010-1/letter-t-target.svg" alt="Target: letter t"><span class="arrow" aria-hidden="true">&rarr;</span><img src="images/0010-1/letter-t-build.gif" alt="The build, move by move, for the letter t"></div><figcaption><span>Letter t</span><span>340 ms</span><span>0.0%</span></figcaption></figure>
+  <figure class="pair"><div><img src="images/0010-1/letter-l-target.svg" alt="Target: letter l"><span class="arrow" aria-hidden="true">&rarr;</span><img src="images/0010-1/letter-l-build.gif" alt="The build, move by move, for the letter l"></div><figcaption><span>Letter l</span><span>319 ms</span><span>0.0%</span></figcaption></figure>
+  <figure class="pair"><div><img src="images/0010-1/plus-target.svg" alt="Target: plus"><span class="arrow" aria-hidden="true">&rarr;</span><img src="images/0010-1/plus-build.gif" alt="The build, move by move, for the plus"></div><figcaption><span>Plus</span><span>346 ms</span><span>0.0%</span></figcaption></figure>
+  <figure class="pair"><div><img src="images/0010-1/house-target.svg" alt="Target: house"><span class="arrow" aria-hidden="true">&rarr;</span><img src="images/0010-1/house-build.gif" alt="The build, move by move, for the house"></div><figcaption><span>House</span><span>374 ms</span><span>0.1%</span></figcaption></figure>
+  <figure class="pair"><div><img src="images/0010-1/pillar-target.svg" alt="Target: pillar"><span class="arrow" aria-hidden="true">&rarr;</span><img src="images/0010-1/pillar-build.gif" alt="The build, move by move, for the pillar"></div><figcaption><span>Pillar</span><span>294 ms</span><span>0.1%</span></figcaption></figure>
+  <figure class="pair"><div><img src="images/0010-1/bottle-target.svg" alt="Target: bottle"><span class="arrow" aria-hidden="true">&rarr;</span><img src="images/0010-1/bottle-build.gif" alt="The build, move by move, for the bottle"></div><figcaption><span>Bottle</span><span>370 ms</span><span>0.2%</span></figcaption></figure>
+  <figure class="pair"><div><img src="images/0010-1/mug-target.svg" alt="Target: mug"><span class="arrow" aria-hidden="true">&rarr;</span><img src="images/0010-1/mug-build.gif" alt="The build, move by move, for the mug"></div><figcaption><span>Mug</span><span>467 ms</span><span>0.3%</span></figcaption></figure>
+  <figure class="pair"><div><img src="images/0010-1/hammer-target.svg" alt="Target: hammer"><span class="arrow" aria-hidden="true">&rarr;</span><img src="images/0010-1/hammer-build.gif" alt="The build, move by move, for the hammer"></div><figcaption><span>Hammer</span><span>429 ms</span><span>1.1%</span></figcaption></figure>
+  <figure class="pair"><div><img src="images/0010-1/stool-target.svg" alt="Target: stool"><span class="arrow" aria-hidden="true">&rarr;</span><img src="images/0010-1/stool-build.gif" alt="The build, move by move, for the stool"></div><figcaption><span>Stool</span><span>382 ms</span><span>1.3%</span></figcaption></figure>
+  <figure class="pair"><div><img src="images/0010-1/couch-target.svg" alt="Target: couch"><span class="arrow" aria-hidden="true">&rarr;</span><img src="images/0010-1/couch-build.gif" alt="The build, move by move, for the couch"></div><figcaption><span>Couch</span><span>310 ms</span><span>3.3%</span></figcaption></figure>
+  <figure class="pair"><div><img src="images/0010-1/stairs-target.svg" alt="Target: stairs"><span class="arrow" aria-hidden="true">&rarr;</span><img src="images/0010-1/stairs-build.gif" alt="The build, move by move, for the stairs"></div><figcaption><span>Stairs</span><span>297 ms</span><span>3.5%</span></figcaption></figure>
+  <figure class="pair"><div><img src="images/0010-1/pedestal-table-target.svg" alt="Target: pedestal table"><span class="arrow" aria-hidden="true">&rarr;</span><img src="images/0010-1/pedestal-table-build.gif" alt="The build, move by move, for the pedestal table"></div><figcaption><span>Pedestal table</span><span>418 ms</span><span>3.6%</span></figcaption></figure>
+  <figure class="pair"><div><img src="images/0010-1/chair-target.svg" alt="Target: chair"><span class="arrow" aria-hidden="true">&rarr;</span><img src="images/0010-1/chair-build.gif" alt="The build, move by move, for the chair"></div><figcaption><span>Chair</span><span>401 ms</span><span>3.7%</span></figcaption></figure>
+  <figure class="pair"><div><img src="images/0010-1/monitor-target.svg" alt="Target: monitor"><span class="arrow" aria-hidden="true">&rarr;</span><img src="images/0010-1/monitor-build.gif" alt="The build, move by move, for the monitor"></div><figcaption><span>Monitor</span><span>370 ms</span><span>6.0%</span></figcaption></figure>
+  <figure class="pair"><div><img src="images/0010-1/table-target.svg" alt="Target: table"><span class="arrow" aria-hidden="true">&rarr;</span><img src="images/0010-1/table-build.gif" alt="The build, move by move, for the table"></div><figcaption><span>Table</span><span>397 ms</span><span>7.5%</span></figcaption></figure>
+</div>
+
+<h2>What we found</h2>
+<table>
+  <tr><th>Mean gap, as a share of the target's size</th><th>Start cube</th><th>Beam cut by the model's score</th><th>Beam cut by the gap</th><th>Random moves</th></tr>
+  <tr><td>Letter t</td><td>0.076</td><td>0.000</td><td>0.000</td><td>0.050</td></tr>
+  <tr><td>Letter l</td><td>0.078</td><td>0.000</td><td>0.000</td><td>0.053</td></tr>
+  <tr><td>Plus</td><td>0.066</td><td>0.000</td><td>0.000</td><td>0.041</td></tr>
+  <tr><td>House</td><td>0.048</td><td>0.001</td><td>0.001</td><td>0.014</td></tr>
+  <tr><td>Pillar</td><td>0.083</td><td>0.001</td><td>0.001</td><td>0.049</td></tr>
+  <tr><td>Bottle</td><td>0.061</td><td>0.003</td><td>0.002</td><td>0.040</td></tr>
+  <tr><td>Mug</td><td>0.041</td><td>0.003</td><td>0.003</td><td>0.025</td></tr>
+  <tr><td>Hammer</td><td>0.078</td><td>0.014</td><td>0.011</td><td>0.055</td></tr>
+  <tr><td>Stool</td><td>0.077</td><td>0.014</td><td>0.013</td><td>0.051</td></tr>
+  <tr><td>Couch</td><td>0.097</td><td>0.034</td><td>0.033</td><td>0.074</td></tr>
+  <tr><td>Stairs</td><td>0.142</td><td>0.035</td><td>0.037</td><td>0.107</td></tr>
+  <tr><td>Pedestal table</td><td>0.081</td><td>0.041</td><td>0.036</td><td>0.069</td></tr>
+  <tr><td>Chair</td><td>0.060</td><td>0.037</td><td>0.037</td><td>0.048</td></tr>
+  <tr><td>Monitor</td><td>0.133</td><td>0.097</td><td>0.060</td><td>0.104</td></tr>
+  <tr><td>Table</td><td>0.119</td><td>0.080</td><td>0.075</td><td>0.104</td></tr>
+</table>
+<table>
+  <tr><th>Closeness search on the 990 Birch targets</th><th>Cut by the model's score</th><th>Cut by the gap</th></tr>
+  <tr><td>Mean gap under 0.0001</td><td>713</td><td>760</td></tr>
+  <tr><td>Largest gap under 0.0001</td><td>707</td><td>750</td></tr>
+  <tr><td>Also reached by the exact search</td><td>708</td><td>701</td></tr>
+  <tr><td>Reached by the exact search only</td><td>23</td><td>30</td></tr>
+  <tr><td>Reached by the closeness search only</td><td>5</td><td>59</td></tr>
+</table>
+<ul>
+  <li><strong>The model builds toward shapes it never saw.</strong> Both beam cuts end closer than random moves on all 15 things, often by 3 to 10 times.</li>
+  <li><strong>Three things are built exactly.</strong> The letters T and L and the plus each take 4 moves.</li>
+  <li><strong>Four more are very close.</strong> The house, the pillar, the bottle and the mug end with a gap of 0.003 or less. The house has its chimney and the bottle has its neck.</li>
+  <li><strong>Thin parts cost almost nothing.</strong> The stool is built as a solid column with no legs and still scores 0.013. The hammer has a handle half as long as the target's and scores 0.011. Legs and handles have little surface, and the mean gap hardly sees them.</li>
+  <li><strong>Things outside the moves stay far.</strong> The table, the chair and the monitor end near the start cube. The chair's gap falls only from 0.060 to 0.037.</li>
+  <li><strong>Cutting the beam by the gap is a little better.</strong> It is clearly closer on the monitor and the hammer, a little closer on most others, and a little worse on the stairs and the mug.</li>
+  <li><strong>The bottle has an exact build that was missed.</strong> Four moves make it, and the search ends at a gap of 0.002.</li>
+  <li><strong>The exact test counts some builds that do not match.</strong> Of the 731 Birch targets that the exact search reaches, 46 have a build whose surface differs from the target's. For 29 of them the mean gap is over 0.001 of the target's size, and the largest is 0.049. <code>same_shape</code> checks that every vertex lies on the other surface, and these builds pass that test while the faces between the vertices differ. The reach numbers in earlier entries use this test.</li>
+  <li><strong>The gap cut finds matches that the model's score drops.</strong> On Birch it ends within 0.0001 on 760 targets, and 59 of those are targets the exact search missed.</li>
+</ul>
+
+<h2>Timings</h2>
+<p>On an Apple M2 Max with MPS, one search on one thing took 0.3 to 1.5 s, and the whole run of
+three searches on 15 things took 20 s. The closeness search on the 990 Birch targets took 281.8 s
+with the model's cut and 289.5 s with the gap cut, against 10.8 s for the exact search. It is slow
+because it measures about 425,000 meshes against their targets.</p>
+</body>
+</html>

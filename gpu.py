@@ -75,10 +75,19 @@ def framed(verts, count):
 
 def gap(points, real, verts, quads, count):
     """The largest distance from the real points of each row to the surface of that row's mesh, as distance_to_surface in evals.py measures it."""
+    # Padded vertices are no points.
+    return nearest(points, verts, quads, count).masked_fill(~real, 0).amax(-1)
+
+
+def nearest(points, verts, quads, count):
+    """The distance from each point of each row to the surface of that row's mesh, as distance_to_surface in evals.py measures it.
+
+    quads may hold any number of faces per row, and count says how many of them are real.
+    """
     # Each quad is cut into the fan (0, 1, 2) and (0, 2, 3), as triangles in evals.py does.
     rows = torch.arange(len(verts), device=verts.device)[:, None, None]
     tris = verts[rows, quads[:, :, [[0, 1, 2], [0, 2, 3]]].flatten(1, 2)]
-    used = (torch.arange(MAX_FACES, device=verts.device)[None] < count[:, None]).repeat_interleave(2, 1)
+    used = (torch.arange(quads.shape[1], device=verts.device)[None] < count[:, None]).repeat_interleave(2, 1)
     p = points[:, :, None]
     a, b, c = tris[:, None, :, 0], tris[:, None, :, 1], tris[:, None, :, 2]
 
@@ -98,9 +107,8 @@ def gap(points, real, verts, quads, count):
     inside = ((torch.linalg.cross(b - a, foot - a) * unit).sum(-1) >= 0) \
         & ((torch.linalg.cross(c - b, foot - b) * unit).sum(-1) >= 0) \
         & ((torch.linalg.cross(a - c, foot - c) * unit).sum(-1) >= 0) & (size > 1e-12)
-    # Padded faces are no triangles, and padded vertices are no points.
-    nearest = torch.where(inside, height.abs(), best).masked_fill(~used[:, None], float("inf")).amin(-1)
-    return nearest.masked_fill(~real, 0).amax(-1)
+    # Padded faces are no triangles.
+    return torch.where(inside, height.abs(), best).masked_fill(~used[:, None], float("inf")).amin(-1)
 
 
 # One direction of the exact test on 2048 rows of 46 faces took 1 GiB of GPU memory on the Mac.
@@ -169,18 +177,19 @@ def take(state, index):
     return {name: t[index] for name, t in state.items()}
 
 
-def view(state):
+def view(state, width=MAX_FACES):
     """Return the verts, quads and count that face_tokens and same_shapes read.
 
     The faces come in the order of the live slots, as faces() in moves.py gives them. A row with
-    more than MAX_FACES faces does not fit, and the caller must leave it out by its count.
+    more than width faces does not fit, and the caller must leave it out by its count. With width
+    set to SLOTS, every row fits, which suits a measure that reads any number of faces.
     """
     live = state["live"]
     # Each live slot goes to its place among the live slots. Empty slots go to a spare column.
     place = torch.where(live, live.long().cumsum(1) - 1, SLOTS)
     quads = torch.zeros(len(live), SLOTS + 1, 4, dtype=torch.int64, device=live.device)
     quads = quads.scatter(1, place[..., None].expand(-1, -1, 4), state["slots"])
-    return state["verts"][:, :VERTS], quads[:, :MAX_FACES], live.sum(1)
+    return state["verts"][:, :width + 2], quads[:, :width], live.sum(1)
 
 
 def encode(moves):
