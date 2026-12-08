@@ -8,19 +8,19 @@
 <style>
 /* Each target and its build share one frame, joined by an arrow. */
 .pairs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.pair { margin: 0; padding: 6px; border: 1px solid #d9dce1; border-radius: 6px; }
+.pair { margin: 0; padding: 6px; border: 1px solid #2d2d2d; border-radius: 6px; }
 .pair div { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4px; }
 .pair figcaption { display: flex; justify-content: space-between; }
 /* A small label sits above each value, so a caption reads as name, time and closeness. */
 .pair figcaption span { display: flex; flex-direction: column; }
-.pair figcaption span::before { font-size: 11px; color: #8b929c; }
+.pair figcaption span::before { font-size: 11px; color: #9c9c9c; }
 .pair figcaption span:nth-child(1)::before { content: "Name"; }
 .pair figcaption span:nth-child(2)::before { content: "Time"; }
 .pair figcaption span:nth-child(2) { align-items: center; }
 .pair figcaption span:nth-child(3)::before { content: "Closeness"; }
 .pair figcaption span:nth-child(3) { align-items: flex-end; }
 .pair img { width: 100%; display: block; }
-.pair .arrow { font: 600 22px system-ui, sans-serif; color: #5c6470; }
+.pair .arrow { font: 600 22px system-ui, sans-serif; color: #9c9c9c; }
 @media (max-width: 640px) { .pairs { grid-template-columns: 1fr; } }
 </style>
 </head>

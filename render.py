@@ -41,11 +41,13 @@ def face_normal(points):
     return [c / length for c in n]
 
 
-def draw(mesh, highlight, scale, cam, base=(205, 215, 230), line="#1b1e24", paper="#f4f5f7"):
+def draw(mesh, highlight, scale, cam, base=(205, 215, 230), line="#1b1e24", paper="#f4f5f7", mark=(255, 160, 50), mark_line=None):
     """Draw one mesh. Pass paper=None to leave the background clear, for drawing on another image.
 
     Pass line=None to draw a shape with no edge lines. A target is a shape and its edges are not
     there to be matched, so it is drawn that way.
+
+    mark is the color of the highlighted face, and mark_line gives that face its own edge color.
     """
     VIEW, RIGHT, UP = cam
     polygons = []
@@ -56,13 +58,14 @@ def draw(mesh, highlight, scale, cam, base=(205, 215, 230), line="#1b1e24", pape
             continue  # The face points away from the camera.
         depth = sum(dot(p, VIEW) for p in points) / len(points)
         shade = 0.75 + 0.25 * dot(normal, LIGHT)
-        tint = (255, 160, 50) if index == highlight else base
+        tint = mark if index == highlight else base
         color = "rgb(%d,%d,%d)" % tuple(min(255, int(c * shade)) for c in tint)
         xy = " ".join(
             "%.1f,%.1f" % (SIZE / 2 + scale * dot(p, RIGHT), SIZE / 2 - scale * dot(p, UP)) for p in points
         )
         # With no edge lines, each face is outlined in its own color, which closes the hairline gaps between faces.
-        polygons.append((depth, f'<polygon points="{xy}" fill="{color}"' + ("/>" if line else f' stroke="{color}"/>')))
+        edge = mark_line if index == highlight and mark_line else None if line else color
+        polygons.append((depth, f'<polygon points="{xy}" fill="{color}"' + (f' stroke="{edge}"/>' if edge else "/>")))
     # shortcut: faces are drawn far to near by their center, which can misorder deep dents.
     # Upgrade to a real depth buffer when the shapes get complex.
     polygons.sort()
@@ -73,6 +76,12 @@ def draw(mesh, highlight, scale, cam, base=(205, 215, 230), line="#1b1e24", pape
         + (f'<rect width="{SIZE}" height="{SIZE}" fill="{paper}" stroke="none"/>\n' if paper else "")
         + f'{body}\n</svg>\n'
     )
+
+
+# The dark journal style: dark shapes with warm white lines, and the marked face inverted.
+DARK = {"base": (58, 58, 58), "line": "#e8e8e4", "paper": "#191919", "mark": (232, 232, 228), "mark_line": "#131313"}
+# A target has no lines, so it is drawn light to stand off the dark paper.
+DARK_TARGET = {"base": (200, 200, 196), "line": None, "paper": "#191919"}
 
 
 def fit(trace):
