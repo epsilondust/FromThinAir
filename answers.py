@@ -27,8 +27,8 @@ from multiprocessing import Pool
 import numpy as np
 
 from builds import same_shape
-from modeler import CHOICES, DONE, MAX_FACES
-from moves import apply_move, cube, faces
+import modeler
+from moves import Illegal, apply_move, cube, faces
 
 _shard = {}
 
@@ -54,21 +54,31 @@ def trace_answers(args):
         _shard[path] = dict(np.load(path))
     d = _shard[path]
     names = [str(name) for name in d["op_names"]]
+    # A worker process starts with Birch's set, so it is picked here from the shard.
+    modeler.use_set(modeler.set_of(names))
+    choices, done = modeler.CHOICES, modeler.DONE
     m0, m1 = int(d["trace_move_start"][t]), int(d["trace_move_start"][t + 1])
-    near = np.zeros((m1 - m0, DONE + 1), bool)
-    far = np.zeros((m1 - m0, DONE + 1), bool)
+    near = np.zeros((m1 - m0, done + 1), bool)
+    far = np.zeros((m1 - m0, done + 1), bool)
     mesh = cube()
     for k, m in enumerate(range(m0, m1)):
         own = {"op": names[d["move_op"][m]], "face": int(d["move_face"][m]), "amount": float(d["move_amount"][m])}
         after = apply_move(mesh, own)
         want = (after[0], faces(after))
-        for face in range(min(len(faces(mesh)), MAX_FACES)):
-            for c, (op, amount) in enumerate(CHOICES):
-                tried = apply_move(mesh, {"op": op, "face": face, "amount": amount})
+        for face in range(min(len(faces(mesh)), modeler.MAX_FACES)):
+            for c, (op, amount) in enumerate(choices):
+                # Only a legal move can be a correct answer. A Birch move is always legal, and
+                # never leaves more faces than the limit.
+                try:
+                    tried = apply_move(mesh, {"op": op, "face": face, "amount": amount})
+                except Illegal:
+                    continue
+                if len(faces(tried)) > modeler.MAX_FACES:
+                    continue
                 got = (tried[0], faces(tried))
                 if same_shape(got, want):
-                    near[k, face * len(CHOICES) + c] = True
-                    far[k, face * len(CHOICES) + c] = same_mesh(got, want)
+                    near[k, face * len(choices) + c] = True
+                    far[k, face * len(choices) + c] = same_mesh(got, want)
         mesh = after
     return m0, near, far
 
@@ -94,6 +104,8 @@ if __name__ == "__main__":
     self_check()
     d = dict(np.load(path))
     names = [str(name) for name in d["op_names"]]
+    modeler.use_set(modeler.set_of(names))
+    CHOICES, DONE = modeler.CHOICES, modeler.DONE
     moves = len(d["move_op"])
     near = np.zeros((moves, DONE + 1), bool)
     far = np.zeros((moves, DONE + 1), bool)
@@ -117,7 +129,7 @@ if __name__ == "__main__":
         print(f"{name}: correct answers per move mean {n.mean():.2f}, max {n.max()}, moves with more than one {(n > 1).sum()} ({(n > 1).mean():.1%})")
     # Moves are grouped by how their name starts, as in modeler.py. A paired move such as
     # inset0.2+extrude counts as an inset, and a shard may have no plain inset at all.
-    for op in ("extrude", "inset", "slide"):
+    for op in ("extrude", "inset", "slide", "cut", "corner", "mirror", "bridge"):
         mask = np.array([names[i].startswith(op) for i in d["move_op"]])
         if not mask.any():
             continue

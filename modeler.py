@@ -10,6 +10,8 @@ as round0-modeler-points.pt.
 
 The output is one score for each face and move choice, plus one score for "done". A mesh has
 at most 46 faces and a face has 21 move choices, so there are 46 * 21 + 1 = 967 scores.
+On a Cedar shard, which this file tells from the moves in it, a mesh has at most 64 faces and a
+face has 71 choices, so there are 64 * 71 + 1 = 4545 scores.
 
 The current mesh enters as one token per face: its center, normal, area and four corners.
 The end shape enters as 256 points sampled on its surface, with no faces. Each shape is
@@ -44,14 +46,38 @@ import torch.nn.functional as F
 from torch import nn
 
 from evals import sample_points, step_mesh
+from moves import CEDAR_FACES, CEDAR_OPS
 
-MAX_FACES = 46
 POINTS = 256
 # The same table as AMOUNTS in executor.py, which cannot be imported outside Blender.
 AMOUNTS = {"extrude": [0.25, 0.5, 1.0], "slide": [-0.5, -0.25, 0.25, 0.5]}
 AMOUNTS.update({f"inset{inset}+{op}": AMOUNTS[op] for inset in (0.2, 0.4) for op in ("extrude", "slide")})
-CHOICES = [(op, amount) for op in sorted(AMOUNTS) for amount in AMOUNTS[op]]
+BIRCH_CHOICES = [(op, amount) for op in sorted(AMOUNTS) for amount in AMOUNTS[op]]
+# Cedar keeps Birch's 21 choices first and adds its own 50 after them. A strip and a corner patch
+# have the 3 extrude amounts, and a mirror and a bridge have one choice, with 0 for the amount.
+CEDAR_CHOICES = BIRCH_CHOICES + [(op, amount) for op in CEDAR_OPS for amount in ([0.0] if op in ("mirror", "bridge") else AMOUNTS["extrude"])]
+# Each set is the most faces a mesh can have, and the choices per face.
+SETS = {"birch": (46, BIRCH_CHOICES), "cedar": (CEDAR_FACES, CEDAR_CHOICES)}
+SET = "birch"
+MAX_FACES, CHOICES = SETS[SET]
 DONE = MAX_FACES * len(CHOICES)
+
+
+def use_set(name):
+    """Pick the move set that the model and load work with. Birch is the default.
+
+    A file that imported MAX_FACES or CHOICES by name keeps Birch's. gpu.py does that, and it
+    stays on Birch. A file that works on Cedar reads them as modeler.MAX_FACES and so on.
+    """
+    global SET, MAX_FACES, CHOICES, DONE
+    SET = name
+    MAX_FACES, CHOICES = SETS[name]
+    DONE = MAX_FACES * len(CHOICES)
+
+
+def set_of(op_names):
+    """Name the set of a shard from the moves in it. Any of Cedar's own moves makes it a Cedar shard."""
+    return "cedar" if any(str(name) in CEDAR_OPS for name in op_names) else "birch"
 
 DEVICE = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
 
@@ -269,12 +295,19 @@ def self_check():
     spots = grid_weights()
     assert torch.allclose(spots[SIDE * SIDE // 2], torch.full((4,), 0.25)) and torch.allclose(spots[0], torch.tensor([1.0, 0, 0, 0]))
     assert torch.allclose(spots.sum(-1), torch.ones(SIDE * SIDE))
-    for encoder, rich, grid in ((True, False, False), (False, False, False), (False, True, False), (False, True, True)):
-        model = Modeler(encoder, passes=2, rich=rich, grid=grid)
-        scores = model(torch.zeros(2, MAX_FACES, 19), torch.tensor([6, MAX_FACES]), torch.zeros(2, POINTS, 3))
-        assert scores.shape == (2, DONE + 1)
-        assert torch.isinf(scores[0, 6 * len(CHOICES):DONE]).all() and torch.isfinite(scores[0, :6 * len(CHOICES)]).all()
-        assert torch.isfinite(scores[1]).all()
+    # The model is checked on both sets, and the set in use is put back after.
+    assert len(BIRCH_CHOICES) == 21 and len(CEDAR_CHOICES) == 71 and len(set(CEDAR_CHOICES)) == 71
+    was = SET
+    for name in SETS:
+        use_set(name)
+        for encoder, rich, grid in ((True, False, False), (False, False, False), (False, True, False), (False, True, True)):
+            model = Modeler(encoder, passes=2, rich=rich, grid=grid)
+            scores = model(torch.zeros(2, MAX_FACES, 19), torch.tensor([6, MAX_FACES]), torch.zeros(2, POINTS, 3))
+            assert scores.shape == (2, DONE + 1)
+            assert torch.isinf(scores[0, 6 * len(CHOICES):DONE]).all() and torch.isfinite(scores[0, :6 * len(CHOICES)]).all()
+            assert torch.isfinite(scores[1]).all()
+    assert (use_set("birch"), DONE)[1] == 46 * 21 and (use_set("cedar"), DONE)[1] == 64 * 71
+    use_set(was)
 
 
 def main():
@@ -297,12 +330,14 @@ def main():
     tail = "" if args.points == POINTS else f"-points{args.points}"
     use_points(tail)
     self_check()
+    # The shard says which set it is, from the moves in it.
+    use_set(set_of(np.load(args.shard)["op_names"]))
     torch.manual_seed(args.seed)
 
     clock = time.perf_counter()
     data = {k: torch.from_numpy(np.asarray(v)).to(DEVICE) for k, v in load(args.shard, args.answers, args.found, args.frame).items()}
     train, test = torch.where(~data["test"])[0], torch.where(data["test"])[0]
-    print(f"device {DEVICE}, train pairs {len(train)}, test pairs {len(test)}, TIME features {time.perf_counter() - clock:.1f}s")
+    print(f"set {SET}, {MAX_FACES} faces, {len(CHOICES)} choices per face, device {DEVICE}, train pairs {len(train)}, test pairs {len(test)}, TIME features {time.perf_counter() - clock:.1f}s")
 
     model = Modeler(args.input == "points", args.dim, args.passes, rich=args.rich, grid=args.grid).to(DEVICE)
     print(f"weights {sum(w.numel() for w in model.parameters())}")
@@ -341,7 +376,7 @@ def main():
     top3 = data["correct"][test].gather(1, scores.topk(3).indices).any(-1)
     moving = label != DONE
     apart = (data["end"] - data["current"])[test]
-    # A blind guess picks evenly among the legal scores: 21 per face, and "done".
+    # A blind guess picks evenly among the scores of the faces there: every choice on each face, and "done".
     blind = 1 / (data["count"][data["current"][test]] * len(CHOICES) + 1)
 
     def share(mask):
@@ -358,7 +393,7 @@ def main():
         "right_face": (guess[moving] // len(CHOICES) == label[moving] // len(CHOICES)).float().mean().item(),
         "right_by_moves_apart": {int(k): share(moving & (apart == k)) for k in range(1, 6)},
         "right_by_move": {name: share(moving & torch.tensor([c[0].startswith(name) for c in CHOICES], device=DEVICE)[label % len(CHOICES)])
-                          for name in ("extrude", "inset", "slide")},
+                          for name in ("extrude", "inset", "slide") + (("cut", "corner", "mirror", "bridge") if SET == "cedar" else ())},
         "curve": curve,
     }
     for k, v in results.items():

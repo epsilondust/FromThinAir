@@ -30,11 +30,15 @@ TEST_SHARE = 10  # One surface group in ten is held out.
 
 def changes_shape(before, after, eps=1e-5):
     """Say whether a move changed the surface. An inset on a flat face adds faces and leaves the surface as it was."""
-    # A move that changes the surface puts a vertex off the other surface. Checking the vertices
-    # is exact for these moves, where sampled points could miss a small face.
+    # A move that changes the surface puts a vertex off the other surface, or the middle of a
+    # triangle. The vertices are enough for most moves, where sampled points could miss a small face.
+    # A bridge needs the middles. It adds no vertex and only removes two faces, and the middles
+    # of those faces are left over the hole. A middle lies on its own triangle, so a surface
+    # that did not change still passes.
+    tris_before, tris_after = triangles(*before), triangles(*after)
     return bool(
-        distance_to_surface(after[0], triangles(*before)).max() > eps
-        or distance_to_surface(before[0], triangles(*after)).max() > eps
+        distance_to_surface(np.concatenate([after[0], tris_after.mean(axis=1)]), tris_before).max() > eps
+        or distance_to_surface(np.concatenate([before[0], tris_before.mean(axis=1)]), tris_after).max() > eps
     )
 
 
