@@ -1,0 +1,1416 @@
+{
+ "sideboard": {
+  "moves": [
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "corner0.5c3+extrude",
+    "face": 4,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 17,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 17,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 17,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 15,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 15,
+    "amount": 0.5
+   },
+   {
+    "op": "mirror",
+    "face": 2,
+    "amount": 0.0
+   },
+   {
+    "op": "mirror",
+    "face": 1,
+    "amount": 0.0
+   }
+  ],
+  "move_count": 18,
+  "faces": 64,
+  "kinds": {
+   "slide": 15,
+   "corner patch": 1,
+   "mirror": 2
+  },
+  "gap_mean": 0.006320359987191979,
+  "gap_max": 0.03341547258866869,
+  "cedar_search": 0.008088367991149426,
+  "birch_search": 0.015792550519108772,
+  "cube": 0.09282121062278748
+ },
+ "bar-stool": {
+  "moves": [
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": -0.5
+   },
+   {
+    "op": "corner0.5c3+extrude",
+    "face": 4,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 15,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 15,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 15,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 15,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 15,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 15,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 15,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 15,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 15,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 15,
+    "amount": 0.5
+   },
+   {
+    "op": "mirror",
+    "face": 2,
+    "amount": 0.0
+   },
+   {
+    "op": "mirror",
+    "face": 1,
+    "amount": 0.0
+   }
+  ],
+  "move_count": 17,
+  "faces": 64,
+  "kinds": {
+   "slide": 14,
+   "corner patch": 1,
+   "mirror": 2
+  },
+  "gap_mean": 0.0054271283247978135,
+  "gap_max": 0.05304757075672517,
+  "cedar_search": 0.012610586360096931,
+  "birch_search": 0.014510820619761944,
+  "cube": 0.11236000806093216
+ },
+ "dining-chair": {
+  "moves": [
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": -0.5
+   },
+   {
+    "op": "cut0.25d1e0+extrude",
+    "face": 5,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 9,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 9,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 9,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 9,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 9,
+    "amount": 0.5
+   },
+   {
+    "op": "inset0.2+extrude",
+    "face": 4,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 18,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 18,
+    "amount": -0.25
+   },
+   {
+    "op": "slide",
+    "face": 19,
+    "amount": -0.25
+   },
+   {
+    "op": "slide",
+    "face": 17,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 17,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 17,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 17,
+    "amount": 0.5
+   },
+   {
+    "op": "inset0.2+extrude",
+    "face": 7,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 27,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 25,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 25,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 25,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 25,
+    "amount": 0.5
+   },
+   {
+    "op": "mirror",
+    "face": 2,
+    "amount": 0.0
+   }
+  ],
+  "move_count": 23,
+  "faces": 54,
+  "kinds": {
+   "slide": 19,
+   "cut strip": 1,
+   "inset+extrude": 2,
+   "mirror": 1
+  },
+  "gap_mean": 0.006473030477951031,
+  "gap_max": 0.05874539421563937,
+  "cedar_search": 0.028591927140951157,
+  "birch_search": 0.03726935014128685,
+  "cube": 0.06123362481594086
+ },
+ "park-bench": {
+  "moves": [
+   {
+    "op": "cut0.25d0e1+extrude",
+    "face": 1,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 11,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": 0.25
+   },
+   {
+    "op": "extrude",
+    "face": 1,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 11,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 1,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 18,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": 0.5
+   },
+   {
+    "op": "mirror",
+    "face": 1,
+    "amount": 0.0
+   }
+  ],
+  "move_count": 16,
+  "faces": 56,
+  "kinds": {
+   "cut strip": 1,
+   "extrude": 4,
+   "slide": 10,
+   "mirror": 1
+  },
+  "gap_mean": 0.009706946400376825,
+  "gap_max": 0.0445964082205202,
+  "cedar_search": 0.03690551221370697,
+  "birch_search": 0.06866919994354248,
+  "cube": 0.16367755830287933
+ },
+ "bookshelf": {
+  "moves": [
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 5,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.25
+   },
+   {
+    "op": "inset0.2+slide",
+    "face": 8,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 9,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 9,
+    "amount": -0.5
+   },
+   {
+    "op": "extrude",
+    "face": 6,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 13,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 13,
+    "amount": 0.25
+   },
+   {
+    "op": "inset0.2+slide",
+    "face": 16,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 17,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 17,
+    "amount": -0.5
+   },
+   {
+    "op": "extrude",
+    "face": 14,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 21,
+    "amount": 0.5
+   },
+   {
+    "op": "inset0.2+slide",
+    "face": 24,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 25,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 25,
+    "amount": -0.5
+   }
+  ],
+  "move_count": 21,
+  "faces": 30,
+  "kinds": {
+   "slide": 15,
+   "extrude": 3,
+   "inset+slide": 3
+  },
+  "gap_mean": 0.00576693202691877,
+  "gap_max": 0.04736342705408767,
+  "cedar_search": 0.017390452325344086,
+  "birch_search": 0.05592090263962746,
+  "cube": 0.14079216122627258
+ },
+ "desk": {
+  "moves": [
+   {
+    "op": "extrude",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 9,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "cut0.25d0e1+extrude",
+    "face": 13,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 17,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 17,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 21,
+    "amount": -0.5
+   }
+  ],
+  "move_count": 12,
+  "faces": 22,
+  "kinds": {
+   "extrude": 2,
+   "slide": 9,
+   "cut strip": 1
+  },
+  "gap_mean": 0.008578559777954338,
+  "gap_max": 0.0486012624276441,
+  "cedar_search": 0.010477807372808456,
+  "birch_search": 0.02037704549729824,
+  "cube": 0.11017043143510818
+ },
+ "bed": {
+  "moves": [
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 3,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 3,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 3,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 3,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 3,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 1,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 7,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 9,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 3,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 19,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 21,
+    "amount": 0.5
+   }
+  ],
+  "move_count": 22,
+  "faces": 30,
+  "kinds": {
+   "slide": 16,
+   "extrude": 6
+  },
+  "gap_mean": 0.0029694761589722936,
+  "gap_max": 0.050523867062728725,
+  "cedar_search": 0.037164680659770966,
+  "birch_search": 0.04955759644508362,
+  "cube": 0.11392438411712646
+ },
+ "l-desk": {
+  "moves": [
+   {
+    "op": "slide",
+    "face": 4,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 4,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 4,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 9,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 5,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 9,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 9,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 16,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": 0.5
+   },
+   {
+    "op": "cut0.25d0e1+extrude",
+    "face": 18,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 25,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 25,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 25,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 25,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 25,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 29,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 29,
+    "amount": -0.25
+   },
+   {
+    "op": "corner0.25c1+extrude",
+    "face": 18,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 51,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 51,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 51,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 51,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 51,
+    "amount": 0.5
+   }
+  ],
+  "move_count": 35,
+  "faces": 56,
+  "kinds": {
+   "slide": 29,
+   "extrude": 4,
+   "cut strip": 1,
+   "corner patch": 1
+  },
+  "gap_mean": 0.008935859291104095,
+  "gap_max": 0.18231987504018832,
+  "cedar_search": 0.07075577974319458,
+  "birch_search": 0.0806036964058876,
+  "cube": 0.13189488649368286
+ },
+ "fountain": {
+  "moves": [
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 1,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 3,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 3,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 3,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 3,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 3,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 5,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 4,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 2,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 2,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 7,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 3,
+    "amount": 0.25
+   },
+   {
+    "op": "extrude",
+    "face": 11,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 8,
+    "amount": 0.25
+   },
+   {
+    "op": "extrude",
+    "face": 15,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 12,
+    "amount": 0.25
+   },
+   {
+    "op": "extrude",
+    "face": 19,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 16,
+    "amount": 0.25
+   },
+   {
+    "op": "inset0.4+extrude",
+    "face": 5,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 45,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 43,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 42,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 44,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 41,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 41,
+    "amount": 0.5
+   },
+   {
+    "op": "inset0.2+extrude",
+    "face": 41,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 49,
+    "amount": 0.5
+   },
+   {
+    "op": "inset0.4+extrude",
+    "face": 49,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 57,
+    "amount": 0.5
+   }
+  ],
+  "move_count": 48,
+  "faces": 62,
+  "kinds": {
+   "slide": 37,
+   "extrude": 8,
+   "inset+extrude": 3
+  },
+  "gap_mean": 0.006464514798114404,
+  "gap_max": 0.12467181827047412,
+  "cedar_search": 0.061501551419496536,
+  "birch_search": 0.06386224925518036,
+  "cube": 0.08548986166715622
+ },
+ "porch-swing": {
+  "moves": [
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 2,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 0,
+    "amount": 0.5
+   },
+   {
+    "op": "inset0.4+extrude",
+    "face": 5,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 11,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 13,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 13,
+    "amount": -0.5
+   },
+   {
+    "op": "slide",
+    "face": 10,
+    "amount": -0.25
+   },
+   {
+    "op": "slide",
+    "face": 12,
+    "amount": -0.25
+   },
+   {
+    "op": "slide",
+    "face": 9,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 9,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 9,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 9,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 9,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 9,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 15,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 10,
+    "amount": 0.25
+   },
+   {
+    "op": "extrude",
+    "face": 10,
+    "amount": 0.5
+   },
+   {
+    "op": "extrude",
+    "face": 25,
+    "amount": 1.0
+   },
+   {
+    "op": "slide",
+    "face": 10,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 10,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 10,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 10,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 10,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 10,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 10,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 10,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 10,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 10,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 10,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 10,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 10,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 10,
+    "amount": 0.5
+   },
+   {
+    "op": "slide",
+    "face": 10,
+    "amount": 0.5
+   },
+   {
+    "op": "mirror",
+    "face": 2,
+    "amount": 0.0
+   },
+   {
+    "op": "bridge",
+    "face": 18,
+    "amount": 0.0
+   }
+  ],
+  "move_count": 38,
+  "faces": 60,
+  "kinds": {
+   "slide": 31,
+   "inset+extrude": 1,
+   "extrude": 4,
+   "mirror": 1,
+   "bridge": 1
+  },
+  "gap_mean": 0.01191720163175902,
+  "gap_max": 0.14032259612040307,
+  "cedar_search": 0.045613836497068405,
+  "birch_search": 0.05256800353527069,
+  "cube": 0.09072988480329514
+ }
+}
